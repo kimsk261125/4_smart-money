@@ -1,514 +1,455 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#f9dce9"><title>상근이의 스마트 메모</title><style>*{box-sizing:border-box}body{margin:0;background:#fff4f8;font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#40343b}header{background:#f9dce9;padding:18px 18px 14px;position:sticky;top:0}h1{font-size:21px;margin:0 0 5px}.sub{font-size:12px;color:#806b76}main{padding:16px 16px 95px;max-width:700px;margin:auto}input,textarea,select{font:inherit;width:100%;border:1px solid #ebc9d8;border-radius:12px;padding:12px;background:white;color:#40343b}textarea{min-height:180px;resize:vertical}canvas{display:block;width:100%;height:360px;background:#fff;touch-action:none;border:1px solid #ebc9d8;border-radius:12px}.drawpanel{margin-top:12px;background:#fffafd;border:1px solid #f0d9e3;padding:12px;border-radius:14px}.drawpanel label{font-size:13px}.drawpanel input[type=range]{width:110px;padding:0;vertical-align:middle}.drawpanel input[type=color]{width:44px;height:38px;padding:2px;vertical-align:middle}.drawpanel button{padding:9px 11px}button{border:0;border-radius:12px;padding:11px 14px;background:#e8a8c5;color:#402837;font-weight:650;font-size:15px}button.secondary{background:#f3e2ea}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.memo{background:white;border:1px solid #f0d9e3;border-radius:14px;padding:14px;margin:10px 0;cursor:pointer}.memo strong{display:block;margin-bottom:5px}.memo small{color:#927e88}.memo p{margin:8px 0 0;white-space:pre-wrap;color:#6c5a64;font-size:14px}.hidden{display:none}nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eed5df;display:flex;justify-content:space-around;padding:9px 6px max(12px,env(safe-area-inset-bottom))}nav button{background:transparent;font-size:13px;padding:9px}.active{color:#b44e83}#status{font-size:12px;color:#91677d;min-height:18px}
-@media(min-width:800px){main{max-width:1100px}.drawpanel canvas{height:600px}header{padding-left:32px}}
-#drawing{height:520px;background-color:white} .extras{background:#fff;border:1px solid #eed5df;border-radius:14px;padding:12px;margin-top:12px}.extras img{max-width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin:6px}.hint{font-size:12px;color:#8d7181;margin:8px 0}.toolbar button{cursor:pointer}
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=04"><link rel="icon" type="image/png" href="./icon.png?v=04"><meta name="theme-color" content="#0b1c35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="상근이의 가계부"><title>상근이의 스마트 가계부</title><style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#07172b,#15365a);color:#eef5ff;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;min-height:100vh}header{padding:24px 18px 12px;background:#07192bbf;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}h1{font-size:21px;margin:3px 0}small,.muted{color:#adc1d8}main{max-width:700px;margin:auto;padding:14px 14px 100px}.panel{background:#183454e8;border:1px solid #365879;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #0002}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#1b3e61;border-radius:14px;padding:13px}.metric strong{display:block;font-size:19px;margin-top:6px;overflow-wrap:anywhere}.blue{color:#7fc5ff}.pink{color:#ff9fae}.green{color:#93edc1}button,input,select,textarea{font:inherit}button{border:0;background:#337fce;color:white;border-radius:11px;padding:11px 14px;font-weight:650;cursor:pointer}button.alt{background:#2b4868}button.danger{background:#8a3447}input,select,textarea{width:100%;border:1px solid #577393;background:#102943;color:white;border-radius:10px;padding:11px;margin:5px 0 12px}label{display:block;font-size:13px;color:#c5d7e8}nav{position:fixed;bottom:0;left:0;right:0;background:#0a1c30;display:flex;justify-content:space-around;padding:10px 3px max(12px,env(safe-area-inset-bottom));border-top:1px solid #35526c;z-index:8}nav button{background:transparent;font-size:12px;padding:7px 4px}nav button.active{color:#86c7ff}section{display:none}section.active{display:block}.item{border-bottom:1px solid #365473;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.item:last-child{border:0}.item button{font-size:12px;padding:7px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{background:#254363;min-height:58px;border-radius:8px;padding:6px 2px;text-align:center;font-size:12px}.day b{display:block}.day em{font-size:10px;color:#ffcf8e;font-style:normal;overflow-wrap:anywhere}.day.sun{color:#ff9a9a}.day.sat{color:#91c7ff}.bar{height:12px;background:#3b5873;border-radius:9px;overflow:hidden;margin:6px 0 13px}.bar span{display:block;background:#65b6f5;height:100%}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.hidden{display:none!important}.history-table{font-size:13px}.history-table .item{align-items:flex-start}.notice{background:#244b65;border-radius:10px;padding:10px;font-size:13px;color:#d6eaff}
 
-/* v1.3: tablet-first wide writing layout */
-html,body{width:100%;overflow-x:hidden}
-header{padding:10px 20px;z-index:4}header h1{font-size:19px;margin:0 0 2px}
-main{max-width:none;width:100%;margin:0;padding:12px 14px 95px}
-#editView{width:100%;max-width:none}
-#editView:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) 170px;column-gap:12px;align-items:start}
-#editView>#title{grid-column:1;grid-row:1;font-size:17px;padding:9px 12px}
-#editView>#category{grid-column:2;grid-row:1;padding:9px 8px}
-#editView>div[style*="height:10px"]{display:none}
-#editView>#content{grid-column:1/-1;grid-row:2;min-height:66px;height:66px;resize:vertical;padding:10px 12px}
-#editView>.drawpanel{grid-column:1/-1;grid-row:3;margin-top:9px;padding:9px 12px 12px}
-#editView>.extras{grid-column:1/-1;grid-row:4}
-#editView>.toolbar{grid-column:1/-1}
-#editView>#status{grid-column:1/-1}
-.drawpanel>.toolbar{margin:7px 0;gap:6px;align-items:center}
-.drawpanel>.toolbar button{font-size:13px;padding:8px 10px}
-.drawpanel>.toolbar label{font-size:12px}
-.drawpanel>.toolbar select{padding:7px;max-width:155px}
-.drawpanel>strong{font-size:15px}
-#drawing{display:block;width:100%;height:auto;min-height:650px;background-color:white;border-radius:8px;touch-action:none}
-nav{z-index:5}
-@media(min-width:900px){main{padding:10px 18px 92px}#editView>#content{height:52px;min-height:52px}.drawpanel>.toolbar{flex-wrap:wrap}}
-@media(max-width:600px){#editView:not(.hidden){grid-template-columns:minmax(0,1fr) 110px}#drawing{min-height:520px}header h1{font-size:17px}main{padding:8px 8px 95px}.drawpanel{padding:8px!important}}
+.day.hasbalance{box-shadow:inset 0 0 0 1px #7bd7bf}.day.today{outline:2px solid #ffdc79;outline-offset:-2px}.day .balmark{display:block;font-size:9px;color:#9ceac9}.day{cursor:pointer}.day em{display:block}.cal-detail{margin-top:12px}.cal-detail .item{font-size:13px}.dayhead{color:#dceaff;font-weight:700;margin-bottom:8px}.summary-note{font-size:12px;color:#aac9de;margin-top:8px}.backup-actions{display:flex;flex-wrap:wrap;gap:8px}.backup-actions button{flex:1;min-width:135px}#importfile{display:block}#importStatus{overflow-wrap:anywhere}
 
-/* Pencil canvas: prevent iPadOS selection/callout/gesture interference */
-#drawing,.drawpanel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
-#drawing{touch-action:none!important;-webkit-tap-highlight-color:transparent;}
-input,textarea{user-select:text;-webkit-user-select:text;}
+/* iPhone Safari / 홈 화면 앱: 하단 메뉴 상시 표시 */
+html{height:100%;overflow-x:hidden}body{min-height:100%;overflow-x:hidden;padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px))}main{padding-bottom:28px}nav{position:fixed!important;left:0;right:0;bottom:0!important;width:100%;z-index:9999;display:flex!important;align-items:center;justify-content:space-around;min-height:66px;padding:8px 4px calc(10px + env(safe-area-inset-bottom, 0px));background:#0a1c30;box-shadow:0 -5px 18px #0005;transform:translateZ(0);-webkit-transform:translateZ(0)}nav button{flex:1;min-width:0;white-space:nowrap;touch-action:manipulation}section{scroll-margin-bottom:100px}input,select,textarea{font-size:16px}
+/* 4.1.19: pastel theme, fixed iPhone viewport */
+html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}body{background:linear-gradient(160deg,#fff3fa,#f7ecff 58%,#fdf6fb)!important;color:#493650!important}header{background:#fbe5f3ed!important;border-bottom:1px solid #e8c9e4!important}header small,small,.muted{color:#826b87!important}header h1{color:#6f447c!important}.panel{background:#fffafd!important;border:1px solid #e7d4e9!important;box-shadow:0 5px 17px #9b70a21c!important}.metric{background:#f8eaf7!important}.metric strong{color:#674777}.blue{color:#7d66b6!important}.pink{color:#d35c8c!important}.green{color:#378f80!important}button{background:#b477b9!important;color:#fff!important}button.alt{background:#8d79af!important}button.danger{background:#cb6f88!important}input,select,textarea{background:#fff!important;color:#44354b!important;border:1px solid #d5bcd9!important}label{color:#6c5573!important}nav{background:#fff2fa!important;border-top:1px solid #e6cce4!important;box-shadow:0 -5px 18px #9b70a21c!important}nav button{background:transparent!important;color:#76577d!important}nav button.active{color:#c052a1!important;font-weight:800}.item{border-color:#ead9eb!important}.day{background:#f4e6f5!important}.day.sun{color:#d45d7d!important}.day.sat{color:#668bc9!important}.day .balmark{color:#3b8d78!important}.notice{background:#f5e7f6!important;color:#71537a!important}.dayhead{color:#65486f!important}.summary-note{color:#806d86!important}.bar{background:#eedbef!important}.bar span{background:#ba8bc8!important}input,select,textarea{font-size:16px!important}
 
-/* v1.3.5 tablet writing workspace */
-body.writing-mode header,body.writing-mode nav{display:none}
-body.writing-mode main{padding:0 8px 16px;max-width:none}
-body.writing-mode #editView:not(.hidden){display:flex;flex-direction:column;gap:6px}
-body.writing-mode #editView>#title,body.writing-mode #editView>#category,body.writing-mode #editView>#content,body.writing-mode #editView>.drawpanel,body.writing-mode #editView>.extras,body.writing-mode #editView>.toolbar,body.writing-mode #editView>#status{width:100%}
-body.writing-mode #editView>.drawpanel{margin:0;padding:8px}
-body.writing-mode .drawpanel>.toolbar{position:relative;z-index:2}
-body.writing-mode .drawing-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
-body.writing-mode #drawing{min-height:70vh}
-body.writing-mode #editView>.extras{margin-top:5px}
-.selected-tool{background:#b44e83!important;color:white!important;box-shadow:inset 0 0 0 2px #763452,0 0 0 2px #f5b9d5}
-#drawing{background-clip:padding-box}
-@media(min-width:700px){body.writing-mode #editView>#content{min-height:45px;height:45px}}
-#paperSurface{position:relative;background:#fff;border:1px solid #ebc9d8;border-radius:9px;overflow:hidden}
-#paperSurface #drawing{background:transparent!important;border:0!important;border-radius:0!important;display:block;}
-#penTool.selected-tool{background:#1769d2!important;color:#fff!important;border:3px solid #0b3675!important;box-shadow:0 0 0 3px #a7d4ff!important}
-#eraserTool.selected-tool{background:#d44822!important;color:#fff!important;border:3px solid #84210c!important;box-shadow:0 0 0 3px #ffc3ad!important}
-#penTool,#eraserTool{min-width:105px;border:3px solid transparent;transition:background .12s}
-#paperSurface{isolation:isolate!important;background-color:#fff!important;}
-#paperSurface #drawing{position:relative;z-index:1;background:none!important;background-color:transparent!important;}
-#paperIndicator{position:absolute;z-index:2;right:10px;top:8px;background:rgba(255,255,255,.85);color:#45617f;border:1px solid #a4bbd7;border-radius:8px;padding:3px 8px;font-size:12px;pointer-events:none}
-#penTool.selected-tool{background:#1260d2!important;color:white!important;outline:3px solid #72b4ff!important;outline-offset:1px}
-#eraserTool.selected-tool{background:#e06a22!important;color:white!important;outline:3px solid #ffc083!important;outline-offset:1px}
 
-/* v1.5.0: stable full-screen writing workspace */
-body.writing-mode{overscroll-behavior:none}
-body.writing-mode #editView{min-height:100dvh}
-body.writing-mode .drawpanel{width:100%;min-width:0}
-body.writing-mode .drawpanel>.toolbar{position:sticky;top:0;background:#fffafd;padding:5px 2px;z-index:10}
-body.writing-mode #paperSurface{min-height:65dvh;touch-action:none;overscroll-behavior:contain}
-body.writing-mode #drawing{touch-action:none!important;-webkit-user-select:none!important;user-select:none!important}
-body.writing-mode #editView>.toolbar{padding-bottom:env(safe-area-inset-bottom)}
-#addPageButton{background:#a5487b;color:#fff;outline:2px solid #efb4d0}
-#pageCount{display:inline-block;min-width:48px;text-align:center;padding:6px;border-radius:8px;background:#f6e0eb}
-/* v1.5.0: stable writing viewport and safe page switching */
-#paperSurface,#drawing{touch-action:none!important;overscroll-behavior:none!important}
-body.writing-mode{overscroll-behavior-y:none;-webkit-overflow-scrolling:auto}
-body.writing-mode .drawpanel{overflow-anchor:none}
-body.writing-mode{overscroll-behavior-y:contain}
-body.writing-mode nav{z-index:30;box-shadow:0 -2px 12px #00000012}
-body.writing-mode #editView{padding-bottom:25px}
-#addPageButton:disabled{opacity:.45;cursor:not-allowed}
-nav button{flex:1;white-space:nowrap}
-</style>
-<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-<link rel="icon" type="image/png" href="./icon.png">
-<style id="diaryStyles">
-#diaryNav{position:sticky;top:0;z-index:30;background:#fff4f8;border-bottom:1px solid #edc8d9;padding:8px;display:flex;gap:5px;overflow-x:auto;white-space:nowrap}#diaryNav button{font-size:12px;padding:9px 12px;flex:0 0 auto;background:#f1dce6}#diaryNav button.chosen{background:#b9578b;color:white}#diaryPane{padding:12px 14px 90px;min-height:65vh}#diaryPane h2{font-size:20px;margin:10px 0}#diaryPane .diaryCard{background:white;border:1px solid #efd6e0;border-radius:14px;padding:15px;margin:10px auto;max-width:1100px}#diaryPane input,#diaryPane textarea{margin:7px 0}#diaryPane textarea{min-height:180px}#diaryPane .calendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}#diaryPane .calendarGrid button{min-width:0;padding:10px 2px;border-radius:7px;background:#f9e8ef}#diaryPane .calendarGrid button.today{background:#cf75a2;color:white}#diaryPane .calendarGrid .weekday{text-align:center;font-size:12px;padding:5px}#diaryPane .monthGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#diaryPane .monthGrid button{background:#f5e1eb}#diaryPane .diaryActions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}body.diary-writing #editView{display:grid!important}body.diary-writing #editView .extras{display:none}body.diary-writing #editView>.toolbar{display:none}body.diary-writing #editView #content{min-height:65px}body.diary-writing #editView .drawpanel{margin-top:4px}body.diary-writing nav{display:none}body.diary-writing main{padding-bottom:75px}#diaryBottom{position:fixed;bottom:0;left:0;right:0;z-index:35;display:flex;justify-content:space-around;background:white;border-top:1px solid #eac9d7;padding:7px 4px max(10px,env(safe-area-inset-bottom))}#diaryBottom button{font-size:12px;padding:8px 9px;background:transparent}#diaryBottom.hidden{display:none!important}#diaryDatebar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;padding:8px;border-radius:10px}#diaryDatebar input{max-width:180px;padding:7px}#diaryDatebar button{padding:8px}#diaryPane .cover{min-height:65vh;display:flex;flex-direction:column;justify-content:center;max-width:650px;text-align:center;background:linear-gradient(145deg,#f7cddd,#fff9fb);border:2px solid #e8abc8;border-radius:24px;padding:32px;margin:10px auto}#diaryPane .cover input{text-align:center;background:#ffffffd9}#diaryPane .cover label{text-align:left;font-weight:bold;margin-top:15px}#diaryPane .planTable{width:100%;border-collapse:collapse}#diaryPane .planTable td,#diaryPane .planTable th{border:1px solid #edd6e0;padding:6px}#diaryPane .planTable textarea{min-height:70px;border:0;margin:0;padding:5px}#diaryPane .planTable th{background:#fbe7f0}#diaryPane .small{font-size:12px;color:#896e7d}#diaryPane .yearButtons{display:flex;gap:6px;flex-wrap:wrap}#diaryPane .yearButtons button{background:#f2deea}#diaryPane .yearButtons button.chosen{background:#b9578b;color:white}
-</style><style id="somiMemoUpdate">
-body.somi-focus header,body.somi-focus #diaryNav,body.somi-focus #diaryPane,body.somi-focus #diaryDatebar,body.somi-focus #diaryBottom,body.somi-focus #bottomNav,body.somi-focus #listView,body.somi-focus #editView > input,body.somi-focus #editView > select,body.somi-focus #editView > textarea,body.somi-focus #editView > .extras,body.somi-focus #editView > .toolbar,body.somi-focus #editView > #status,body.somi-focus #editView > div[style],body.somi-focus .drawing-heading{display:none!important}
-body.somi-focus main{display:block!important;padding:4px!important;max-width:none!important;width:100%!important;margin:0!important}
-body.somi-focus #editView{display:block!important;min-height:100dvh!important;padding:0!important}
-body.somi-focus .drawpanel{margin:0!important;padding:5px!important;border:0!important;border-radius:0!important}
-body.somi-focus .drawpanel>.toolbar{position:relative!important;top:auto!important;margin:3px 0!important;padding:3px!important;gap:5px!important}
-body.somi-focus .drawpanel>.toolbar button{padding:7px 9px!important}
-body.somi-focus #paperSurface{min-height:0!important}
-body.somi-focus #drawing{height:calc(100dvh - 172px)!important;min-height:400px!important}
-#somiFocusBar{display:none;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px;background:#fff4f8;position:sticky;top:0;z-index:70}
-body.somi-focus #somiFocusBar{display:flex}
-#somiFocusBar button{padding:7px 11px;font-size:13px}
-#somiZoomLabel{font-size:13px;font-weight:bold}
-#somiZoomFrame{overflow:auto;max-width:100%;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#somiZoomFrame #paperSurface{transform-origin:top left}
-</style></head><body><header><h1>🩷 상근이의 스마트 메모</h1><div class="sub">v1.5.1 · 홈 탭 추가 · 네모 지우개 · 전체화면 필기 · 기기별 로컬 저장</div></header><div id="diaryNav" aria-label="다이어리 목차"><button data-diary="cover">📖 표지</button><button data-diary="calendar">🗓️ 연도 달력</button><button data-diary="annual">📋 연간</button><button data-diary="monthly">📅 월간</button><button data-diary="weekly">🗓 주간</button><button data-diary="daily">✍️ 일일</button><button data-diary="memo">📝 메모장</button></div><section id="diaryPane"></section><div id="diaryDatebar" class="hidden"></div><div id="diaryBottom"><button onclick="diarySwitch('cover')">🏠 홈</button><button onclick="diaryNew()">＋ 새 문서</button><button onclick="diaryOpen()">📂 불러오기</button><button onclick="diarySave(true)">💾 저장</button><button onclick="diaryBackup()">📦 백업</button></div><main><section id="listView"><input id="search" placeholder="🔎 메모 검색" oninput="render()"><div class="toolbar"><button onclick="newMemo()">＋ 새 메모</button><button class="secondary" onclick="backup()">백업</button><button class="secondary" onclick="document.getElementById('restore').click()">복원</button><input class="hidden" type="file" id="restore" accept=".json,application/json" onchange="restoreFile(event)"></div><div id="items"></div></section><section id="editView" class="hidden"><input id="title" placeholder="제목"><div style="height:10px"></div><select id="category"><option>개인</option><option>회사</option><option>아이디어</option><option>기타</option></select><div style="height:10px"></div><textarea id="content" placeholder="메모를 입력하세요..."></textarea><div class="drawpanel"><div class="drawing-heading"><strong>✍️ 손글씨 필기장</strong><button class="secondary" onclick="showList()">← 목록</button></div><div class="toolbar"><label>펜 색상 <input type="color" id="penColor" value="#483447"></label><label>굵기 <input type="range" id="penSize" min="0.3" max="5" step="0.1" value="2.5" oninput="document.getElementById('penSizeValue').textContent=Number(this.value).toFixed(1)"> <output id="penSizeValue">2.5</output></label><button class="secondary" id="penTool" onclick="setEraser(false)">✏️ 펜</button><button class="secondary" id="eraserTool" onclick="setEraser(true)">🧽 지우개</button><label id="eraserOptions" style="display:none;align-items:center;gap:5px">▫️ 지우개 크기 <select id="eraserSize" onchange="saveToolSettings()" style="width:auto;padding:7px"><option value="14">작게</option><option value="28" selected>보통</option><option value="48">크게</option></select></label><button class="secondary" onclick="undoStroke()">↶ 되돌리기</button><button class="secondary" onclick="clearDrawing()">전체 지우기</button></div><div class="toolbar"><label>종이 <select id="paperType" onchange="changePaper()"><option value="plain">무지</option><option value="line">줄노트</option><option value="grid">모눈</option></select></label><label>간격 <select id="paperSpacing" onchange="changePaper()"><option value="10">10px</option><option value="20">20px</option><option value="30" selected>30px</option><option value="40">40px</option><option value="50">50px</option></select></label><label>입력 <select id="inputMode"><option value="both">펜·손가락</option><option value="pen" selected>Apple Pencil만</option></select></label><button class="secondary" id="addPageButton" id="addPageButton" onclick="addPage()">＋ 필기 페이지</button><button class="secondary" onclick="prevPage()">◀ 이전</button><strong id="pageCount" aria-live="polite">1 / 1</strong><button class="secondary" onclick="nextPage()">다음 ▶</button><button class="secondary" onclick="removePage()">페이지 삭제</button></div><div id="paperSurface"><span id="paperIndicator" aria-live="polite">무지</span><canvas id="drawing" aria-label="손글씨 필기 영역"></canvas></div><div class="sub">Apple Pencil 전용 모드에서는 손가락 입력을 무시합니다 · 저장 버튼을 눌러 보관</div></div><div class="extras"><strong>📷 사진 첨부</strong><p class="hint">사진은 기기 내부 메모에 저장돼요. 큰 사진은 저장 공간이 부족할 수 있어요.</p><input type="file" accept="image/*" id="photoInput" onchange="attachPhoto(event)"><div id="photoPreview"></div></div><div class="toolbar"><button onclick="saveMemo()">저장</button><button class="secondary" onclick="showList()">목록</button><button class="secondary" onclick="deleteMemo()">삭제</button></div><div id="status"></div></section></main><nav id="bottomNav"><button onclick="diarySwitch('cover')">🏠 홈</button><button onclick="newMemo()">✏️ 새 문서</button><button onclick="showList()">📂 불러오기</button><button onclick="saveMemo()">💾 저장</button><button onclick="backup()">📦 백업</button></nav><script>const KEY='sg_smart_memo_v1';let memos=[],editing=null;try{let v=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(v))memos=v}catch(e){alert('저장 데이터를 읽지 못했습니다. 기존 데이터는 보존됩니다.')}function persist(){localStorage.setItem(KEY,JSON.stringify(memos))}function showList(){document.body.classList.remove("writing-mode");document.body.classList.remove("writing-mode");document.getElementById('editView').classList.add('hidden');document.getElementById('listView').classList.remove('hidden');window.scrollTo(0,0);render()}function newMemo(){resetExtras();editing=null;document.getElementById('title').value='';document.getElementById('content').value='';document.getElementById('category').value='개인';document.getElementById('status').textContent='';showEdit();loadDrawing(null);changePaper();requestAnimationFrame(()=>{resizeCanvas();window.scrollTo(0,0)})}function showEdit(){document.body.classList.add('writing-mode');document.getElementById('listView').classList.add('hidden');document.getElementById('editView').classList.remove('hidden');window.scrollTo(0,0)}function openMemo(id){let m=memos.find(x=>x.id===id);if(!m)return;editing=id;document.getElementById('title').value=m.title;document.getElementById('content').value=m.content;document.getElementById('category').value=m.category;document.getElementById('status').textContent='';showEdit();loadExtras(m);loadDrawing(pages[0]||null);changePaper()}function saveMemo(){syncPage();let title=document.getElementById('title').value.trim(),content=document.getElementById('content').value,category=document.getElementById('category').value;if(!title&&!content.trim()&&!pages.some(Boolean)&&!hasDrawing&&!photos.length){alert('제목 또는 내용을 입력해줘.');return}let snapshot=JSON.stringify(memos);let now=new Date().toISOString();if(editing){let m=memos.find(x=>x.id===editing);if(m)Object.assign(m,{title:title||'제목 없음',content,category,updated:now,pages:exportPages(),drawing:(pages[0]||null),photos:photos.slice(),paper:document.getElementById("paperType").value,paperSpacing:Number(document.getElementById("paperSpacing").value)})}else{editing=String(Date.now())+'_'+Math.random().toString(36).slice(2);memos.unshift({id:editing,title:title||'제목 없음',content,category,updated:now,pages:exportPages(),drawing:(pages[0]||null),photos:photos.slice(),paper:document.getElementById("paperType").value,paperSpacing:Number(document.getElementById("paperSpacing").value)})}try{persist();alert('메모 저장 완료!');showList()}catch(e){memos=JSON.parse(snapshot);alert('저장 실패: 저장 공간 부족일 수 있어요. 기존 메모는 유지됩니다. 백업 후 다시 시도해줘.')}}function deleteMemo(){if(!editing)return;if(!confirm('이 메모를 삭제할까요?'))return;memos=memos.filter(x=>x.id!==editing);try{persist();showList()}catch(e){alert('삭제 저장 실패')}}function render(){let q=document.getElementById('search').value.toLowerCase(),items=document.getElementById('items');items.replaceChildren();let filtered=memos.filter(m=>(m.title+' '+m.content+' '+m.category).toLowerCase().includes(q)).sort((a,b)=>b.updated.localeCompare(a.updated));if(!filtered.length){items.textContent=q?'검색 결과가 없어요.':'저장된 메모가 없어요. 새 메모를 작성해 봐요!';return}filtered.forEach(m=>{let el=document.createElement('article');el.className='memo';let t=document.createElement('strong');t.textContent=m.title;let meta=document.createElement('small');meta.textContent=m.category+' · '+new Date(m.updated).toLocaleString('ko-KR');let p=document.createElement('p');p.textContent=m.content.slice(0,100)+(m.drawing?' · ✍️ 필기 포함':'');el.append(t,meta,p);el.onclick=()=>openMemo(m.id);items.append(el)})}function backup(){try{let data=JSON.stringify({app:'sg-smart-memo',version:1,exportedAt:new Date().toISOString(),memos},null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='smart-memo-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}catch(e){alert('백업 실패')}}async function restoreFile(ev){let file=ev.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(data.app!=='sg-smart-memo'||!Array.isArray(data.memos)||!data.memos.every(m=>typeof m.id==='string'&&typeof m.title==='string'&&typeof m.content==='string'&&typeof m.category==='string'&&typeof m.updated==='string'))throw Error('올바른 스마트 메모 백업 파일이 아닙니다.');if(!confirm('현재 메모 '+memos.length+'개를 백업 파일의 '+data.memos.length+'개로 교체할까요? 기존 데이터는 덮어씌워집니다.'))return;let old=memos;memos=data.memos;try{persist();alert('복원 완료!');showList()}catch(e){memos=old;throw e}}catch(e){alert('복원 실패: '+e.message)}finally{ev.target.value=''}}
-let photos=[],pages=[null],pageIndex=0;
-function resetExtras(){photos=[];pages=[null];pageIndex=0;restoreToolSettings();changePaper();drawPhotos();updatePageCount()}
-function loadExtras(m){photos=Array.isArray(m.photos)?m.photos.slice():[];pages=Array.isArray(m.pages)&&m.pages.length?m.pages.slice():[m.drawing||null];pageIndex=0;document.getElementById('paperType').value=m.paper||'plain';document.getElementById('paperSpacing').value=String(m.paperSpacing||30);changePaper();drawPhotos();updatePageCount()}
-function exportPages(){syncPage();return pages.slice()}
-function syncPage(){if(typeof exportDrawing==='function' && pageIndex>=0 && pageIndex<pages.length)pages[pageIndex]=exportDrawing()}
-function updatePageCount(){
- document.getElementById('pageCount').textContent=(pageIndex+1)+' / '+pages.length;
- const add=document.getElementById('addPageButton');
- if(add){add.disabled=pages.length>=10;add.title=pages.length>=10?'최대 10페이지까지 가능합니다':'빈 필기 페이지 추가';}
-}
-function addPage(){
- if(activePointerId!==null)return;
- syncPage();
- if(pages.length>=10){alert('한 문서는 최대 10페이지까지 추가할 수 있어요.');return;}
- // Keep the previous page as serialized strokes; a new page always starts empty.
- pages.push(null);
- pageIndex=pages.length-1;
- strokes=[];currentStroke=null;hasDrawing=false;
- redraw();updatePageCount();
- document.getElementById('status').textContent='새 빈 페이지 '+(pageIndex+1)+' / '+pages.length;
-}
-function prevPage(){if(pageIndex<1)return;syncPage();pageIndex--;loadDrawing(pages[pageIndex]);updatePageCount()}
-function nextPage(){if(pageIndex>=pages.length-1)return;syncPage();pageIndex++;loadDrawing(pages[pageIndex]);updatePageCount()}
-function removePage(){if(pages.length===1){clearDrawing();return}if(!confirm('현재 필기 페이지를 삭제할까요?'))return;pages.splice(pageIndex,1);pageIndex=Math.min(pageIndex,pages.length-1);loadDrawing(pages[pageIndex]);updatePageCount()}
-function changePaper(){
- const el=document.getElementById('paperSurface');
- const type=document.getElementById('paperType').value;
- const spacingEl=document.getElementById('paperSpacing');
- const gap=Math.max(10,Number(spacingEl.value)||30);
- spacingEl.disabled=type==='plain';
- el.style.backgroundColor='#ffffff';
- if(type==='line'){
-   el.style.backgroundImage='repeating-linear-gradient(to bottom, transparent 0px, transparent '+(gap-1)+'px, #7fa7d8 '+(gap-1)+'px, #7fa7d8 '+gap+'px)';
-   el.style.backgroundSize='100% '+gap+'px';
- }else if(type==='grid'){
-   el.style.backgroundImage='linear-gradient(to right,#8faed1 1px,transparent 1px),linear-gradient(to bottom,#8faed1 1px,transparent 1px)';
-   el.style.backgroundSize=gap+'px '+gap+'px';
- }else{
-   el.style.backgroundImage='none';
-   el.style.backgroundSize='auto';
- }
-el.dataset.paper=type;
- const label=document.getElementById('paperIndicator');
- if(label)label.textContent=({plain:'무지',line:'줄노트',grid:'모눈'}[type]||'무지')+(type==='plain'?'':' · '+gap+'px');
- saveToolSettings();
-}
-
-async function attachPhoto(ev){const f=ev.target.files[0];if(!f)return;if(f.size>8*1024*1024){alert('8MB 이하 사진을 선택해줘.');return}const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),scale=Math.min(1,1100/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);photos.push(c.toDataURL('image/jpeg',.72));drawPhotos();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);ev.target.value=''}
-function drawPhotos(){const el=document.getElementById('photoPreview');el.replaceChildren();photos.forEach((src,i)=>{let wrap=document.createElement('div'),img=document.createElement('img'),btn=document.createElement('button');img.src=src;btn.textContent='사진 삭제';btn.className='secondary';btn.onclick=()=>{if(confirm('사진을 삭제할까요?')){photos.splice(i,1);drawPhotos()}};wrap.append(img,btn);el.append(wrap)})}
-let strokes=[],currentStroke=null,eraser=false,hasDrawing=false;
-const canvas=document.getElementById('drawing'),ctx=canvas.getContext('2d');
-let stableCanvasHeight=0;
-function resizeCanvas(){
- const width=Math.max(300,Math.round(canvas.getBoundingClientRect().width));
- if(!stableCanvasHeight)stableCanvasHeight=Math.max(650,Math.round(window.innerHeight*.77));
- if(canvas.width!==width||canvas.height!==stableCanvasHeight){canvas.width=width;canvas.height=stableCanvasHeight;redraw()}
-}
-function setEraser(value){
- eraser=value;
- const pen=document.getElementById('penTool'),rubber=document.getElementById('eraserTool');
- pen.classList.toggle('selected-tool',!value);rubber.classList.toggle('selected-tool',value);
- pen.setAttribute('aria-pressed',String(!value));rubber.setAttribute('aria-pressed',String(value));
- pen.textContent=value?'✏️ 펜':'✓ ✏️ 펜 선택';
- rubber.textContent=value?'✓ 🧽 지우개 선택':'🧽 지우개';
- document.getElementById('status').textContent=value?'네모 지우개 선택':'펜 선택';document.getElementById('eraserOptions').style.display=value?'inline-flex':'none';saveToolSettings();
-}
-function drawStroke(st){if(!st.points.length)return;ctx.save();if(st.erase&&st.rectSize){ctx.globalCompositeOperation="destination-out";const half=st.rectSize/2;for(let i=0;i<st.points.length;i++){let a=st.points[i],b=st.points[Math.max(0,i-1)];const ax=a[0]*canvas.width,ay=a[1]*canvas.height,bx=b[0]*canvas.width,by=b[1]*canvas.height;const steps=Math.max(1,Math.ceil(Math.hypot(ax-bx,ay-by)/Math.max(2,st.rectSize/4)));for(let k=0;k<=steps;k++){const x=bx+(ax-bx)*k/steps,y=by+(ay-by)*k/steps;ctx.fillRect(x-half,y-half,st.rectSize,st.rectSize)}}ctx.restore();return;}ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation=st.erase?'destination-out':'source-over';ctx.strokeStyle=st.color;ctx.lineWidth=st.size;ctx.beginPath();st.points.forEach((pt,i)=>i?ctx.lineTo(pt[0]*canvas.width,pt[1]*canvas.height):ctx.moveTo(pt[0]*canvas.width,pt[1]*canvas.height));if(st.points.length===1){let p=st.points[0];ctx.lineTo(p[0]*canvas.width+.01,p[1]*canvas.height+.01)}ctx.stroke();ctx.restore()}
-function redraw(){ctx.clearRect(0,0,canvas.width,canvas.height);strokes.forEach(drawStroke);if(currentStroke)drawStroke(currentStroke)}
-function point(ev){let r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height))]}
-// Palm rejection: accept only pen pointers in Pencil-only mode.
-// Track the active pointer ID so stray touch events cannot alter the pen stroke.
-let activePointerId=null;
-function acceptsPointer(ev){const mode=document.getElementById('inputMode').value;return mode==='pen'?ev.pointerType==='pen':(ev.pointerType==='pen'||ev.pointerType==='touch'||ev.pointerType==='mouse')}
-let drawPending=false;
-function queueDraw(){if(drawPending)return;drawPending=true;requestAnimationFrame(()=>{drawPending=false;redraw()})}
-function addPointerPoint(ev){if(!currentStroke)return;const events=typeof ev.getCoalescedEvents==='function'?ev.getCoalescedEvents():[ev];for(const e of events){const pt=point(e),last=currentStroke.points[currentStroke.points.length-1];if(!last||Math.abs(last[0]-pt[0])+Math.abs(last[1]-pt[1])>0.00004)currentStroke.points.push(pt)}}
-const paperSurface=document.getElementById('paperSurface');
-paperSurface.addEventListener('touchmove',ev=>{if(ev.cancelable)ev.preventDefault()},{passive:false});
-canvas.addEventListener('contextmenu',ev=>ev.preventDefault());
-canvas.addEventListener('selectstart',ev=>ev.preventDefault());
-canvas.addEventListener('dragstart',ev=>ev.preventDefault());
-canvas.addEventListener('pointerdown',ev=>{
- if(activePointerId!==null||!acceptsPointer(ev)||(ev.pointerType==='mouse'&&ev.button!==0))return;
- ev.preventDefault();activePointerId=ev.pointerId;
- try{canvas.setPointerCapture(ev.pointerId)}catch(e){}
- currentStroke={color:document.getElementById('penColor').value,size:Number(document.getElementById('penSize').value),erase:eraser,rectSize:eraser?Number(document.getElementById("eraserSize").value):0,points:[point(ev)]};queueDraw();
-},{passive:false});
-canvas.addEventListener('pointermove',ev=>{
- if(activePointerId!==ev.pointerId||!currentStroke)return;
- ev.preventDefault();addPointerPoint(ev);queueDraw();
-},{passive:false});
-function endStroke(ev){if(activePointerId!==ev.pointerId)return;ev.preventDefault();activePointerId=null;if(!currentStroke)return;
- addPointerPoint(ev);if(currentStroke.points.length)strokes.push(currentStroke);currentStroke=null;hasDrawing=strokes.length>0;queueDraw();
-}
-canvas.addEventListener('pointerup',endStroke,{passive:false});
-canvas.addEventListener('pointercancel',ev=>{if(activePointerId!==ev.pointerId)return;activePointerId=null;currentStroke=null;queueDraw()},{passive:false});
-canvas.addEventListener('lostpointercapture',ev=>{if(activePointerId===ev.pointerId)endStroke(ev)});
-document.getElementById('inputMode').addEventListener('change',()=>{activePointerId=null;currentStroke=null;redraw()});
-function undoStroke(){strokes.pop();hasDrawing=strokes.length>0;redraw()}
-function clearDrawing(){if(!confirm('현재 필기를 모두 지울까요? 저장 전까지는 기존 메모에 반영되지 않습니다.'))return;strokes=[];hasDrawing=false;redraw()}
-function exportDrawing(){return strokes.length?JSON.stringify(strokes):null}
-function loadDrawing(raw){drawPending=false;try{let parsed=raw?JSON.parse(raw):[];strokes=Array.isArray(parsed)?parsed:[]}catch(e){strokes=[];alert('이 메모의 필기 데이터를 읽지 못했습니다.')}currentStroke=null;hasDrawing=strokes.length>0;resizeCanvas();redraw()}
-window.addEventListener('resize',resizeCanvas);
-
-/* v1.3.8: independent tool preferences, no memo data migration */
-const TOOL_PREF_KEY='sg_smart_memo_tool_settings_v1';
-function saveToolSettings(){
- try{const get=id=>document.getElementById(id).value;
- localStorage.setItem(TOOL_PREF_KEY,JSON.stringify({color:get('penColor'),size:get('penSize'),eraser, paper:get('paperType'),spacing:get('paperSpacing'),mode:get('inputMode'),eraserSize:get('eraserSize')}));}catch(e){}
-}
-function restoreToolSettings(){
- try{const p=JSON.parse(localStorage.getItem(TOOL_PREF_KEY)||'null');if(!p)return;
- const apply=(id,value)=>{const el=document.getElementById(id);if(value!==undefined&&value!==null&&Array.from(el.options||[]).length===0)el.value=String(value);else if(value!==undefined&&value!==null&&Array.from(el.options).some(o=>o.value===String(value)))el.value=String(value)};
- apply('eraserSize',p.eraserSize);apply('penColor',p.color);apply('penSize',p.size);apply('paperType',p.paper);apply('paperSpacing',p.spacing);apply('inputMode',p.mode);
- document.getElementById('penSizeValue').textContent=Number(document.getElementById('penSize').value).toFixed(1);
- setEraser(!!p.eraser);
- }catch(e){}
-}
-['penColor','penSize','inputMode'].forEach(id=>document.getElementById(id).addEventListener('input',saveToolSettings));
-['paperType','paperSpacing'].forEach(id=>document.getElementById(id).addEventListener('change',saveToolSettings));
-restoreToolSettings();setEraser(eraser);
-
-render();changePaper();updatePageCount();
-// Start directly in the writing workspace. Saved documents remain in the list.
-newMemo();
-</script><script id="diaryScript">
-/* v1.5.0 diary layer; original memo store sg_smart_memo_v1 remains untouched. */
-const DIARY_KEY='sg_smart_diary_v1';
-let diary={cover:{title:'',affiliation:'',name:''},notes:{},days:{}};
-try{let old=JSON.parse(localStorage.getItem(DIARY_KEY)||'null');if(old&&typeof old==='object'){diary={cover:old.cover||diary.cover,notes:old.notes||{},days:old.days||{}}}}catch(e){alert('다이어리 저장 자료를 읽지 못했습니다. 기존 자료는 덮어쓰지 않습니다.')}
-let diaryTab='cover',diaryDate=new Date().toLocaleDateString('sv-SE'),diaryYear=2027,diaryMonth=1,diaryDayPage=0,diaryDirty=false;
-const origNewMemo=newMemo,origOpenMemo=openMemo,origShowList=showList,origSaveMemo=saveMemo;
-const pane=document.getElementById('diaryPane'),datebar=document.getElementById('diaryDatebar'),bottom=document.getElementById('diaryBottom');
-function diaryPersist(){try{localStorage.setItem(DIARY_KEY,JSON.stringify(diary));diaryDirty=false;return true}catch(e){alert('저장 공간이 부족합니다. 백업을 먼저 해주세요.');return false}}
-function diaryText(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
-function diaryBtn(label,fn){let b=diaryText('button','',label);b.type='button';b.onclick=fn;return b}
-function diaryInput(value,cb,placeholder=''){let x=document.createElement('input');x.value=value||'';x.placeholder=placeholder;x.oninput=()=>{cb(x.value);diaryPersist()};return x}
-function diaryArea(key,placeholder){let t=document.createElement('textarea');t.placeholder=placeholder||'Apple Pencil 필기는 일일/메모장 탭에서 사용할 수 있어요.';t.value=diary.notes[key]||'';t.oninput=()=>{diary.notes[key]=t.value;diaryPersist()};return t}
-function diaryCard(title){let c=diaryText('div','diaryCard');if(title)c.append(diaryText('h2','',title));pane.append(c);return c}
-function dayRecord(){if(!diary.days[diaryDate])diary.days[diaryDate]={pages:[null],content:'',paper:'plain',spacing:30};return diary.days[diaryDate]}
-function diaryCapture(){if(diaryTab!=='daily')return;syncPage();const d=dayRecord();d.pages=pages.slice();d.content=document.getElementById('content').value;d.paper=document.getElementById('paperType').value;d.spacing=Number(document.getElementById('paperSpacing').value);diaryPersist()}
-function diarySwitch(tab){if(diaryTab==='daily')diaryCapture();diaryTab=tab;pane.replaceChildren();document.body.classList.remove('diary-writing');document.getElementById('editView').classList.add('hidden');document.getElementById('listView').classList.add('hidden');document.body.classList.remove('writing-mode');datebar.classList.add('hidden');bottom.classList.remove('hidden');document.querySelector('main').classList.add('hidden');document.querySelectorAll('#diaryNav button').forEach(b=>b.classList.toggle('chosen',b.dataset.diary===tab));if(tab==='cover')diaryCover();if(tab==='calendar')diaryCalendar();if(tab==='annual')diaryAnnual();if(tab==='monthly')diaryMonthly();if(tab==='weekly')diaryWeekly();if(tab==='daily')diaryDaily();if(tab==='memo')diaryMemo();window.scrollTo(0,0)}
-function diaryCover(){const c=diaryText('div','cover');pane.append(c);c.append(diaryText('h2','','나의 스마트 업무 다이어리'));[['title','제목'],['affiliation','소속'],['name','이름']].forEach(([key,label])=>{c.append(diaryText('label','',label+' :'));c.append(diaryInput(diary.cover[key],v=>diary.cover[key]=v,label+' 입력'))});c.append(diaryBtn('다이어리 펼치기 →',()=>diarySwitch('calendar')))}
-function monthCalendar(year,month,host,compact=false){const grid=diaryText('div','calendarGrid');host.append(grid);['월','화','수','목','금','토','일'].forEach((d,i)=>{const e=diaryText('div','weekday',d);e.style.color=i===6?'#c34b64':i===5?'#3d74bd':'';grid.append(e)});const first=(new Date(year,month-1,1).getDay()+6)%7;for(let i=0;i<first;i++)grid.append(diaryText('span'));const count=new Date(year,month,0).getDate();for(let day=1;day<=count;day++){const ds=`${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;let b=diaryBtn(String(day)+(diary.days[ds]?' •':''),()=>{diaryDate=ds;diarySwitch('daily')});if(ds===new Date().toLocaleDateString('sv-SE'))b.classList.add('today');grid.append(b)}if(compact)grid.style.fontSize='11px'}
-function diaryCalendar(){const c=diaryCard('2027~2030 연도 달력');const yr=diaryText('div','yearButtons');c.append(yr);for(let y=2027;y<=2030;y++){let b=diaryBtn(String(y),()=>{diaryYear=y;diarySwitch('calendar')});if(y===diaryYear)b.classList.add('chosen');yr.append(b)}const months=diaryText('div','monthGrid');c.append(months);for(let m=1;m<=12;m++){const box=diaryText('div','diaryCard');box.style.margin='4px 0';box.append(diaryBtn(m+'월',()=>{diaryMonth=m;diarySwitch('monthly')}));monthCalendar(diaryYear,m,box,true);months.append(box)}}
-function diaryAnnual(){const c=diaryCard('연간 플랜');const a=diaryText('div','diaryActions');c.append(a);for(let y=2027;y<=2030;y++)a.append(diaryBtn(y+'년',()=>{diaryYear=y;diarySwitch('annual')}));c.append(diaryText('h3','',diaryYear+'년 목표 및 주요 업무'));c.append(diaryArea('annual:'+diaryYear,'연간 목표 / 주요 프로젝트 / 중요한 일정'));const table=diaryText('table','planTable');c.append(table);for(let m=1;m<=12;m++){let tr=document.createElement('tr'),th=diaryText('th','',m+'월'),td=document.createElement('td');td.append(diaryArea('annual:'+diaryYear+':'+m,m+'월 주요 계획'));tr.append(th,td);table.append(tr)}}
-function monthPicker(c){const bar=diaryText('div','diaryActions');c.append(bar);const y=document.createElement('select');for(let n=2027;n<=2030;n++){const o=document.createElement('option');o.value=n;o.textContent=n+'년';y.append(o)}y.value=diaryYear;y.onchange=()=>{diaryYear=Number(y.value);diarySwitch(diaryTab)};bar.append(y);const m=document.createElement('select');for(let n=1;n<=12;n++){let o=document.createElement('option');o.value=n;o.textContent=n+'월';m.append(o)}m.value=diaryMonth;m.onchange=()=>{diaryMonth=Number(m.value);diarySwitch(diaryTab)};bar.append(m)}
-function diaryMonthly(){const c=diaryCard('월간 플랜');monthPicker(c);c.append(diaryText('h3','',`${diaryYear}년 ${diaryMonth}월`));monthCalendar(diaryYear,diaryMonth,c);c.append(diaryText('h3','','월간 목표 · 중요 일정'));c.append(diaryArea(`monthly:${diaryYear}-${diaryMonth}`,'월간 업무 계획 및 목표'))}
-function diaryWeekly(){const c=diaryCard('주간 플랜');const bar=diaryText('div','diaryActions');c.append(bar);let dt=document.createElement('input');dt.type='date';dt.value=diaryDate;dt.onchange=()=>{diaryDate=dt.value;diarySwitch('weekly')};bar.append(dt);const base=new Date(diaryDate+'T12:00:00');base.setDate(base.getDate()-(base.getDay()+6)%7);let start=base.toLocaleDateString('sv-SE');c.append(diaryText('h3','',start+' 주간 계획'));c.append(diaryArea('weekly:'+start,'이번 주 주요 목표 및 업무'));for(let i=0;i<7;i++){const d=new Date(base);d.setDate(base.getDate()+i);const ds=d.toLocaleDateString('sv-SE');const block=diaryText('div','diaryCard');c.append(block);block.append(diaryBtn(['월','화','수','목','금','토','일'][i]+'요일 '+ds+' → 일일 필기',()=>{diaryDate=ds;diarySwitch('daily')}));block.append(diaryArea('weekly:'+start+':'+i,'일정 및 할 일'))}}
-function diaryDaily(){pane.append(diaryText('h2','','일일 플랜 · 손글씨 필기'));const bar=diaryText('div','diaryActions');pane.append(bar);let dt=document.createElement('input');dt.type='date';dt.value=diaryDate;dt.onchange=()=>{diaryCapture();diaryDate=dt.value;diarySwitch('daily')};bar.append(dt);bar.append(diaryBtn('◀ 전날',()=>diaryStep(-1)),diaryBtn('다음날 ▶',()=>diaryStep(1)));document.querySelector('main').classList.remove('hidden');document.getElementById('editView').classList.remove('hidden');document.body.classList.add('diary-writing','writing-mode');const d=dayRecord();pages=Array.isArray(d.pages)&&d.pages.length?d.pages.slice():[null];pageIndex=0;document.getElementById('title').value=diaryDate+' 업무 기록';document.getElementById('content').value=d.content||'';document.getElementById('category').value='회사';document.getElementById('paperType').value=d.paper||'plain';document.getElementById('paperSpacing').value=String(d.spacing||30);loadDrawing(pages[0]);updatePageCount();changePaper();document.getElementById('status').textContent='일일 필기: 날짜별로 별도 저장됩니다.';document.getElementById('content').oninput=()=>diaryCapture();document.getElementById('title').readOnly=true;const pcount=document.getElementById('pageCount');pcount.title='날짜별 페이지 수';requestAnimationFrame(()=>{resizeCanvas();window.scrollTo(0,0)})}
-function diaryStep(delta){diaryCapture();let d=new Date(diaryDate+'T12:00:00');d.setDate(d.getDate()+delta);diaryDate=d.toLocaleDateString('sv-SE');diarySwitch('daily')}
-function diaryMemo(){const c=diaryCard('자유 메모장');c.append(diaryBtn('＋ 새 메모 작성',()=>{document.querySelector('main').classList.remove('hidden');pane.replaceChildren();document.getElementById('title').readOnly=false;document.getElementById('content').oninput=null;origNewMemo();bottom.classList.remove('hidden')}));c.append(diaryBtn('📂 기존 메모 목록',()=>diaryOpen()));c.append(diaryText('p','small','기존 스마트 메모 자료는 그대로 유지됩니다.'))}
-function diaryNew(){if(diaryTab==='daily'){diaryCapture();if(!confirm('새 날짜의 일일 페이지로 이동할까요?'))return;diaryDate=new Date().toLocaleDateString('sv-SE');diarySwitch('daily')}else if(diaryTab==='memo'){diaryMemo();pane.querySelector('button')?.click()}else diarySwitch('daily')}
-function diaryOpen(){if(diaryTab==='daily')diaryCapture();diaryTab='memo';pane.replaceChildren();document.querySelector('main').classList.remove('hidden');document.getElementById('editView').classList.add('hidden');document.getElementById('listView').classList.remove('hidden');document.body.classList.remove('diary-writing','writing-mode');document.getElementById('title').readOnly=false;document.getElementById('content').oninput=null;render();document.querySelectorAll('#diaryNav button').forEach(b=>b.classList.toggle('chosen',b.dataset.diary==='memo'))}
-function diarySave(show){if(diaryTab==='daily'){diaryCapture();if(show)alert('일일 필기 저장 완료')}else if(document.getElementById('editView').classList.contains('hidden')===false&&diaryTab==='memo'){origSaveMemo()}else{diaryPersist();if(show)alert('다이어리 저장 완료')}}
-function diaryBackup(){diarySave(false);try{const blob=new Blob([JSON.stringify({app:'sg-smart-diary',version:1,diary,memos,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='smart-diary-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}catch(e){alert('백업 실패: '+e.message)}}
-const oldAddPage=addPage,oldPrevPage=prevPage,oldNextPage=nextPage,oldRemovePage=removePage;
-addPage=function(){if(diaryTab==='daily'){syncPage();pages.push(null);pageIndex=pages.length-1;loadDrawing(null);updatePageCount();diaryCapture();document.getElementById('status').textContent='빈 페이지 '+(pageIndex+1)+' / '+pages.length}else oldAddPage()};
-prevPage=function(){oldPrevPage();if(diaryTab==='daily')diaryCapture()};nextPage=function(){oldNextPage();if(diaryTab==='daily')diaryCapture()};removePage=function(){oldRemovePage();if(diaryTab==='daily')diaryCapture()};
-const oldUpdatePageCount=updatePageCount;updatePageCount=function(){oldUpdatePageCount();if(diaryTab==='daily'){const b=document.getElementById('addPageButton');if(b){b.disabled=false;b.title='현재 날짜에 빈 페이지 추가'}}};
-const oldEndStroke=endStroke; // schedule save after completed Pencil strokes
-canvas.addEventListener('pointerup',()=>{if(diaryTab==='daily')setTimeout(()=>diaryCapture(),50)});
-window.addEventListener('pagehide',()=>{if(diaryTab==='daily')diaryCapture()});
-document.querySelectorAll('#diaryNav button').forEach(b=>b.onclick=()=>diarySwitch(b.dataset.diary));
-// Existing save/list buttons should work for both original memos and dated pages.
-saveMemo=function(){if(diaryTab==='daily')diarySave(true);else origSaveMemo()};
-showList=function(){diaryOpen()};
-newMemo=function(){diarySwitch('memo');document.querySelector('main').classList.remove('hidden');pane.replaceChildren();document.getElementById('title').readOnly=false;document.getElementById('content').oninput=null;origNewMemo()};
-openMemo=function(id){diaryTab='memo';document.querySelector('main').classList.remove('hidden');pane.replaceChildren();document.getElementById('title').readOnly=false;document.getElementById('content').oninput=null;origOpenMemo(id)};
-// Prevent older 10-page restriction in dated mode; new page is always blank.
-// Restore cover as the entry screen.
-diarySwitch('cover');
-</script>
-<style>
-/* v1.5.1: compact year calendar and top-positioned writing canvas */
-.monthGrid .calendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;min-width:0}
-.monthGrid .calendarGrid button{min-width:0;width:100%;padding:4px 0;font-size:clamp(9px,1.7vw,12px);border-radius:5px;white-space:nowrap}
-.monthGrid .diaryCard{min-width:0;overflow:hidden;padding:5px}
-.monthGrid .weekday{font-size:10px;text-align:center}
-@media(max-width:650px){.monthGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:390px){.monthGrid{grid-template-columns:1fr!important}}
-body.diary-writing #editView{display:flex!important;flex-direction:column}
-body.diary-writing #editView>.drawpanel{order:-5}
-body.diary-writing #editView>#title{order:-4}
-body.diary-writing #editView>#category{order:-3}
-body.diary-writing #editView>#content{order:-2}
-body.diary-writing #editView>.extras{order:0}
-.diary-jump,.page-jump{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:7px 0}
-.diary-jump button{padding:7px 10px;font-size:12px}
-.page-jump select{width:auto;min-width:125px;padding:7px}
-</style>
+/* 4.2.0 original layout refinement; data logic and storage key unchanged */
+header{padding:17px 18px 12px!important}header h1{font-size:20px}main{max-width:760px}.hero{background:linear-gradient(135deg,#f7d9ed,#e9e0ff)!important;border:1px solid #e6c8e9!important}.hero-total{font-size:clamp(27px,7vw,39px);font-weight:850;color:#6c4383;letter-spacing:-1px;margin:10px 0 18px;overflow-wrap:anywhere}.hero-actions{display:flex;gap:9px}.hero-actions button{flex:1}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.quick-grid button{background:#fffafd!important;color:#75577f!important;border:1px solid #e7d4e9;border-radius:16px;min-height:73px;padding:10px 2px;font-size:22px;box-shadow:0 3px 12px #9b70a214}.quick-grid span{display:block;font-size:12px;font-weight:700;margin-top:4px}.metric{border:1px solid #ecd8ef}.panel h3{color:#684a77;font-size:16px}.item{min-width:0}.item>div{min-width:0;overflow-wrap:anywhere}nav button{font-size:12px!important}#entry>.panel:first-of-type:not(.hidden){display:none!important}
+</style></head><body><header><small>MY SMART MONEY MANAGER</small><h1>💙 상근이의 스마트 가계부</h1><small>내 아이폰에 저장하는 개인 가계부 · URL 실행판 4.2.0</small></header><main>
+<section id="home" class="active"><div class="panel hero"><small>나의 자산 현황</small><div class="hero-total" id="heroAssets">0원</div><div class="hero-actions"><button onclick="tab('entry')">＋ 거래 입력</button><button onclick="tab('accounts')">은행별 잔액</button></div></div><div class="quick-grid"><button onclick="tab('entry')">✍️<span>수기 입력</span></button><button onclick="tab('calendar')">📅<span>달력</span></button><button onclick="tab('accounts')">🏦<span>자산</span></button><button onclick="tab('stats')">📊<span>통계</span></button></div><div class="panel"><small>이번 달 수입·지출</small><div class="metrics"><div class="metric"><small>수입</small><strong class="green" id="income">0원</strong></div><div class="metric"><small>지출</small><strong class="pink" id="expense">0원</strong></div><div class="metric"><small>월간 수지</small><strong id="net">0원</strong></div><div class="metric"><small>전체 자산 총액</small><strong class="blue" id="assetsTotal">0원</strong></div><div class="metric"><small>현금 수입 누계</small><strong class="green" id="cashIncome">0원</strong></div><div class="metric"><small>현금 지출 누계</small><strong class="pink" id="cashExpense">0원</strong></div></div></div><div class="panel"><h3>현금·은행·상품권 잔액</h3><div id="assetBreakdown"></div></div><div class="panel"><h3>최근 거래</h3><div id="recent"></div><div class="panel" style="margin-top:14px"><h3>금융잔액 현황</h3><div id="balanceSummary"></div><button class="alt" onclick="tab('accounts')">은행별 잔액 보기</button></div><button onclick="tab('entry')">＋ 거래 기록</button></div></section>
+<section id="entry"><div class="panel hidden" id="smsPanel"><h3>📩 카드·은행 문자 / 쇼핑 주문서 인식</h3><p class="muted">문자 내용을 복사해 붙여넣으면 거래 입력칸에 미리 채워 줘. 저장은 직접 확인 후 진행해.</p><textarea id="smsText" rows="6" placeholder="예: [Web발신] KB국민체크(2036) 11/14 14:40 51,990원 이마트 서산점 사용"></textarea><button type="button" onclick="parseSmsToForm()">문자 분석 · 거래 입력</button> <button type="button" class="alt" onclick="prepareSmsEntry()">새 문자 입력 준비</button> <button type="button" class="alt" onclick="document.getElementById('smsText').value=''">내용 지우기</button><button type="button" onclick="pasteSmsCapture()">📋 캡처 이미지 붙여넣기</button> <label>📷 메시지 캡처 이미지 선택<input id="smsImage" type="file" accept="image/*" onchange="handleSmsImage(this.files?.[0])"></label><button type="button" onclick="recognizeSmsImage()">캡처·주문서 인식 · 거래 입력</button><p class="muted">캡처 붙여넣기 버튼을 누르거나 사진 앱에서 이미지를 선택해 줘. iOS에서 클립보드 이미지 접근이 제한되면 이미지 선택을 이용해 줘. 인식 엔진은 처음 실행할 때 인터넷으로 불러오며, 이미지는 기기에서 분석해. 인식이 어려우면 iPhone 사진 앱의 라이브 텍스트로 글자를 복사해 붙여넣어 줘.</p><p id="smsStatus" class="notice" role="status">문자에 포함된 개인정보는 분석을 위해 외부 서버로 보내지 않아.</p></div><div class="panel"><h3>✍️ 수기 거래 입력 · 수정</h3><p class="muted">기존 거래를 수정할 때 이미 수동으로 잔액을 조정했다면 이중 차감되지 않도록 확인해 줘.</p><form id="txform"><input type="hidden" id="txid"><label>날짜<input type="date" id="date" required></label><label>구분<select id="type"><option>지출</option><option>수입</option><option>이체</option></select></label><label>분류<select id="category"></select></label><div class="row" style="margin:-4px 0 12px"><button type="button" class="alt" onclick="editSelectedCategory()">✎ 선택 항목 수정</button><button type="button" class="danger" onclick="deleteSelectedCategory()">선택 항목 삭제</button></div><div class="row" style="align-items:end"><label style="flex:2">목록에 없는 새 항목<input id="quickCategoryName" placeholder="예: 환급금, 특별수당"></label><button type="button" style="flex:1;margin-bottom:12px" onclick="quickAddCategory()">＋ 항목 추가</button></div><label>내용<input id="description" required placeholder="예: 편의점"></label><label>금액 (원)<input id="amount" type="text" inputmode="numeric" pattern="[0-9,]*" required></label><label>결제수단<select id="payment"><option value="현금">현금</option><option value="계좌입출금">계좌입출금</option><option value="체크카드">체크카드</option><option value="애플페이">애플페이</option><option value="상품권">상품권</option></select></label><label>자산 종류<select id="walletType" onchange="walletTypeChanged()"><option value="">은행</option><option value="cash">현금</option><option value="gift">상품권</option></select></label><label>은행 선택<select id="bankFilter" onchange="refreshAccountChoices(true)"><option value="">전체 은행</option></select></label><label>연결 계좌 / 현금 / 상품권<select id="account"><option value="">계좌 선택 안 함</option></select></label><label class="notice"><input type="checkbox" id="alreadyReflected" style="width:auto;margin-right:8px">이 거래 금액이 현재 계좌 잔액에 이미 반영되어 있음 (추가 차감 안 함)</label><div id="transferFields" class="hidden"><p class="notice">이체는 아래 출금·입금 자산만 선택하면 돼. 결제수단과 연결 계좌는 사용하지 않아.</p><div class="row"><button type="button" class="alt" onclick="chooseTransferPair('gift','cash')">상품권 → 현금</button><button type="button" class="alt" onclick="chooseTransferPair('cash','gift')">현금 → 상품권</button></div><label>이체 출금 자산<select id="transferFrom"></select></label><label>이체 입금 자산<select id="transferTo"></select></label></div><label>메모<textarea id="memo" rows="2"></textarea></label><p class="notice">현금 거래는 현금 자산을 먼저 등록하고 선택해 줘. 은행 입출금·애플페이 등 계좌 거래는 연결 계좌를 선택해 줘. 과거 거래가 이미 은행 잔액에 반영되어 있다면 중복 차감 방지 옵션을 체크해 줘.</p><p id="transferSaveStatus" class="notice hidden" role="status"></p><button type="submit">기록 저장</button> <button type="button" class="alt" onclick="resetForm()">새 기록</button></form></div><div class="panel"><h3>전체 거래내역</h3><div id="txlist"></div></div></section>
+<section id="calendar"><div class="panel"><div class="row"><button class="alt" onclick="moveMonth(-1)">‹ 이전</button><strong id="monthLabel"></strong><button class="alt" onclick="moveMonth(1)">다음 ›</button></div><div class="calendar" id="calgrid"></div><p class="muted">초록 표시: 해당 날짜의 금융잔액 기록 · 날짜를 누르면 상세 내역을 확인할 수 있어.</p><div class="panel cal-detail" id="calDetail"><p class="muted">날짜를 선택해 줘.</p></div></div></section>
+<section id="accounts"><div class="panel"><h3>은행별 금융잔액</h3><p class="muted">등록된 계좌와 연결된 거래는 자동 반영돼. 기존 거래는 자동 소급 차감하지 않아.</p><div id="accountList"></div><button class="alt" onclick="recordSnapshot()">오늘 잔액 전체 기록</button><p class="muted">잔액을 수정해 저장하면 그날의 금융잔액 기록이 자동으로 남아.</p></div><div class="panel"><h3>🔎 통장별 잔액 대조</h3><p class="muted">실제 통장 잔액을 입력하면 차이를 확인해. 대조만으로 계좌 잔액이나 거래내역은 변경되지 않아.</p><label>대조할 통장<select id="reconcileAccount" onchange="showReconcile()"></select></label><label>실제 통장 잔액 (원)<input id="reconcileActual" type="text" inputmode="numeric" placeholder="실제 잔액 입력" oninput="showReconcile()"></label><div id="reconcileResult" class="notice">통장을 선택하고 실제 잔액을 입력해 줘.</div><button type="button" class="alt" onclick="clearReconcile()">대조 입력 초기화</button></div><div class="panel"><h3>현금 · 상품권 잔액 관리</h3><p class="muted">현금과 상품권은 별도 자산으로 관리해. 기존 거래는 자동 소급 반영하지 않아.</p><div id="walletSummary"></div><label>종류<select id="walletKind"><option value="cash">현금</option><option value="gift">상품권</option></select></label><label>상품권 이름 (현금은 비워도 돼)<input id="walletName" placeholder="예: 롯데, 신세계, 현대오일뱅크, SK"></label><label>현재 잔액 (원)<input id="walletBalance" type="number" min="0" value="0"></label><button type="button" onclick="saveWallet()">현금·상품권 등록 / 잔액 설정</button><p class="muted">기존 항목의 이름 변경·삭제는 아래 목록에서 가능해. 연결 거래가 있는 항목은 삭제할 수 없어.</p></div><div class="panel"><h3>잔액 변동 기록</h3><div id="balanceHistory" class="history-table"></div></div><div class="panel"><h3>계좌 추가 · 수정</h3><form id="accountForm"><input type="hidden" id="aid"><label>은행<input id="bank" required></label><label>상품·계좌명<input id="aname" required></label><label>분류<select id="acat"><option>저축</option><option>적금</option><option>투자</option><option>연금</option><option>보험</option><option>기타</option></select></label><label>현재 잔액<input type="number" id="balance" required></label><button>계좌 저장</button> <button type="button" class="alt" onclick="clearAccount()">새 계좌</button></form></div><div class="panel"><h3>기타 자산·부채</h3><div id="assetList"></div><button onclick="addAsset()">＋ 자산·부채 추가</button></div><div class="panel hidden" id="assetEditor"><h3 id="assetEditorTitle">자산·부채 수정</h3><form id="assetForm"><input type="hidden" id="sid"><label>이름<input id="sname" required></label><label>구분<select id="stype"><option>자산</option><option>부채</option></select></label><label>금액 (원)<input type="number" id="svalue" min="0" step="1" required></label><button type="submit">변경 저장</button> <button type="button" class="alt" onclick="closeAssetEditor()">취소</button> <button type="button" class="danger hidden" id="deleteAssetBtn" onclick="deleteAsset()">삭제</button></form></div></section>
+<section id="stats"><div class="panel"><h3>월별 수입·지출 통계</h3><label>조회 연도<input id="statYear" type="number" min="2000" max="2100"></label><div id="statsList"></div></div><div class="panel"><h3>이번 달 지출 분류</h3><div id="catStats"></div></div></section>
+<section id="settings"><div class="panel"><h3>수입·지출 분류 관리</h3><label>관리할 구분<select id="categoryManageType" onchange="renderCategoryManager()"><option>수입</option><option>지출</option></select></label><div id="categoryManageList"></div><label>새 분류 이름<input id="newCategoryName" placeholder="추가할 분류"></label><button type="button" onclick="addCategory()">＋ 분류 추가</button><p class="muted">기존 거래의 분류 이름은 변경하거나 삭제하지 않아.</p></div><div class="panel"><h3>데이터 관리 · 4.2.0</h3><p>금융자료는 이 기기의 브라우저 저장공간에 저장돼. 「백업 다운로드」로 JSON 파일을 아이폰 파일 앱에 별도 보관해 줘. Safari 데이터 삭제나 앱 제거 시 웹앱 기록이 사라질 수 있어. GitHub 저장소에는 금융자료나 백업 JSON을 올리지 마.</p><p class="notice">과거 정산은 기존 Scriptable 앱에서 마무리하고 백업 파일로 복원해 줘.</p><div class="backup-actions"><button type="button" onclick="backup()">백업 다운로드</button><button type="button" class="alt" onclick="exportBackup()">백업 파일 내보내기</button><button type="button" class="alt" onclick="checkAppStatus()">앱 상태 진단</button></div><p class="muted">앱을 삭제하거나 Safari 웹사이트 데이터를 지우기 전에 반드시 백업 파일을 별도로 보관해 줘.</p><label for="importfile">백업 JSON 파일 선택</label><input type="file" id="importfile" accept=".json,application/json,text/plain"><button type="button" onclick="importSelectedBackup()">선택한 백업 불러오기</button><p id="importStatus" class="muted" role="status">백업 파일을 선택해 줘.</p><details><summary>파일 선택이 안 될 때: JSON 붙여넣기 복원</summary><textarea id="backupPaste" rows="5" placeholder="백업 JSON 내용을 여기에 붙여넣기"></textarea><button type="button" class="alt" onclick="importPastedBackup()">붙여넣은 백업 복원</button></details><p class="muted">복원하면 현재 자료가 교체돼. 먼저 백업해 줘.</p><button type="button" class="danger" onclick="wipe()">전체 데이터 초기화</button></div><div class="panel"><h3>설치 안내</h3><p>Safari에서 GitHub Pages 주소를 연 다음 공유 → 홈 화면에 추가해 줘. 기존 Scriptable 앱과 아이콘은 유지해 줘.</p></div></section>
+</main><nav><button onclick="tab('home')">⌂<br>홈</button><button onclick="tab('entry')">＋<br>거래</button><button onclick="tab('calendar')">▦<br>달력</button><button onclick="tab('accounts')">▣<br>자산</button><button onclick="tab('stats')">▥<br>통계</button><button onclick="tab('settings')">⚙<br>설정</button></nav>
 <script>
-/* v1.5.1 compatibility layer. Existing data keys and drawing engine retained. */
-(function(){
-const LAST_TAB_KEY='sg_diary_last_tab_v151';
-const tabs=['cover','calendar','annual','monthly','weekly','daily','memo'];
-const baseSwitch=diarySwitch;
-diarySwitch=function(tab){
-  baseSwitch(tab);
-  try{sessionStorage.setItem(LAST_TAB_KEY,tab);localStorage.setItem(LAST_TAB_KEY,tab)}catch(e){}
-  if(tab==='daily'||tab==='memo'){
-    const edit=document.getElementById('editView');
-    if(!edit.classList.contains('hidden')){
-      document.body.classList.add('diary-writing','writing-mode');
-      const drawing=edit.querySelector('.drawpanel');
-      if(drawing){
-        let jump=drawing.querySelector('.page-jump');
-        if(!jump){jump=document.createElement('div');jump.className='page-jump';jump.innerHTML='<label>필기 페이지 이동 <select aria-label="필기 페이지 선택"></select></label>';drawing.querySelector('.toolbar:nth-of-type(2)')?.append(jump);}
-        const sel=jump.querySelector('select');
-        if(sel){sel.replaceChildren();pages.forEach((_,i)=>{let o=new Option((i+1)+'페이지',String(i));sel.add(o)});sel.value=String(pageIndex);sel.onchange=()=>{syncPage();pageIndex=Number(sel.value);loadDrawing(pages[pageIndex]);updatePageCount();window.scrollTo(0,0)}}
-      }
-    }
-  }
-  const bar=document.createElement('div');bar.className='diary-jump';
-  for(const t of tabs){if(t===tab)continue;const names={cover:'표지',calendar:'연도',annual:'연간',monthly:'월간',weekly:'주간',daily:'일일',memo:'메모장'};let b=document.createElement('button');b.textContent=names[t]+' →';b.onclick=()=>diarySwitch(t);bar.append(b)}
-  if(tab!=='daily' && tab!=='memo')pane.prepend(bar);
-};
-const originalCalendar=diaryCalendar;
-diaryCalendar=function(){
-  originalCalendar();
-  const heading=pane.querySelector('h2');if(heading)heading.textContent='2026년 12월 ~ 2035년 12월 연도 달력';
-  const yearbar=pane.querySelector('.yearButtons');
-  if(yearbar){
-    yearbar.replaceChildren();
-    for(let y=2026;y<=2035;y++){let b=diaryBtn(y+'년',()=>{diaryYear=y;diarySwitch('calendar')});if(y===diaryYear)b.classList.add('chosen');yearbar.append(b)}
-  }
-  if(diaryYear===2026){
-    const monthGrid=pane.querySelector('.monthGrid');
-    if(monthGrid)Array.from(monthGrid.children).slice(0,11).forEach(e=>e.remove());
-  }
-};
-const oldAnnual=diaryAnnual;
-diaryAnnual=function(){oldAnnual();const a=pane.querySelector('.diaryActions');if(a){a.replaceChildren();for(let y=2026;y<=2035;y++)a.append(diaryBtn(y+'년',()=>{diaryYear=y;diarySwitch('annual')}))}};
-const oldPicker=monthPicker;
-monthPicker=function(c){oldPicker(c);const y=c.querySelector('select');if(y){y.replaceChildren();for(let n=2026;n<=2035;n++)y.add(new Option(n+'년',n));y.value=String(diaryYear)}};
-const oldMonthCalendar=monthCalendar;
-monthCalendar=function(year,month,host,compact){
-  oldMonthCalendar(year,month,host,compact);
-  if(year===2026&&month<12){host.querySelector('.calendarGrid')?.remove();return}
-  host.querySelectorAll('.calendarGrid button').forEach(b=>{const day=parseInt(b.textContent,10);if(!Number.isFinite(day))return;b.onclick=()=>{diaryYear=year;diaryMonth=month;diaryDate=year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');diarySwitch('daily');window.scrollTo(0,0)}});
-};
-const oldCount=updatePageCount;
-updatePageCount=function(){oldCount();document.querySelectorAll('.page-jump select').forEach(sel=>{sel.replaceChildren();pages.forEach((_,i)=>sel.add(new Option((i+1)+'페이지',String(i))));sel.value=String(pageIndex)})};
-const oldMemo=diaryMemo;
-diaryMemo=function(){oldMemo();const start=pane.querySelector('button');if(start){start.textContent='✍️ 손글씨 메모 작성';}};
-const oldNew=newMemo;
-newMemo=function(){oldNew();document.body.classList.add('diary-writing');const edit=document.getElementById('editView');const drawing=edit.querySelector('.drawpanel');if(drawing){let jump=drawing.querySelector('.page-jump');if(!jump){jump=document.createElement('div');jump.className='page-jump';drawing.querySelector('.toolbar:nth-of-type(2)')?.append(jump)}jump.innerHTML='<label>필기 페이지 이동 <select aria-label="필기 페이지 선택"></select></label>';const sel=jump.querySelector('select');sel.onchange=()=>{syncPage();pageIndex=Number(sel.value);loadDrawing(pages[pageIndex]);updatePageCount()};updatePageCount()}};
-const oldOpen=openMemo;
-openMemo=function(id){oldOpen(id);document.body.classList.add('diary-writing');newMemoPageSelect()};
-function newMemoPageSelect(){
- const drawing=document.querySelector('#editView .drawpanel');if(!drawing)return;
- let jump=drawing.querySelector('.page-jump');if(!jump){jump=document.createElement('div');jump.className='page-jump';drawing.querySelector('.toolbar:nth-of-type(2)')?.append(jump)}
- jump.innerHTML='<label>필기 페이지 이동 <select aria-label="필기 페이지 선택"></select></label>';
- jump.querySelector('select').onchange=e=>{syncPage();pageIndex=Number(e.target.value);loadDrawing(pages[pageIndex]);updatePageCount()};
- updatePageCount();
+
+window.__initialNativeData=null;
+const KEY='sanggeun-budget-web-4.1.20';let db;try{db=JSON.parse(window.__initialNativeData||localStorage.getItem(KEY))}catch(e){}if(!db||!Array.isArray(db.transactions))db={version:1,transactions:[],accounts:[],assets:[],budgets:{}};if(!Array.isArray(db.accounts))db.accounts=[];if(!Array.isArray(db.assets))db.assets=[];if(!Array.isArray(db.balanceHistory))db.balanceHistory=[];if(!Array.isArray(db.wallets))db.wallets=[];for(const [kind,name] of [['cash','현금'],['gift','롯데'],['gift','신세계'],['gift','현대오일뱅크'],['gift','SK']]){if(!db.wallets.some(w=>w.kind===kind&&w.name===name))db.wallets.push({id:uidPlaceholder(kind,name),kind,name,balance:0})}function uidPlaceholder(k,n){return 'wallet_'+k+'_'+encodeURIComponent(n)}
+const $=id=>document.getElementById(id),won=n=>Math.round(Number(n)||0).toLocaleString('ko-KR')+'원',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let month=new Date();month.setDate(1);const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const uid=p=>p+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+function save(){try{const raw=JSON.stringify(db);localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error('저장 검증 실패');render();return true}catch(e){alert('저장 실패: '+e.message);return false}}
+function tab(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',['home','entry','calendar','accounts','stats','settings'][i]===id));render();if(id==='settings')renderCategoryManager();window.scrollTo(0,0)}function monthTx(){let d=new Date(),ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return db.transactions.filter(t=>t.date?.startsWith(ym))}
+function render(){refreshAccountChoices();renderWallets();refreshTransferOptions();let t=monthTx(),inc=t.filter(x=>x.type==='수입').reduce((s,x)=>s+Number(x.amount||0),0),exp=t.filter(x=>x.type==='지출').reduce((s,x)=>s+Number(x.amount||0),0),assetSum=db.accounts.reduce((s,a)=>s+Number(a.balance||0),0)+db.wallets.reduce((s,a)=>s+Number(a.balance||0),0)+db.assets.reduce((s,a)=>s+(a.type==='부채'?-1:1)*Number(a.value||0),0);$('income').textContent=won(inc);$('expense').textContent=won(exp);$('net').textContent=won(inc-exp);$('assetsTotal').textContent=won(assetSum);if($('heroAssets'))$('heroAssets').textContent=won(assetSum);$('cashIncome').textContent=won(db.transactions.filter(x=>x.payment==='현금'&&x.type==='수입').reduce((s,x)=>s+Number(x.amount||0),0));$('cashExpense').textContent=won(db.transactions.filter(x=>x.payment==='현금'&&x.type==='지출').reduce((s,x)=>s+Number(x.amount||0),0));let sorted=[...db.transactions].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));$('recent').innerHTML=sorted.slice(0,5).map(t=>`<div class="item"><div>${esc(t.date)} · ${esc(t.description)}<br><small>${esc(t.category)}</small></div><b>${t.type==='지출'?'-':''}${won(t.amount)}</b></div>`).join('')||'<p class="muted">기록이 없어. 거래를 추가해 줘.</p>';$('txlist').innerHTML=sorted.map(t=>`<div class="item"><div>${esc(t.date)} · ${esc(t.description)}<br><small>${esc(t.type)} · ${esc(t.category)} · ${won(t.amount)}${t.appliedAccountId?' · 계좌 반영':''}</small></div><div><button onclick="editTx('${t.id}')">수정</button> <button class="danger" onclick="delTx('${t.id}')">삭제</button></div></div>`).join('')||'<p class="muted">거래 없음</p>';renderCal();renderAccounts();renderStats();renderBalanceSummary()}
+const defaultCategories={수입:['월급','부수입','용돈','상여','금융소득','기타','출장경비','년차수당','중고차 매매','자동차세환급','휴가비'],지출:['식비','카페','교통','주거','통신','쇼핑','의료','보험','여가','교육','도서','급여','저축','기타'],이체:['이체']};
+if(!db.categories||typeof db.categories!=='object')db.categories={};
+for(const kind of Object.keys(defaultCategories)){if(!Array.isArray(db.categories[kind]))db.categories[kind]=[...defaultCategories[kind]];}if(!db.categories['지출'].includes('도서'))db.categories['지출'].push('도서');
+function refreshCategories(preserve=true){const el=$('category');if(!el)return;const old=preserve?el.value:'';const kind=$('type').value;const names=db.categories[kind]||defaultCategories[kind]||[];el.innerHTML=names.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(old&&names.includes(old))el.value=old;}
+$('type').addEventListener('change',()=>{refreshCategories(false);syncTransferUI()});
+function quickAddCategory(){const kind=$('type').value;const input=$('quickCategoryName');const name=input.value.trim();if(!name)return alert('추가할 항목 이름을 입력해 줘.');if(!db.categories[kind])db.categories[kind]=[];if(!db.categories[kind].includes(name)){db.categories[kind].push(name);save();}refreshCategories(false);$('category').value=name;input.value='';renderCategoryManager();alert(kind+' 항목에 '+name+' 추가 완료');}
+function renderCategoryManager(){const kind=$('categoryManageType')?.value;if(!kind)return;$('categoryManageList').innerHTML=(db.categories[kind]||[]).map((name,i)=>`<div class="item"><span>${esc(name)}</span><div><button type="button" class="alt" onclick="renameCategory(${i})">수정</button> <button type="button" class="danger" onclick="removeCategory(${i})">삭제</button></div></div>`).join('');}
+function addCategory(){const kind=$('categoryManageType').value,name=$('newCategoryName').value.trim();if(!name)return alert('분류 이름을 입력해 줘.');if(db.categories[kind].includes(name))return alert('이미 있는 분류야.');db.categories[kind].push(name);$('newCategoryName').value='';save();refreshCategories();renderCategoryManager();}
+async function renameCategory(i){const kind=$('categoryManageType').value,names=db.categories[kind]||[],old=names[i];if(!old)return;const name=await categoryDialog('기존 항목 수정',old,false);if(!name||name===old)return;if(names.includes(name))return alert('이미 있는 분류야.');names[i]=name;save();refreshCategories(false);renderCategoryManager();alert('항목 이름 수정 완료. 기존 거래내역은 그대로 유지돼.');}
+async function removeCategory(i){const kind=$('categoryManageType').value,names=db.categories[kind]||[],name=names[i];if(!name)return;if(names.length<=1)return alert('분류는 최소 1개가 필요해.');if(!await categoryDialog('⚠ 기존 항목 삭제: '+name,'',true))return;names.splice(i,1);save();refreshCategories(false);renderCategoryManager();alert('항목 목록에서 삭제했어. 기존 거래내역은 유지돼.');}
+function transferAssetLabel(id){const a=[...db.accounts,...db.wallets].find(x=>x.id===id);return a?(a.kind?walletName(a):(a.bank+' · '+a.name)):'';}
+function updateTransferDescription(){
+ if($('type').value!=='이체')return;
+ const from=transferAssetLabel($('transferFrom').value),to=transferAssetLabel($('transferTo').value);
+ const next=from&&to?from+' → '+to:'';
+ const field=$('description');
+ if(!field.dataset.manualTransfer||!field.value.trim()||field.value===field.dataset.autoTransfer){field.value=next;field.dataset.manualTransfer='';}
+ field.dataset.autoTransfer=next;
 }
-const oldDiarySave=diarySave;
-diarySave=function(show){oldDiarySave(show)}; // Keep existing completion message.
-const oldRestore=restoreFile;
-restoreFile=async function(ev){
- const file=ev.target.files[0];if(!file)return;
- try{
-  const obj=JSON.parse(await file.text());
-  if(obj.app==='sg-smart-diary'&&obj.diary&&typeof obj.diary==='object'&&Array.isArray(obj.memos)){
-   if(!confirm('다이어리와 메모를 백업 내용으로 복원할까요?'))return;
-   const prevDiary=JSON.stringify(diary),prevMemos=JSON.stringify(memos);
-   try{
-    diary=JSON.parse(JSON.stringify(obj.diary));memos=obj.memos;
-    diaryPersist();persist();alert('복원 완료!');diarySwitch('cover');
-   }catch(e){diary=JSON.parse(prevDiary);memos=JSON.parse(prevMemos);alert('복원 실패: '+e.message)}
-  }else await oldRestore(ev);
- }catch(e){alert('복원 실패: '+e.message)}
- finally{ev.target.value=''}
-};
-const restoreBtn=document.querySelector('#listView button[onclick*="restore"]');
-if(restoreBtn)restoreBtn.onclick=()=>document.getElementById('restore').click();
-const bar=document.querySelector('#diaryBottom');
-if(bar){
- const restoreButton=document.createElement('button');restoreButton.textContent='🔄 복원';
- restoreButton.onclick=()=>document.getElementById('restore').click();
- bar.append(restoreButton);
-}
-const last=(()=>{try{return localStorage.getItem(LAST_TAB_KEY)}catch(e){return null}})();
-diaryYear=Math.max(2026,Math.min(2035,diaryYear));
-if(last&&tabs.includes(last))diarySwitch(last);
-else diarySwitch('cover');
-})();
-</script>
-<style id="sg-v152-style">
-/* Keep the writing surface above text inputs in both writing tabs. */
-body.sg-writing-top #editView:not(.hidden){display:flex!important;flex-direction:column!important;gap:7px}
-body.sg-writing-top #editView>.drawpanel{order:0!important;width:100%;margin-top:0!important}
-body.sg-writing-top #editView>#title{order:1!important;width:100%}
-body.sg-writing-top #editView>#category{order:2!important;width:100%}
-body.sg-writing-top #editView>#content{order:3!important;width:100%}
-body.sg-writing-top #editView>.extras{order:4!important}
-body.sg-writing-top #editView>.toolbar{order:5!important}
-body.sg-writing-top #editView>#status{order:6!important}
-.sg-page-select{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 0}
-.sg-page-select select{width:auto;min-width:115px;max-width:180px;padding:7px}
-</style>
-<script id="sg-v152-script">
-(function(){
-  function pageMenu(){
-    const panel=document.querySelector('#editView .drawpanel');
-    if(!panel)return;
-    // Replace the older experimental dropdown to avoid duplicate controls.
-    panel.querySelectorAll('.page-jump').forEach(el=>el.remove());
-    let wrap=panel.querySelector('.sg-page-select');
-    if(!wrap){
-      wrap=document.createElement('label');wrap.className='sg-page-select';
-      wrap.append(document.createTextNode('페이지 선택 '));
-      const sel=document.createElement('select');sel.setAttribute('aria-label','필기 페이지 바로 이동');wrap.append(sel);
-      const heading=panel.querySelector('.drawing-heading');
-      if(heading)heading.after(wrap);else panel.prepend(wrap);
-    }
-    const sel=wrap.querySelector('select');
-    sel.replaceChildren();
-    pages.forEach((_,i)=>sel.add(new Option((i+1)+'페이지',String(i))));
-    sel.value=String(pageIndex);
-    sel.onchange=()=>{
-      if(activePointerId!==null){sel.value=String(pageIndex);return;}
-      syncPage();pageIndex=Number(sel.value);
-      loadDrawing(pages[pageIndex]||null);updatePageCount();
-    };
-  }
-  function showWritingTop(){
-    document.body.classList.add('sg-writing-top');
-    pageMenu();
-    requestAnimationFrame(()=>{
-      const panel=document.querySelector('#editView .drawpanel');
-      if(panel && !document.getElementById('editView').classList.contains('hidden')){
-        panel.scrollIntoView({block:'start',behavior:'instant'});
-        resizeCanvas();
-      }
-    });
-  }
-  const previousSwitch=diarySwitch;
-  diarySwitch=function(tab){
-    document.body.classList.remove('sg-writing-top');
-    previousSwitch(tab);
-    if(tab==='daily')showWritingTop();
-    if(tab==='memo'){
-      // Selecting Memo opens the handwriting editor immediately.
-      const create=pane.querySelector('button');
-      if(create)create.click();
-      showWritingTop();
-    }
-  };
-  const oldCount=updatePageCount;
-  updatePageCount=function(){oldCount();if(document.body.classList.contains('sg-writing-top'))pageMenu()};
-  const oldOpen=openMemo;
-  openMemo=function(id){oldOpen(id);showWritingTop()};
-  const oldNew=newMemo;
-  newMemo=function(){oldNew();if(diaryTab==='memo')showWritingTop()};
-  const oldOpenList=diaryOpen;
-  diaryOpen=function(){document.body.classList.remove('sg-writing-top');oldOpenList()};
-  // Refresh the page selector after new pages and navigation.
-  ['addPage','prevPage','nextPage','removePage'].forEach(name=>{
-    const original=({addPage,prevPage,nextPage,removePage})[name];
-    const replacement=function(){const result=original.apply(this,arguments);if(document.body.classList.contains('sg-writing-top'))pageMenu();return result};
-    if(name==='addPage')addPage=replacement;
-    if(name==='prevPage')prevPage=replacement;
-    if(name==='nextPage')nextPage=replacement;
-    if(name==='removePage')removePage=replacement;
-  });
-  document.querySelector('header .sub').textContent='v1.5.2 · 필기장 상단 배치 · 페이지 바로 이동 · 기기별 로컬 저장';
-})();
-</script><script id="somiMemoFeatures">
-(()=>{
- const $=id=>document.getElementById(id);
- const panel=document.querySelector('#editView .drawpanel');
- if(!panel)return;
- const bar=document.createElement('div');bar.id='somiFocusBar';
- bar.innerHTML='<button type="button" id="somiExitFocus">↩ 일반 화면</button><span id="somiZoomLabel">확대 100%</span><button type="button" id="somiResetZoom">100%</button><button type="button" id="somiFocusSave">💾 저장</button>';
- panel.prepend(bar);
- const surface=$('paperSurface');const frame=document.createElement('div');frame.id='somiZoomFrame';surface.parentNode.insertBefore(frame,surface);frame.appendChild(surface);
- let scale=1, startDist=0,startScale=1,pinch=false;
- function applyZoom(){
-  const pct=Math.round(scale*100);$('somiZoomLabel').textContent='확대 '+pct+'%';
-  surface.style.width=(scale*100)+'%';
-  // The drawing engine uses normalized coordinates and redraws on bitmap resize.
-  $('drawing').style.width='100%';
-  requestAnimationFrame(()=>{if(typeof resizeCanvas==='function')resizeCanvas()});
+$('description').addEventListener('input',()=>{if($('type').value==='이체')$('description').dataset.manualTransfer='yes'});
+for(const id of ['transferFrom','transferTo'])$(id).addEventListener('change',updateTransferDescription);
+function syncTransferUI(){
+ const isTransfer=$('type').value==='이체';
+ $('transferFields').classList.toggle('hidden',!isTransfer);
+ for(const id of ['payment','walletType','bankFilter','account','alreadyReflected']){
+   const node=$(id);const wrapper=node?.closest('label');if(wrapper)wrapper.classList.toggle('hidden',isTransfer);
  }
- function distance(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
- frame.addEventListener('touchstart',e=>{if(e.touches.length===2){pinch=true;startDist=distance(e.touches);startScale=scale;e.preventDefault()}},{passive:false,capture:true});
- frame.addEventListener('touchmove',e=>{if(pinch&&e.touches.length>=2){scale=Math.min(3,Math.max(0.7,startScale*distance(e.touches)/Math.max(1,startDist)));applyZoom();e.preventDefault();e.stopPropagation()}},{passive:false,capture:true});
- frame.addEventListener('touchend',e=>{if(e.touches.length<2)pinch=false},{passive:true});
- frame.addEventListener('touchcancel',()=>{pinch=false},{passive:true});
- $('somiResetZoom').onclick=()=>{scale=1;applyZoom();frame.scrollTo(0,0)};
- function focus(on){document.body.classList.toggle('somi-focus',on);requestAnimationFrame(()=>{if(typeof resizeCanvas==='function')resizeCanvas();window.scrollTo(0,0)})}
- $('somiExitFocus').onclick=()=>focus(false);
- $('somiFocusSave').onclick=()=>{if(typeof saveMemo==='function')saveMemo()};
- const oldNew=newMemo;
- newMemo=function(){oldNew.apply(this,arguments);focus(true)};
- const oldDiaryNew=typeof diaryNew==='function'?diaryNew:null;
- if(oldDiaryNew)diaryNew=function(){const result=oldDiaryNew.apply(this,arguments);focus(true);return result};
- const oldShowList=showList;
- showList=function(){focus(false);return oldShowList.apply(this,arguments)};
- const oldDiarySwitch=diarySwitch;
- diarySwitch=function(tab){focus(false);return oldDiarySwitch.apply(this,arguments)};
- const oldOpen=openMemo;
- openMemo=function(){focus(false);return oldOpen.apply(this,arguments)};
- // Restore the user's tool preferences after document initialization, which otherwise resets paper choices.
- function restorePreferences(){try{const p=JSON.parse(localStorage.getItem('sg_smart_memo_tool_settings_v1')||'null');if(!p)return;
- const set=(id,v)=>{const el=$(id);if(el&&v!=null&&(!el.options||Array.from(el.options).some(o=>o.value===String(v))))el.value=String(v)};
- set('penColor',p.color);set('penSize',p.size);set('paperType',p.paper);set('paperSpacing',p.spacing);set('inputMode',p.mode);set('eraserSize',p.eraserSize);
- $('penSizeValue').textContent=Number($('penSize').value).toFixed(1);if(typeof changePaper==='function')changePaper();
- }catch(e){}}
- const oldNew2=newMemo;
- newMemo=function(){oldNew2.apply(this,arguments);restorePreferences()};
- // Settings are saved by the existing listeners, without changing the memo database.
- restorePreferences();
- const version=document.querySelector('header .sub');if(version)version.textContent='v1.5.3 · 핑거 줌 · 넓은 필기 · 설정 기억 · 기기별 로컬 저장';
-})();
+ $('description').required=!isTransfer;if(isTransfer){refreshTransferOptions();updateTransferDescription();}else{$('description').required=true;$('description').dataset.manualTransfer='';$('description').dataset.autoTransfer='';}
+}
+function chooseTransferPair(fromKind,toKind){
+ const from=db.wallets.find(w=>w.kind===fromKind),to=db.wallets.find(w=>w.kind===toKind);
+ if(!from||!to){alert('자산 탭에서 현금과 상품권을 먼저 등록해 줘.');return;}
+ refreshTransferOptions();$('transferFrom').value=from.id;$('transferTo').value=to.id;updateTransferDescription();
+}
+function resetForm(){refreshAccountChoices();$('transferFields').classList.add('hidden');$('txform').reset();$('quickCategoryName').value='';$('txid').value='';$('date').value=today();$('alreadyReflected').checked=false;$('walletType').value='';$('bankFilter').value='';refreshAccountChoices();refreshCategories(false);$('description').dataset.manualTransfer='';$('description').dataset.autoTransfer='';syncTransferUI()}resetForm();
+function normalize(s){return String(s||'').toLowerCase().replace(/[\s\-_.]/g,'')}
+function findAccount(t){let q=String(t.account||'').trim();if(q){let selected=[...db.accounts,...db.wallets].find(a=>String(a.id)===q);if(selected)return selected;let exact=db.accounts.filter(a=>normalize(a.bank+' '+a.name)===normalize(q)||normalize(a.name)===normalize(q));if(exact.length===1)return exact[0];let bank=db.accounts.filter(a=>normalize(a.bank)===normalize(q));if(bank.length===1)return bank[0];return null}return null}
+function refreshAccountChoices(bankChanged=false){
+ const el=$('account'),filter=$('bankFilter');if(!el||!filter)return;
+ const previous=bankChanged?'':el.value;
+ const selectedBank=filter.value;const walletKind=$('walletType')?.value||'';
+ const banks=[...new Set(db.accounts.map(a=>String(a.bank||'기타').trim()))].sort((a,b)=>a.localeCompare(b,'ko'));
+ filter.innerHTML='<option value="">전체 은행</option>'+banks.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
+ filter.value=banks.includes(selectedBank)?selectedBank:'';
+ const visible=walletKind?[]:db.accounts.filter(a=>!filter.value||String(a.bank||'기타').trim()===filter.value);
+ el.innerHTML='<option value="">계좌를 선택해 줘</option>'+visible.map(a=>`<option value="${esc(a.id)}">${esc(a.bank)} · ${esc(a.name)}</option>`).join('')+db.wallets.filter(w=>!walletKind||w.kind===walletKind).map(w=>`<option value="${esc(w.id)}">${esc(w.kind==='cash'?'현금': '상품권')} · ${esc(w.name)}</option>`).join('');
+ if(Array.from(el.options).some(o=>o.value===previous))el.value=previous;
+}
+function walletTypeChanged(){refreshAccountChoices(true)}
+function selectLinkedAccount(account){
+ const filter=$('bankFilter');$('walletType').value=account?.kind||'';refreshAccountChoices();filter.value=account?.bank||'';
+ refreshAccountChoices();$('account').value=account?.id||'';
+}
+async function reconcileGyeongnam(){
+ const acct=db.accounts.find(a=>a.id==='a14'&&a.bank==='경남은행');
+ const tx=db.transactions.find(t=>t.date==='2026-11-30'&&t.type==='지출'&&Number(t.amount)===163900&&t.account==='a14');
+ if(!acct||!tx){alert('경남은행 계좌 또는 11/30 관리비 거래를 찾지 못했어. 변경하지 않았어.');return;}
+ const interest=db.transactions.find(t=>t.date==='2026-11-23'&&t.type==='수입'&&Number(t.amount)===91&&t.account==='a14');
+ if(tx.appliedAccountId||interest){alert('이미 반영된 거래가 있어 자동 정산을 중단했어. 잔액과 거래를 확인해 줘.');return;}
+ if(Number(acct.balance)!==1416979){alert('현재 경남은행 잔액이 백업 당시 1,416,979원과 달라서 자동 정산을 중단했어.');return;}
+ if(!tx.balanceAlreadyReflected){alert('기존 거래의 반영 상태가 달라져 자동 정산을 중단했어.');return;}
+ const msg='경남은행 현재 1,416,979원\n11/23 이자 +91원\n11/30 관리비 -163,900원\n정산 후 1,253,170원\n\n기존 관리비 거래는 유지하고 계좌 반영 표시를 수정하며 이자 거래 1건을 추가해. 먼저 별도 백업을 저장했는지 확인해 줘.';
+ if(!confirm(msg))return;
+ const before=JSON.stringify(db);
+ try{
+  acct.balance=1253170;
+  tx.payment='계좌입출금';tx.appliedAccountId='a14';delete tx.balanceAlreadyReflected;
+  db.transactions.push({id:uid('interest_'),date:'2026-11-23',type:'수입',category:'금융소득',description:'경남은행 결산이자',amount:91,payment:'계좌입출금',account:'a14',memo:'11/23 실제 거래 확인',appliedAccountId:'a14'});
+  captureSnapshot();if(!save())throw Error('저장 요청 실패');
+  alert('정산 저장을 요청했어. 경남은행 잔액 1,253,170원 확인 후 앱을 종료하고 다시 실행해 줘.');
+ }catch(e){db=JSON.parse(before);render();alert('정산 취소: '+e.message)}
+}
+function effect(t){if(!t||!t.appliedAccountId)return 0;return t.type==='지출'?-Number(t.amount||0):t.type==='수입'?Number(t.amount||0):0}
+function changeAccount(id,delta){let a=[...db.accounts,...db.wallets].find(x=>x.id===id);if(!a)return false;a.balance=Number(a.balance||0)+delta;return true}
+function persistTx(t,old){
+ let oldId=old?.appliedAccountId,oldDelta=effect(old),target=findAccount(t),delta=t.type==='지출'?-t.amount:t.type==='수입'?t.amount:0;
+ const already=$('alreadyReflected').checked;
+ 
+ if(t.type==='이체'){return persistTransfer(t,old)}
+ if(target&&t.payment==='현금'&&target.kind!=='cash')return alert('현금 거래는 현금 자산을 선택해 줘.');
+ if(target&&t.payment==='상품권'&&target.kind!=='gift')return alert('상품권 거래는 상품권 자산을 선택해 줘.');
+ if(!target&&(t.payment==='현금'||t.payment==='상품권')){alert('자산 탭에서 현금 또는 상품권을 먼저 등록하고 연결 자산을 선택해 줘.');return}
+ if(!target&&t.account){alert('연결 계좌를 찾지 못했어. 목록에서 다시 선택해 줘.');return}
+ if(!target&&['계좌입출금','체크카드','애플페이'].includes(t.payment)){alert('은행 거래는 연결 계좌를 반드시 선택해 줘.');return}
+ if(!target&&t.type==='지출'&&normalize(t.payment).includes('애플페이')){alert('애플페이 결제 계좌를 목록에서 직접 선택해 줘.');return}
+ if(oldId&&![...db.accounts,...db.wallets].some(a=>a.id===oldId)){alert('기존 거래의 연결 계좌를 찾지 못했어.');return}
+ if(oldId&&already){alert('이미 계좌에 자동 반영된 거래야. 중복 반영 방지 체크를 해제해 줘.');return}
+ if(old?.transferApplied){alert('기존 이체 거래를 수입·지출로 직접 변경할 수 없어. 이체 거래를 삭제한 뒤 새 거래로 등록해 줘.');return}
+ if(target&&!already){let next=Number(target.balance||0)+delta-(oldId===target.id?oldDelta:0);if(next<0&&t.type==='지출'&&!confirm('계좌 잔액이 음수가 돼. 그래도 저장할까?'))return}
+ let before=JSON.stringify(db);
+ if(oldId)changeAccount(oldId,-oldDelta);
+ if(target&&!already){changeAccount(target.id,delta);t.appliedAccountId=target.id}
+ else {delete t.appliedAccountId;if(target&&already)t.balanceAlreadyReflected=true}
+ db.transactions=db.transactions.filter(x=>x.id!==t.id);db.transactions.push(t);
+ if(oldId||(target&&!already))captureSnapshot();
+ if(save()){resetForm();alert('거래 저장 완료'+(target?(already?' · 기존 잔액 유지':' · '+target.bank+' '+target.name+' 잔액 반영'):''))}else{db=JSON.parse(before);render()}
+}
+$('payment').addEventListener('change',()=>{if($('payment').value==='현금'){$('walletType').value='cash';refreshAccountChoices(true)}else if($('payment').value==='상품권'){$('walletType').value='gift';refreshAccountChoices(true)}else{$('walletType').value='';refreshAccountChoices(true)}if(['계좌입출금','체크카드','애플페이'].includes($('payment').value)){$('walletType').value='';refreshAccountChoices(true);$('bankFilter').closest('label').classList.remove('hidden');$('account').closest('label').classList.remove('hidden');}});
+$('txform').onsubmit=e=>{e.preventDefault();let id=$('txid').value||uid('t'),old=db.transactions.find(x=>x.id===id),amount=Number($('amount').value.replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)return alert('금액은 0원보다 커야 해.');let t={id,date:$('date').value,type:$('type').value,category:$('category').value,description:$('description').value,amount,payment:$('payment').value,account:$('account').value,memo:$('memo').value};if(t.type==='이체'){t.fromId=$('transferFrom').value;t.toId=$('transferTo').value;if(!t.description.trim())t.description=transferAssetLabel(t.fromId)+' → '+transferAssetLabel(t.toId)}persistTx(t,old)};
+function editTx(id){let t=db.transactions.find(x=>x.id===id);if(!t)return;tab('entry');$('type').value=t.type;syncTransferUI();refreshCategories(false);if(t.category&&!Array.from($('category').options).some(o=>o.value===t.category))$('category').add(new Option(t.category,t.category));for(let k of ['date','type','category','description','amount','payment','memo'])$(k).value=k==='amount'?Number(t[k]||0).toLocaleString('ko-KR'):(t[k]??'');$('txid').value=id;let matched=t.appliedAccountId?[...db.accounts,...db.wallets].find(a=>a.id===t.appliedAccountId):findAccount(t);selectLinkedAccount(matched);$('alreadyReflected').checked=!!t.balanceAlreadyReflected||(!t.appliedAccountId&&!t.transferApplied);if(t.type==='이체'){refreshTransferOptions();$('transferFrom').value=t.fromId||'';$('transferTo').value=t.toId||'';$('description').dataset.manualTransfer=t.description?'yes':'';$('description').dataset.autoTransfer='';}window.scrollTo(0,0)}
+async function delTx(id){
+ let t=db.transactions.find(x=>x.id===id);if(!t)return;
+ const linked=[...db.accounts,...db.wallets].find(a=>a.id===t.appliedAccountId);
+ if(t.appliedAccountId&&!linked){alert('연결 자산을 찾을 수 없어. 삭제를 중단했어.');return;}
+ if(linked&&((t.payment==='현금'&&linked.kind!=='cash')||(t.payment==='상품권'&&linked.kind!=='gift'))){
+  alert('⚠ 연결 자산 불일치: '+t.payment+' 거래가 '+transferAssetLabel(linked.id)+'에 연결되어 있어. 안전을 위해 삭제를 중단했어.');return;
+ }
+ if(!(await confirmDeleteTx()))return;
+ let before=JSON.stringify(db);
+ if(t.type==='이체'&&t.transferApplied){
+  if(![t.fromId,t.toId].every(id=>[...db.accounts,...db.wallets].some(a=>a.id===id))){alert('이체 자산이 없어 삭제를 중단했어.');return;}
+  changeAccount(t.fromId,Number(t.amount));changeAccount(t.toId,-Number(t.amount));
+ }else if(t.appliedAccountId)changeAccount(t.appliedAccountId,-effect(t));
+ db.transactions=db.transactions.filter(x=>x.id!==id);
+ if(t.appliedAccountId||t.transferApplied)captureSnapshot();
+ if(!save()){db=JSON.parse(before);render()}
+}
+function moveMonth(n){month.setMonth(month.getMonth()+n);render()}function renderCal(){let y=month.getFullYear(),m=month.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('monthLabel').textContent=`${y}년 ${m+1}월`;let h=['월','화','수','목','금','토','일'].map((x,i)=>`<div class="day ${i===6?'sun':i===5?'sat':''}"><b>${x}</b></div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++){let dt=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,sum=db.transactions.filter(t=>t.date===dt&&t.type==='지출').reduce((s,t)=>s+Number(t.amount||0),0),hasBalance=db.balanceHistory.some(x=>x.date===dt),dow=(first+d-1)%7;h+=`<div class="day ${dow===6?'sun':dow===5?'sat':''} ${hasBalance?'hasbalance':''} ${dt===today()?'today':''}" onclick="showDay('${dt}')"><b>${d}</b>${sum?`<em>-${Math.round(sum).toLocaleString()}</em>`:''}${hasBalance?'<span class="balmark">● 잔액</span>':''}</div>`}$('calgrid').innerHTML=h;let selected=$('calDetail').dataset.date;if(selected&&selected.startsWith(`${y}-${String(m+1).padStart(2,'0')}`))showDay(selected);else{$('calDetail').dataset.date='';$('calDetail').innerHTML='<p class="muted">날짜를 선택하면 거래 및 해당 날짜의 저장된 금융잔액을 볼 수 있어.</p>'}}
+function showDay(dt){let arr=db.transactions.filter(t=>t.date===dt),snap=db.balanceHistory.find(s=>s.date===dt),inc=arr.filter(t=>t.type==='수입').reduce((v,t)=>v+Number(t.amount||0),0),exp=arr.filter(t=>t.type==='지출').reduce((v,t)=>v+Number(t.amount||0),0);$('calDetail').dataset.date=dt;let html=`<div class="dayhead">${esc(dt)} · 수입 ${won(inc)} / 지출 ${won(exp)}</div>`;html+=arr.map(t=>`<div class="item"><div>${esc(t.type)} · ${esc(t.description)}<br><small>${esc(t.category)} · ${esc(t.payment||'')}</small></div><b>${won(t.amount)}</b></div>`).join('')||'<p class="muted">거래 기록 없음</p>';if(snap){html+=`<h4>저장된 금융잔액 · ${won(snap.total)}</h4>`+(snap.accounts||[]).map(a=>`<div class="item"><span>${esc(a.bank)} · ${esc(a.name)}</span><b>${won(a.balance)}</b></div>`).join('')}else html+='<p class="summary-note">이 날짜에 저장된 금융잔액 기록은 없어. 현재 잔액을 과거 잔액으로 표시하지 않아.</p>';$('calDetail').innerHTML=html}
+function refreshReconcileAccounts(){
+ const el=$('reconcileAccount');if(!el)return;
+ const previous=el.value;
+ el.innerHTML='<option value="">통장 선택</option>'+db.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.bank)} · ${esc(a.name)}</option>`).join('');
+ if(db.accounts.some(a=>a.id===previous))el.value=previous;
+}
+function showReconcile(){
+ const el=$('reconcileResult');if(!el)return;
+ const a=db.accounts.find(x=>x.id===$('reconcileAccount').value);
+ const raw=$('reconcileActual').value.replace(/[,\s]/g,'');
+ if(!a||!raw){el.textContent='통장을 선택하고 실제 잔액을 입력해 줘.';return;}
+ if(!/^-?\d+$/.test(raw)){el.textContent='실제 잔액은 숫자로 입력해 줘.';return;}
+ const actual=Number(raw),app=Number(a.balance||0),difference=actual-app;
+ if(!Number.isSafeInteger(actual)){el.textContent='금액이 너무 커. 다시 입력해 줘.';return;}
+ el.innerHTML=`<b>${esc(a.bank)} · ${esc(a.name)}</b><div>앱 잔액: ${won(app)}</div><div>실제 잔액: ${won(actual)}</div><div><b>${difference===0?'✅ 잔액 일치':('⚠ 차이: '+(difference>0?'+':'')+won(difference))}</b></div><small>${difference===0?'현재 두 잔액이 일치해.':'누락·중복 거래 또는 잔액 기준일을 확인해 줘. 실제 잔액을 입력해도 앱 잔액은 바뀌지 않아.'}</small>`;
+}
+function clearReconcile(){if($('reconcileAccount'))$('reconcileAccount').value='';if($('reconcileActual'))$('reconcileActual').value='';showReconcile()}
+function renderAccounts(){
+ refreshReconcileAccounts();showReconcile();
+ const grouped={};db.accounts.forEach(a=>{const bank=String(a.bank||'기타').trim();(grouped[bank]??=[]).push(a)});
+ const banks=Object.keys(grouped).sort((a,b)=>a.localeCompare(b,'ko'));
+ $('accountList').innerHTML=banks.map(bank=>{const accounts=grouped[bank],sum=accounts.reduce((v,a)=>v+Number(a.balance||0),0);
+ return `<div class='panel' style='margin:10px 0;padding:12px'><div style='display:flex;justify-content:space-between;gap:8px;align-items:center'><b>🏦 ${esc(bank)} · ${accounts.length}개 계좌</b><strong class='blue'>${won(sum)}</strong></div>${accounts.map(a=>{const tx=db.transactions.filter(t=>t.account===a.id||t.appliedAccountId===a.id||t.fromId===a.id||t.toId===a.id).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));return `<div class='item'><div style='flex:1;min-width:0'><b>${esc(a.name)}</b><br><small>${esc(a.category||'기타')}</small><br><strong>${won(a.balance)}</strong><details style='margin-top:8px'><summary style='cursor:pointer;color:#9ed5ff'>거래내역 보기 (${tx.length}건)</summary>${tx.length?tx.map(t=>`<div style='padding:7px 0;border-bottom:1px solid #365473;font-size:12px'>${esc(t.date)} · ${esc(t.description)}<br>${esc(t.type)} · ${won(t.amount)}${t.balanceAlreadyReflected?' · 잔액 기반영':''}</div>`).join(''):'<p class=muted>연결된 거래가 없어.</p>'}</details></div><div><button onclick='editAccount(${JSON.stringify(a.id)})'>수정</button> <button class='danger' onclick='delAccount(${JSON.stringify(a.id)})'>삭제</button></div></div>`}).join('')}</div>`}).join('')||'<p class=muted>계좌 없음</p>';
+ $('balanceHistory').innerHTML=db.balanceHistory.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30).map(s=>`<div class='item'><div><b>${esc(s.date)}</b><br><small>${(s.accounts||[]).length}개 계좌 · ${won(s.total)}</small></div><button class='alt' onclick='showSnapshot(${JSON.stringify(s.date)})'>보기</button></div>`).join('')||'<p class=muted>아직 기록이 없어.</p>';
+ $('assetList').innerHTML=db.assets.map(a=>`<div class='item'><div>${esc(a.name)} · ${esc(a.type)}<br><b>${won(a.value)}</b></div><button onclick='editAsset(${JSON.stringify(a.id)})'>수정</button></div>`).join('')||'<p class=muted>추가 자산·부채 없음</p>';
+}
+function clearAccount(){$('accountForm').reset();$('aid').value=''}$('accountForm').onsubmit=e=>{e.preventDefault();let id=$('aid').value||uid('a'),a={id,bank:$('bank').value.trim(),name:$('aname').value.trim(),category:$('acat').value,balance:Number($('balance').value.replace(/,/g,''))};db.accounts=db.accounts.filter(x=>x.id!==id);db.accounts.push(a);clearAccount();captureSnapshot();save()};function editAccount(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;$('aid').value=id;$('bank').value=a.bank;$('aname').value=a.name;$('acat').value=a.category;$('balance').value=String(Number(a.balance||0));$('accountForm').scrollIntoView({behavior:'smooth',block:'center'})}function delAccount(id){if(db.transactions.some(t=>t.appliedAccountId===id||t.fromId===id||t.toId===id))return alert('거래 또는 이체가 연결된 계좌야. 거래를 먼저 수정하거나 삭제해 줘.');if(confirm('계좌를 삭제할까?')){db.accounts=db.accounts.filter(a=>a.id!==id);captureSnapshot();save()}}
+function openAssetEditor(a){$('assetEditor').classList.remove('hidden');$('sid').value=a?.id||'';$('sname').value=a?.name||'';$('stype').value=a?.type||'자산';$('svalue').value=a?.value==null?'':String(Number(a.value));$('assetEditorTitle').textContent=a?'자산·부채 수정':'자산·부채 추가';$('deleteAssetBtn').classList.toggle('hidden',!a);$('assetEditor').scrollIntoView({behavior:'smooth',block:'center'})}function closeAssetEditor(){$('assetEditor').classList.add('hidden');$('assetForm').reset()}function addAsset(){openAssetEditor(null)}function editAsset(id){let a=db.assets.find(x=>x.id===id);if(a)openAssetEditor(a)}$('assetForm').onsubmit=e=>{e.preventDefault();let id=$('sid').value||uid('s'),name=$('sname').value.trim(),value=Number($('svalue').value.replace(/,/g,''));if(!name||!Number.isFinite(value)||value<0)return alert('이름과 금액을 확인해 줘');db.assets=db.assets.filter(x=>x.id!==id);db.assets.push({id,name,type:$('stype').value,value});if(save())closeAssetEditor()};function deleteAsset(){let id=$('sid').value;if(id&&confirm('이 자산·부채를 삭제할까?')){db.assets=db.assets.filter(x=>x.id!==id);if(save())closeAssetEditor()}}
+function captureSnapshot(){let dt=today(),accounts=[...db.accounts,...db.wallets].map(a=>({id:a.id,bank:a.kind?(a.kind==='cash'?'현금':'상품권'):a.bank,name:a.name,category:a.category||a.kind,balance:Number(a.balance)||0})),total=accounts.reduce((s,a)=>s+a.balance,0);db.balanceHistory=db.balanceHistory.filter(s=>s.date!==dt);db.balanceHistory.push({date:dt,total,accounts})}function recordSnapshot(){captureSnapshot();save();alert('오늘 금융잔액을 기록했어. 자산 탭의 잔액 변동 기록에서 확인해 줘.')}function showSnapshot(dt){let s=db.balanceHistory.find(x=>x.date===dt);if(s)alert(dt+'\n금융잔액 기록: '+won(s.total)+'\n'+(s.accounts||[]).map(a=>a.bank+' '+a.name+': '+won(a.balance)).join('\n'))}
+function renderBalanceSummary(){let by={};[...db.accounts,...db.wallets].forEach(a=>{let k=a.kind?walletName(a):(a.bank||'기타');by[k]=(by[k]||0)+(Number(a.balance)||0)});$('balanceSummary').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([bank,amount])=>`<div class="item"><span>${esc(bank)}</span><b>${won(amount)}</b></div>`).join('')||'<p class="muted">등록된 계좌가 없어.</p>'}
+function renderStats(){let y=Number($('statYear').value)||month.getFullYear(),html='';for(let m=1;m<=12;m++){let ts=db.transactions.filter(t=>t.date?.startsWith(y+'-'+String(m).padStart(2,'0'))),inc=ts.filter(t=>t.type==='수입').reduce((s,t)=>s+Number(t.amount||0),0),exp=ts.filter(t=>t.type==='지출').reduce((s,t)=>s+Number(t.amount||0),0);html+=`<div class="item"><b>${m}월</b><div style="text-align:right">수입 ${won(inc)}<br>지출 ${won(exp)}<br><small>수지 ${won(inc-exp)}</small></div></div>`}$('statsList').innerHTML=html;let cats={};monthTx().filter(t=>t.type==='지출').forEach(t=>cats[t.category]=(cats[t.category]||0)+Number(t.amount||0));let max=Math.max(1,...Object.values(cats));$('catStats').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div>${esc(c)} · ${won(v)}<div class="bar"><span style="width:${v/max*100}%"></span></div></div>`).join('')||'<p class="muted">지출 기록 없음</p>'}$('statYear').value=2026;$('statYear').onchange=renderStats;
+function download(obj,name){let blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function backup(){try{download(db,'스마트가계부_4.1.27_백업_'+today()+'.json');showImportStatus('백업 파일을 다운로드했어. 파일 앱에 보관해 줘.')}catch(e){showImportStatus('백업 실패: '+e.message);alert('백업 실패: '+e.message)}}
+function exportBackup(){backup()}
+let selectedBackupFile=null;
+$('importfile').addEventListener('change',e=>{selectedBackupFile=e.target.files?.[0]||null;$('importStatus').textContent=selectedBackupFile?'선택됨: '+selectedBackupFile.name+' ('+selectedBackupFile.size+'바이트). 이제 선택한 백업 불러오기를 눌러 줘.':'선택한 파일이 없어.'});
+function readBackupText(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('파일을 읽지 못했어. 파일 앱에서 다시 선택해 줘.'));reader.readAsText(file,'UTF-8')})}
+function showImportStatus(message){const el=$('importStatus');if(el)el.textContent=message;}
+async function restoreParsedBackup(d){
+ if(!d||typeof d!=='object'||Array.isArray(d))throw Error('백업 JSON의 최상위 구조가 올바르지 않아.');
+ // 이전 버전 백업은 선택 항목이 누락되거나 null일 수 있어.
+ for(const k of ['transactions','accounts','assets','balanceHistory']){
+   if(d[k]!=null&&!Array.isArray(d[k]))throw Error(k+' 항목이 목록 형식이 아니야.');
+ }
+ const restored={...d,version:d.version||1,
+   transactions:d.transactions||[],accounts:d.accounts||[],assets:d.assets||[],
+   balanceHistory:d.balanceHistory||[],wallets:d.wallets||[],budgets:d.budgets&&typeof d.budgets==='object'?d.budgets:{}};
+ if(!('transactions' in d)&&!('accounts' in d)&&!('assets' in d))throw Error('거래·계좌·자산 자료를 찾을 수 없어. 다른 JSON 파일인지 확인해 줘.');
+ const n=restored.accounts.length,t=restored.transactions.length;
+ showImportStatus('검사 완료: 계좌 '+n+'개 / 거래 '+t+'건 / 기타 자산 '+restored.assets.length+'개');
+ if(!(await appConfirm('백업 데이터 복원','계좌 '+n+'개 / 거래 '+t+'건 / 기타 자산 '+restored.assets.length+'개를 복원할까? 현재 자료를 교체해.')))return;
+ const previous=db;let previousRaw=null;try{previousRaw=localStorage.getItem(KEY)}catch(e){}
+ try{
+   // 기존 자료가 있으면 복원 직전 백업 파일을 먼저 만들어 줘.
+   // 기존 Scriptable 데이터는 네이티브 저장 처리에서 별도 안전 사본을 생성해.
+   try{localStorage.setItem(KEY,JSON.stringify(restored))}catch(e){}
+   const check=restored;
+   if(!check||!Array.isArray(check.accounts)||check.accounts.length!==n||check.transactions.length!==t)throw Error('저장 후 검증에 실패했어.');
+   db=restored;try{render()}catch(renderError){throw Error("복원 후 화면 갱신 오류: "+renderError.message)}
+   if(localStorage.getItem(KEY)!==JSON.stringify(restored))throw Error('복원 후 저장 검증 실패');
+   showImportStatus('복원 완료: 계좌 '+n+'개 / 거래 '+t+'건. 홈과 자산 탭을 확인해 줘.');
+   alert('복원 완료! 계좌 '+n+'개 / 거래 '+t+'건');
+ }catch(e){db=previous;try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw)}catch(rollbackError){}try{render()}catch(renderError){}throw e;}
+}
+async function importSelectedBackup(){
+ showImportStatus('불러오기 버튼이 실행됐어. 파일을 확인하는 중...');
+ try{
+   const file=$('importfile')?.files?.[0]||selectedBackupFile;
+   if(!file)throw Error('JSON 파일을 먼저 선택해 줘.');
+   showImportStatus('파일 읽는 중: '+file.name);
+   const raw=await readBackupText(file);
+   await restoreParsedBackup(JSON.parse(raw.replace(/^\uFEFF/,'')));
+ }catch(e){showImportStatus('복원 오류: '+e.message);alert('복원 오류: '+e.message);}
+}
+async function importPastedBackup(){
+ showImportStatus('붙여넣기 복원을 실행했어.');
+ try{const raw=$('backupPaste').value.trim();if(!raw)throw Error('JSON 내용을 붙여넣어 줘.');await restoreParsedBackup(JSON.parse(raw.replace(/^\uFEFF/,'')));$('backupPaste').value='';}
+ catch(e){showImportStatus('복원 오류: '+e.message);alert('복원 오류: '+e.message);}
+}
+function checkAppStatus(){
+ try{const d=db;
+ const msg='앱 4.2.0 작동 중 | 현재 저장된 계좌 '+(d?.accounts?.length||0)+'개 / 거래 '+(d?.transactions?.length||0)+'건 | 선택 파일: '+($('importfile')?.files?.[0]?.name||'없음');
+ showImportStatus(msg);alert(msg);
+ }catch(e){showImportStatus('진단 오류: '+e.message);alert('진단 오류: '+e.message);}
+};function wipe(){if(confirm('모든 기록을 삭제할까? 반드시 JSON 백업을 먼저 저장해 줘.')&&confirm('정말 전체 데이터를 삭제할까? 이 작업은 되돌릴 수 없어.')){db={version:1,transactions:[],accounts:[],assets:[],budgets:{},balanceHistory:[],wallets:[]};save()}}
+function walletName(w){return w.kind==='cash'?'현금':('상품권 · '+w.name)}
+function renderWallets(){
+ const bank=db.accounts.reduce((s,a)=>s+Number(a.balance||0),0),cash=db.wallets.filter(w=>w.kind==='cash').reduce((s,w)=>s+Number(w.balance||0),0),gift=db.wallets.filter(w=>w.kind==='gift').reduce((s,w)=>s+Number(w.balance||0),0);
+ $('assetBreakdown').innerHTML=`<div class="item"><span>현금</span><b>${won(cash)}</b></div><div class="item"><span>은행</span><b>${won(bank)}</b></div><div class="item"><span>상품권</span><b>${won(gift)}</b></div>`;
+ $('walletSummary').innerHTML=db.wallets.map(w=>`<div class="item"><div>${esc(walletName(w))}<br><b>${won(w.balance)}</b></div><div><button type="button" onclick="editWallet('${w.id}')">수정</button> <button type="button" class="danger" onclick="deleteWallet('${w.id}')">삭제</button></div></div>`).join('')||'<p class="muted">등록된 현금·상품권이 없어.</p>';
+}
+function walletNotice(message){let el=document.getElementById('walletActionStatus');if(!el){el=document.createElement('p');el.id='walletActionStatus';el.className='notice';const btn=document.querySelector('button[onclick="saveWallet()"]');if(btn)btn.insertAdjacentElement('afterend',el)}if(el)el.textContent=message;}
+function walletDialog(title,description,fields,confirmText='저장',danger=false){return new Promise(resolve=>{const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:100010;background:#000c;display:flex;align-items:center;justify-content:center;padding:18px';const panel=document.createElement('div');panel.style.cssText='width:100%;max-width:400px;max-height:85vh;overflow:auto;background:#183454;border:1px solid #6686a5;border-radius:16px;padding:20px;color:#fff';const heading=document.createElement('h3');heading.textContent=title;panel.appendChild(heading);const msg=document.createElement('p');msg.textContent=description;panel.appendChild(msg);const controls=[];fields.forEach(f=>{const lab=document.createElement('label');lab.textContent=f.label;const inp=document.createElement('input');inp.value=f.value??'';inp.type=f.type||'text';if(inp.type==='number'){inp.min='0';inp.step='1'}lab.appendChild(inp);panel.appendChild(lab);controls.push(inp)});const error=document.createElement('p');error.style.color='#ffb6bf';panel.appendChild(error);const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px';const cancel=document.createElement('button');cancel.className='alt';cancel.textContent='취소';const ok=document.createElement('button');ok.textContent=confirmText;if(danger)ok.className='danger';cancel.style.flex=ok.style.flex='1';actions.append(cancel,ok);panel.appendChild(actions);overlay.appendChild(panel);document.body.appendChild(overlay);const finish=v=>{overlay.remove();resolve(v)};cancel.onclick=()=>finish(null);ok.onclick=()=>{const values=controls.map(x=>x.value.trim());if(fields.some((f,i)=>f.required&&!values[i])){error.textContent='필수 입력값을 확인해 줘.';return}finish(values)};});}
+async function saveWallet(){const kind=$('walletKind').value,name=kind==='cash'?'현금':$('walletName').value.trim(),balance=Number($('walletBalance').value);if(!name||!Number.isFinite(balance)||balance<0){walletNotice('이름과 잔액을 확인해 줘.');return}let w=db.wallets.find(x=>x.kind===kind&&x.name===name);if(w){const ok=await walletDialog('잔액 변경 확인',name+'의 잔액을 '+won(w.balance)+'에서 '+won(balance)+'으로 변경할까?',[],'변경');if(!ok)return;w.balance=balance}else db.wallets.push({id:uid('w'),kind,name,balance});$('walletName').value='';$('walletBalance').value='0';captureSnapshot();if(save())walletNotice(name+' 잔액 '+won(balance)+' 저장 완료 · 앱 재실행 후 유지되는지 확인해 줘.');}
+async function editWallet(id){const w=db.wallets.find(x=>x.id===id);if(!w)return;const result=await walletDialog('자산 수정',walletName(w)+'의 이름과 잔액을 수정해 줘.',[{label:'자산 이름',value:w.name,required:true},{label:'현재 잔액 (원)',value:String(w.balance),type:'number',required:true}]);if(!result)return;const [rawName,rawBalance]=result;const name=w.kind==='cash'?'현금':rawName;const amount=Number(rawBalance);if(!Number.isFinite(amount)||amount<0){walletNotice('잔액은 0원 이상이어야 해.');return}if(db.wallets.some(x=>x.id!==id&&x.kind===w.kind&&x.name===name)){walletNotice('같은 이름의 자산이 이미 있어.');return}w.name=name;w.balance=amount;captureSnapshot();if(save())walletNotice(walletName(w)+' 수정 저장 완료');}
+async function deleteWallet(id){const w=db.wallets.find(x=>x.id===id);if(!w)return;if(db.transactions.some(t=>t.appliedAccountId===id||t.fromId===id||t.toId===id)){walletNotice('연결된 거래가 있어 삭제할 수 없어.');return}const ok=await walletDialog('자산 삭제 경고',walletName(w)+'을 삭제할까? 잔액 '+won(w.balance)+'도 자산 합계에서 제외돼. 이 작업은 되돌릴 수 없어.',[],'삭제',true);if(!ok)return;db.wallets=db.wallets.filter(x=>x.id!==id);captureSnapshot();if(save())walletNotice('자산 삭제 저장 완료');}
+function refreshTransferOptions(){const opts='<option value="">자산 선택</option>'+[...db.accounts,...db.wallets].map(a=>`<option value="${esc(a.id)}">${esc(a.kind?walletName(a):a.bank+' · '+a.name)}</option>`).join('');for(const id of ['transferFrom','transferTo']){let el=$(id);if(!el)continue;const old=el.value;el.innerHTML=opts;el.value=old;}}
+async function persistTransfer(t,old){
+ const status=$('transferSaveStatus');
+ const say=m=>{if(status){status.textContent=m;status.classList.remove('hidden')}else alert(m)};
+ const all=()=>[...db.accounts,...db.wallets];
+ const from=all().find(a=>a.id===t.fromId),to=all().find(a=>a.id===t.toId);
+ if(!from||!to||from.id===to.id)return say('서로 다른 출금·입금 자산을 선택해 줘.');
+ if(old&&!old.transferApplied)return say('기존 수입·지출 거래는 이체로 변경할 수 없어. 새 거래로 입력해 줘.');
+ if(old?.transferApplied&&(!all().some(a=>a.id===old.fromId)||!all().some(a=>a.id===old.toId)))return say('기존 이체 자산을 찾을 수 없어.');
+ const oldRefund=old?.transferApplied&&old.fromId===from.id?Number(old.amount):0;
+ const available=Number(from.balance||0)+oldRefund;
+ if(available<Number(t.amount)){
+   say('출금 잔액 부족: '+won(available)+' / 이체 '+won(t.amount));
+   return;
+ }
+ const before=JSON.stringify(db);
+ try{
+  if(old?.transferApplied){changeAccount(old.fromId,Number(old.amount));changeAccount(old.toId,-Number(old.amount))}
+  changeAccount(from.id,-Number(t.amount));changeAccount(to.id,Number(t.amount));
+  t.transferApplied=true;t.account='';
+  db.transactions=db.transactions.filter(x=>x.id!==t.id);db.transactions.push(t);
+  captureSnapshot();
+  if(!save())throw Error('저장 요청 실패');
+  resetForm();
+  say('이체 저장 완료 · '+transferAssetLabel(t.fromId)+' → '+transferAssetLabel(t.toId)+' · '+won(t.amount)+' (재실행 후 저장 확인 권장)');
+ }catch(e){db=JSON.parse(before);render();say('이체 오류: '+e.message)}
+}
+
+document.getElementById('loadDiagnostic').textContent='스마트 가계부 4.1.27 · HTML 로딩 완료';try{render()}catch(startError){const box=document.createElement('div');box.style.cssText='position:relative;z-index:10000;margin:12px;padding:14px;border:2px solid #b44;background:#fff5f7;color:#622;border-radius:12px;white-space:pre-wrap';box.textContent='가계부 화면 초기화 오류: '+startError.message+'\n기존 저장 자료는 삭제하지 않았어.';document.body.prepend(box);console.error(startError)}if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).catch(()=>{});if('caches' in window)caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});}
+
+// 금액 입력: 숫자만 허용, 천 단위 쉼표 표시
+for(const id of ['amount']){
+ const field=document.getElementById(id);
+ if(field)field.addEventListener('input',()=>{
+  const before=field.value;const digits=before.replace(/[^0-9]/g,'');
+  const cursor=field.selectionStart||0;const count=before.slice(0,cursor).replace(/[^0-9]/g,'').length;
+  field.value=digits?Number(digits).toLocaleString('ko-KR'):'';
+  let p=0,n=0;while(p<field.value.length&&n<count){if(/[0-9]/.test(field.value[p]))n++;p++}
+  try{field.setSelectionRange(p,p)}catch(e){}
+ });
+}
+
+function appConfirm(title,message){
+ return new Promise(resolve=>{
+  const layer=document.createElement('div');
+  layer.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:100001;display:flex;align-items:center;justify-content:center;padding:20px';
+  const panel=document.createElement('div');panel.style.cssText='background:#183454;border:1px solid #6585a4;border-radius:18px;padding:22px;color:white;width:100%;max-width:390px';
+  const heading=document.createElement('h3');heading.textContent=title;
+  const desc=document.createElement('p');desc.textContent=message;desc.style.whiteSpace='pre-wrap';
+  const actions=document.createElement('div');actions.style.cssText='display:flex;gap:12px;margin-top:22px';
+  const cancel=document.createElement('button');cancel.textContent='취소';cancel.className='alt';cancel.style.flex='1';
+  const ok=document.createElement('button');ok.textContent='복원';ok.style.flex='1';
+  const finish=v=>{layer.remove();resolve(v)};cancel.onclick=()=>finish(false);ok.onclick=()=>finish(true);
+  actions.append(cancel,ok);panel.append(heading,desc,actions);layer.appendChild(panel);document.body.appendChild(layer);
+ });
+}
+// Scriptable WebView에서는 기본 confirm 창이 나타나지 않을 수 있어 앱 내부 확인창 사용
+function confirmDeleteTx(){
+ return new Promise(resolve=>{
+  const overlay=document.createElement('div');
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100000;display:flex;align-items:center;justify-content:center;padding:22px';
+  overlay.innerHTML='<div style="width:100%;max-width:370px;background:#183454;border:1px solid #587899;border-radius:18px;padding:22px;color:white;box-shadow:0 12px 40px #0008"><h3 style="margin-top:0">거래 삭제 확인</h3><p>이 거래를 삭제할까?<br>계좌에 반영된 금액은 되돌려져.</p><div style="display:flex;gap:12px;margin-top:22px"><button type="button" class="alt" id="cancelDeleteTx" style="flex:1">취소</button><button type="button" class="danger" id="okDeleteTx" style="flex:1">삭제</button></div></div>';
+  document.body.appendChild(overlay);
+  const done=value=>{overlay.remove();resolve(value)};
+  overlay.querySelector('#cancelDeleteTx').onclick=()=>done(false);
+  overlay.querySelector('#okDeleteTx').onclick=()=>done(true);
+ });
+}
+function categoryDialog(title,initial,deleteMode){return new Promise(resolve=>{const layer=document.createElement('div');layer.style.cssText='position:fixed;inset:0;background:#000b;z-index:100005;display:flex;align-items:center;justify-content:center;padding:20px';const panel=document.createElement('div');panel.style.cssText='width:100%;max-width:390px;background:#183454;border:1px solid #6383a4;border-radius:16px;padding:20px;color:white';const heading=document.createElement('h3');heading.textContent=title;panel.appendChild(heading);let field=null;if(!deleteMode){field=document.createElement('input');field.value=initial;field.placeholder='분류 이름';panel.appendChild(field)}else{const msg=document.createElement('p');msg.textContent='⚠ 정말 이 항목을 삭제할까? 삭제하면 분류 선택 목록에서 사라져. 기존 거래내역과 금액은 삭제되지 않아.';panel.appendChild(msg)}const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px';const cancel=document.createElement('button');cancel.textContent='취소';cancel.className='alt';const ok=document.createElement('button');ok.textContent=deleteMode?'삭제':'저장';if(deleteMode)ok.className='danger';cancel.style.flex=ok.style.flex='1';actions.append(cancel,ok);panel.appendChild(actions);layer.appendChild(panel);document.body.appendChild(layer);const finish=v=>{layer.remove();resolve(v)};cancel.onclick=()=>finish(null);ok.onclick=()=>finish(deleteMode?true:field.value.trim());if(field)setTimeout(()=>field.focus(),30)})}
+async function editSelectedCategory(){const kind=$('type').value,name=$('category').value;const names=db.categories[kind]||[];const i=names.indexOf(name);if(i<0)return alert('수정할 항목을 선택해 줘.');const next=await categoryDialog('분류 이름 수정',name,false);if(!next||next===name)return;if(names.includes(next))return alert('이미 있는 분류 이름이야.');names[i]=next;save();refreshCategories(false);$('category').value=next;renderCategoryManager();alert('분류 수정 완료. 기존 거래내역의 분류는 그대로 유지돼.')}
+async function deleteSelectedCategory(){const kind=$('type').value,name=$('category').value;const names=db.categories[kind]||[];const i=names.indexOf(name);if(i<0)return alert('삭제할 항목을 선택해 줘.');if(names.length<=1)return alert('분류는 최소 1개가 필요해.');if(!await categoryDialog('분류 삭제: '+name,'',true))return;names.splice(i,1);save();refreshCategories(false);renderCategoryManager();alert('분류 목록에서 삭제 완료. 기존 거래내역은 유지돼.')}
+/* Return to Home when the iPhone app is reopened. Never mutate stored financial data. */
+(function(){let hiddenAt=0,lastReturn=0;function goHome(){const now=Date.now();if(now-lastReturn<600)return;lastReturn=now;try{tab('home');window.scrollTo({top:0,left:0,behavior:'instant'});document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.hidden)hiddenAt=Date.now();else if(hiddenAt){hiddenAt=0;goHome();}});window.addEventListener('pageshow',function(e){if(e.persisted)goHome()});window.addEventListener('focus',function(){if(hiddenAt){hiddenAt=0;goHome()}});document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});})();
+
+
+// 4.1.26: Shopping receipt OCR. Never save without manual confirmation.
+function parseShoppingOrder(raw){
+ const status=$('smsStatus');
+ const text=String(raw||'').replace(/\r/g,'').replace(/[₩￦]/g,'원 ').replace(/\s+/g,' ').trim();
+ const isOrder=/(주문\s*완료|주문이\s*완료|총\s*결제\s*금액|총\s*결제금액|총\s*상품가격|배송비)/.test(text);
+ if(!isOrder)return false;
+ const normalizeAmount=v=>Number(String(v).replace(/[,\.\s]/g,''));
+ const amounts=[...text.matchAll(/(?:총\s*결제\s*금액|최종\s*결제\s*금액|실\s*결제\s*금액|결제\s*금액|총\s*결제액)\s*[:：]?\s*([\d,\.\s]{2,15})\s*원/g)]
+   .map(m=>normalizeAmount(m[1])).filter(n=>Number.isSafeInteger(n)&&n>0);
+ const itemPrice=text.match(/(?:총\s*상품\s*가격|상품\s*금액|상품\s*가격)\s*[:：]?\s*([\d,\.\s]{2,15})\s*원/);
+ const shipping=text.match(/배송비\s*[:：+]?\s*\+?\s*([\d,\.\s]{1,15})\s*원/);
+ const itemAmount=itemPrice?normalizeAmount(itemPrice[1]):0,shippingAmount=shipping?normalizeAmount(shipping[1]):0;
+ const total=amounts[amounts.length-1]||(itemAmount>0?itemAmount+shippingAmount:0);
+ if(!total){status.textContent='쇼핑 주문서로 인식했지만 총 결제금액을 확인하지 못했어. 주문서에서 금액 부분을 잘라 다시 인식하거나 직접 입력해 줘.';return true;}
+ let product='쇼핑몰 주문';
+ const productLine=String(raw).split(/\n/).map(x=>x.trim()).filter(Boolean).find(x=>/(로지텍|마우스|키보드|이어폰|모니터|노트북|블루투스)/i.test(x)&&!/(총\s*결제|배송비|판매자)/.test(x));
+ if(productLine)product=productLine.replace(/(?:국내\s*당일발송|출고\s*예정|레드색상|수량\s*[:：]?\s*\d+개).*$/,'').trim().slice(0,100);
+ else {const m=text.match(/(로지텍.{0,75}?(?:마우스|키보드)|.{0,50}?(?:무선\s*마우스|블루투스\s*마우스))/i);if(m)product=m[1].trim().slice(0,100);}
+ resetForm();$('type').value='지출';refreshCategories(false);
+ if(db.categories['지출']?.includes('쇼핑'))$('category').value='쇼핑';
+ $('description').value=product;$('amount').value=total.toLocaleString('ko-KR');
+ $('payment').value=/애플\s*페이|APPLE\s*PAY/i.test(text)?'애플페이':/체크카드/.test(text)?'체크카드':/카드|일시불/.test(text)?'체크카드':'계좌입출금';
+ $('walletType').value='';refreshAccountChoices(true);
+ const bank=/국민\s*카드|KB\s*국민/.test(text)?'국민':/경남/.test(text)?'경남':null;
+ const matching=bank?db.accounts.filter(a=>String(a.bank).includes(bank)):[];
+ if(matching.length){$('bankFilter').value=matching[0].bank;refreshAccountChoices();if(matching.length===1)$('account').value=matching[0].id;}
+ $('alreadyReflected').checked=false;
+ $('memo').value='쇼핑 주문서 인식 (저장 전 실제 결제·중복 거래 확인)'+(itemAmount?' / 상품 '+itemAmount.toLocaleString('ko-KR')+'원':'')+(shippingAmount?' / 배송비 '+shippingAmount.toLocaleString('ko-KR')+'원':'');
+ const duplicates=db.transactions.filter(t=>t.date===$('date').value&&Number(t.amount)===total&&t.type==='지출');
+ status.textContent='주문서 분석 완료: '+total.toLocaleString('ko-KR')+'원 (배송비 포함). '+(duplicates.length?'⚠ 같은 날짜·금액 거래 '+duplicates.length+'건 있음. ':'')+'결제 계좌와 실제 출금 여부를 확인하고 저장해 줘. 주문서 인식만으로 잔액은 변경되지 않아.';
+ $('txform').scrollIntoView({behavior:'smooth',block:'start'});
+ return true;
+}
+function parseSmsToForm(){
+ const raw=$('smsText').value.trim(),status=$('smsStatus');
+ if(!raw){status.textContent='문자 내용을 먼저 붙여넣어 줘.';return;}
+ const txt=raw.replace(/\r/g,'').replace(/\s+/g,' ').replace(/(\d)[.,](?=\d{3}(?:\D|$))/g,'$1,').replace(/(\d)\s*원/g,'$1원').trim();
+ if(parseShoppingOrder(raw))return;
+ const money=[...txt.matchAll(/(?:출금|입금|승인|취소|사용|결제)?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*원/g)]
+  .map(m=>({amount:Number(m[1].replace(/,/g,'')),index:m.index,whole:m[0]})).filter(m=>m.amount>0);
+ if(!money.length){status.textContent='금액을 찾지 못했어. 원 단위 금액이 있는 문자인지 확인해 줘.';return;}
+ const prioritized=txt.match(/(?:출금|입금|승인|결제|사용)\s*[:：]?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*원/);
+ const amount=prioritized?Number(prioritized[1].replace(/,/g,'')):money.find(m=>!/(?:잔액|잔고)/.test(txt.slice(Math.max(0,m.index-8),m.index)))?.amount||money[0].amount;
+ const md=txt.match(/(?:20\d{2}[.\-/])?(\d{1,2})[.\-/](\d{1,2})\s+(\d{1,2}):(\d{2})/);
+ let date=today();
+ if(md){const now=new Date(),year=(txt.slice(md.index,md.index+4).match(/^20\d{2}/)||[])[0]||String(now.getFullYear());const mm=Number(md[1]),dd=Number(md[2]);if(mm>=1&&mm<=12&&dd>=1&&dd<=31){date=year+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');if(!/^20\d{2}/.test(txt.slice(md.index,md.index+4))&&new Date(date)>new Date(Date.now()+86400000))date=(Number(year)-1)+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');}}
+ // Repair a common OCR error: '12/02 21:59' becomes '12702 21:59'.
+ if(!md){const noisy=txt.match(/(?:^|\D)(1[0-2])[7/](0?[1-9]|[12]\d|3[01])\s+([01]?\d|2[0-3]):[0-5]\d/);if(noisy){const now=new Date();date=now.getFullYear()+'-'+noisy[1]+'-'+String(Number(noisy[2])).padStart(2,'0');}}
+ const income=/(?:입금|급여입금|환급)/.test(txt)&&!/(?:출금|승인|사용|결제)/.test(txt);
+ const cancelled=/(?:승인취소|결제취소|취소금액)/.test(txt);
+ let merchant='';
+ const use=txt.match(/(?:원\s+)(.+?)(?:\s+사용|\s+승인|\s+잔액|$)/);
+ if(use)merchant=use[1].trim();
+ if(!merchant){const m=txt.match(/(?:APPLE|애플페이|체크카드|카드출금)\s*([0-9,]+원)?\s*(.*?)(?:\s+잔액|$)/i);if(m)merchant=(m[2]||'').trim();}
+ merchant=merchant.replace(/^(?:사용|승인|출금|입금)\s*/,'').replace(/\s+(?:사용|승인)$/,'').trim();
+ if(!merchant||/^(?:김.근님|\d|잔액)/.test(merchant))merchant=income?'은행 입금':(/출금/.test(txt)?'은행 출금':'카드 사용');
+ const matches=db.transactions.filter(t=>t.date===date&&Number(t.amount)===amount&&t.type===(income?'수입':'지출'));
+ resetForm();$('date').value=date;$('type').value=income?'수입':'지출';refreshCategories(false);
+ $('description').value=merchant.slice(0,100);$('amount').value=amount.toLocaleString('ko-KR');
+ const apple=/APPLE|애플페이/i.test(txt),card=/체크|카드/i.test(txt);
+ $('payment').value=apple?'애플페이':card?'체크카드':'계좌입출금';$('walletType').value='';refreshAccountChoices(true);
+ const bankName=/KB국민|국민은행|KB국민은행/.test(txt)?'국민':/경남은행/.test(txt)?'경남':null;
+ const accts=bankName?db.accounts.filter(a=>String(a.bank).includes(bankName)):[];
+ // OCR may omit the bank logo/name. Always expose all saved banks for manual choice.
+ $('walletType').value='';refreshAccountChoices(true);
+ $('bankFilter').closest('label').classList.remove('hidden');
+ $('account').closest('label').classList.remove('hidden');
+ if(accts.length){$('bankFilter').value=accts[0].bank;refreshAccountChoices();if(accts.length===1)$('account').value=accts[0].id;}
+ else if(db.accounts.length===0){status.textContent='등록된 은행 계좌가 없어. 자산 탭에서 계좌를 등록해 줘.';}
+ $('alreadyReflected').checked=false;
+ if(/교보문고|서점|영풍문고|알라딘|YES24|예스24|도서/i.test(merchant)){$('category').value='도서';}
+ $('memo').value='문자 붙여넣기 입력 (원문은 저장하지 않음)';
+ status.textContent=(db.accounts.length===0?'⚠ 등록된 은행 계좌가 없어 자산 탭에서 확인해 줘. ':'')+(cancelled?'⚠ 취소 문자일 수 있어. 지출로 저장하지 말고 반드시 확인! ':'')+(matches.length?'⚠ 같은 날짜·금액·구분의 기존 거래 '+matches.length+'건 발견. 중복 등록 주의! ':'')+'분석 완료: '+date+' / '+amount.toLocaleString('ko-KR')+'원 / '+merchant+' · 분류·연결 계좌·잔액 반영 여부 확인 후 기록 저장을 눌러 줘.';
+ $('txform').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// 4.1.21: Prepare a genuinely blank form before importing another message.
+function prepareSmsEntry(){resetForm();pendingSmsImage=null;$('smsText').value='';$('smsImage').value='';$('smsStatus').textContent='새 문자 입력 준비 완료. 이전 거래 입력값을 초기화했어. 기존 저장 거래는 그대로야.';document.getElementById('smsPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+let pendingSmsImage=null;
+function handleSmsImage(file){
+ if(!file)return;
+ if(!file.type.startsWith('image/')){$('smsStatus').textContent='이미지 파일을 선택해 줘.';return;}
+ resetForm();$('smsText').value='';pendingSmsImage=file;
+ $('smsStatus').textContent='새 캡처 선택 완료. 이전 미저장 입력을 초기화했어. 글자 인식 버튼을 눌러 줘.';
+}
+async function pasteSmsCapture(){
+ const status=$('smsStatus');
+ try{
+  if(!navigator.clipboard?.read)throw Error('이 iPhone 브라우저에서는 이미지 클립보드 읽기가 지원되지 않아. 아래 이미지 선택으로 캡처를 골라 줘.');
+  const items=await navigator.clipboard.read();
+  for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);handleSmsImage(new File([blob],'붙여넣은_캡처.png',{type}));return;}}
+  status.textContent='클립보드에 이미지가 없어. 사진 앱에서 캡처를 복사하거나 이미지 선택을 이용해 줘.';
+ }catch(e){status.textContent='캡처 붙여넣기 실패: '+e.message+' 사진 앱에서 이미지 선택을 이용해 줘.';}
+}
+document.getElementById('smsText').addEventListener('paste',e=>{
+ const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));
+ if(f){e.preventDefault();handleSmsImage(f);}
+});
+let ocrLoader=null;
+function loadOcr(){if(window.Tesseract)return Promise.resolve();if(ocrLoader)return ocrLoader;ocrLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>reject(Error('문자 인식 엔진을 불러오지 못했어. 인터넷 연결을 확인하거나 사진 앱의 라이브 텍스트를 이용해 줘.'));document.head.appendChild(script);}).catch(e=>{ocrLoader=null;throw e});return ocrLoader;}
+async function cropNotification(file){
+ const bitmap=await createImageBitmap(file);const w=bitmap.width,h=bitmap.height;
+ // iPhone 잠금 화면: 하단 알림 센터 영역을 우선 인식해 시계·배경 오인식을 줄여.
+ const top=Math.floor(h*0.68),height=Math.floor(h*0.20);
+ const canvas=document.createElement('canvas');canvas.width=w*2;canvas.height=height*2;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.filter='grayscale(1) contrast(1.55)';ctx.drawImage(bitmap,0,top,w,height,0,0,canvas.width,canvas.height);
+ if(bitmap.close)bitmap.close();return canvas;
+}
+function extractTransactionAmount(text){
+ const t=String(text||'').replace(/\s+/g,' ').replace(/(\d)[.,](?=\d{3}(?:\D|$))/g,'$1,');
+ const m=t.match(/(?:출금|입금|승인|결제|사용)\s*[:：]?\s*([\d,]{2,})\s*원/);
+ return m?Number(m[1].replace(/,/g,'')):0;
+}
+async function recognizeSmsImage(){
+ const status=$('smsStatus'),file=pendingSmsImage||$('smsImage').files?.[0];
+ if(!file){status.textContent='먼저 메시지 캡처 이미지를 선택하거나 붙여넣어 줘.';return;}
+ try{
+  status.textContent='글자 인식 엔진 준비 중…';await loadOcr();
+  status.textContent='캡처 전체 글자를 인식하는 중…';
+  let text='';
+  // Shopping receipts are full-page screenshots; do not crop them as lock-screen notifications.
+  const full=await Tesseract.recognize(file,'kor+eng');text=full?.data?.text?.trim()||'';
+  if(!extractTransactionAmount(text)&&!/(총\s*결제|주문\s*완료|배송비)/.test(text)){
+   status.textContent='알림 영역을 추가 확인하는 중…';
+   try{const crop=await cropNotification(file);const partial=await Tesseract.recognize(crop,'kor+eng');if(extractTransactionAmount(partial?.data?.text))text=partial.data.text;}catch(e){}
+  }
+  if(!text)throw Error('글자를 인식하지 못했어.');
+  resetForm();$('smsText').value=text;
+  if(!extractTransactionAmount(text)&&!/(총\s*결제|주문\s*완료|배송비)/.test(text)){
+   status.textContent='금액 자동 인식이 어려워. 인식된 글자 중 출금액을 확인하고 직접 수정하거나 사진 앱의 라이브 텍스트로 알림 문구만 복사해서 붙여넣어 줘. 저장된 거래는 변경되지 않았어.';
+   return;
+  }
+  parseSmsToForm();
+ }catch(e){status.textContent='캡처 분석 실패: '+e.message+' 사진 앱에서 알림 부분만 잘라 다시 선택해 줘.';}
+}
 </script></body></html>
