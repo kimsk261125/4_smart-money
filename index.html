@@ -1,510 +1,670 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=04"><link rel="icon" type="image/png" href="./icon.png?v=04"><meta name="theme-color" content="#0b1c35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="상근이의 가계부"><title>상근이의 스마트 가계부</title><style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(155deg,#07172b,#15365a);color:#eef5ff;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;min-height:100vh}header{padding:24px 18px 12px;background:#07192bbf;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}h1{font-size:21px;margin:3px 0}small,.muted{color:#adc1d8}main{max-width:700px;margin:auto;padding:14px 14px 100px}.panel{background:#183454e8;border:1px solid #365879;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 8px 24px #0002}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#1b3e61;border-radius:14px;padding:13px}.metric strong{display:block;font-size:19px;margin-top:6px;overflow-wrap:anywhere}.blue{color:#7fc5ff}.pink{color:#ff9fae}.green{color:#93edc1}button,input,select,textarea{font:inherit}button{border:0;background:#337fce;color:white;border-radius:11px;padding:11px 14px;font-weight:650;cursor:pointer}button.alt{background:#2b4868}button.danger{background:#8a3447}input,select,textarea{width:100%;border:1px solid #577393;background:#102943;color:white;border-radius:10px;padding:11px;margin:5px 0 12px}label{display:block;font-size:13px;color:#c5d7e8}nav{position:fixed;bottom:0;left:0;right:0;background:#0a1c30;display:flex;justify-content:space-around;padding:10px 3px max(12px,env(safe-area-inset-bottom));border-top:1px solid #35526c;z-index:8}nav button{background:transparent;font-size:12px;padding:7px 4px}nav button.active{color:#86c7ff}section{display:none}section.active{display:block}.item{border-bottom:1px solid #365473;padding:12px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.item:last-child{border:0}.item button{font-size:12px;padding:7px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.day{background:#254363;min-height:58px;border-radius:8px;padding:6px 2px;text-align:center;font-size:12px}.day b{display:block}.day em{font-size:10px;color:#ffcf8e;font-style:normal;overflow-wrap:anywhere}.day.sun{color:#ff9a9a}.day.sat{color:#91c7ff}.bar{height:12px;background:#3b5873;border-radius:9px;overflow:hidden;margin:6px 0 13px}.bar span{display:block;background:#65b6f5;height:100%}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.hidden{display:none!important}.history-table{font-size:13px}.history-table .item{align-items:flex-start}.notice{background:#244b65;border-radius:10px;padding:10px;font-size:13px;color:#d6eaff}
+<!doctype html><html lang="ko"><head>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6e4ef"><meta name="apple-mobile-web-app-title" content="25 소미 통역"><link rel="apple-touch-icon" href="25_SOMI_Translator_Icon.png"><link rel="icon" href="25_SOMI_Translator_Icon.png" type="image/png"><title>25. 소미의 실시간 통역</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;color:#f5f8ff;background:linear-gradient(150deg,#101a42,#182f66 52%,#311950);min-height:100vh}.wrap{max-width:760px;margin:auto;padding:18px 16px 42px}header{display:flex;align-items:center;gap:12px;margin-bottom:18px}.logo{width:56px;height:56px;border-radius:17px;background:linear-gradient(135deg,#20c9ff,#a44bff,#ff65c7);display:grid;place-items:center;font-size:26px;box-shadow:0 4px 22px #58aaff66}h1{font-size:22px;margin:0}small,.hint{color:#b9c8ed}.card{border:1px solid #ffffff35;background:#ffffff13;border-radius:20px;padding:16px;margin:12px 0;backdrop-filter:blur(12px)}label{display:block;font-size:13px;color:#cbd7ff;margin:10px 0 6px}select,textarea{width:100%;font:inherit;color:white;background:#111e46;border:1px solid #6174ac;border-radius:12px;padding:12px}select option{color:#111}textarea{resize:vertical;min-height:110px}button{font:inherit;border:0;border-radius:13px;padding:12px 14px;color:white;background:#425bb6;cursor:pointer}button.primary{background:linear-gradient(100deg,#00a6e8,#8b52f5);font-weight:700}button:disabled{opacity:.5}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.buttons button{flex:1;min-width:115px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{font-size:13px;color:#bce6ff;min-height:22px}.result{min-height:94px;white-space:pre-wrap;line-height:1.65;font-size:18px}.tag{display:inline-block;border-radius:30px;background:#ffffff24;padding:5px 10px;font-size:12px;color:#d4e4ff}.history{font-size:14px;white-space:pre-wrap;border-top:1px solid #ffffff25;padding:10px 0}.muted{font-size:12px;color:#bdc9e6;line-height:1.6}.topimage{width:100%;max-height:220px;object-fit:cover;object-position:center 25%;border-radius:17px;opacity:.9}@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:19px}}[hidden]{display:none!important}.mode-tabs{display:flex;gap:8px;margin:0 0 12px}.mode-tabs button{flex:1;min-height:44px}.mode-tabs button[aria-pressed="true"]{background:linear-gradient(100deg,#0085b4,#6836cb);font-weight:700}.movie-controls h2,.movie-caption-head h3{margin:0;font-size:17px}.movie-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:8px}.movie-toolbar>div{flex:2;min-width:125px}.movie-toolbar button{flex:1;white-space:nowrap;min-height:44px}.movie-note{margin-bottom:0}.movie-caption-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.movie-caption-head button{padding:9px 12px}#movieLines{padding:0;list-style:none;margin:12px 0 0;max-height:56dvh;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}#movieLines li{padding:12px 0;border-top:1px solid #ffffff30;overflow-wrap:anywhere}.movie-ko{font-size:clamp(17px,3.4vw,22px);font-weight:650;line-height:1.55;color:white}.movie-src{font-size:14px;color:#b9c8ed;line-height:1.5;margin-top:3px}#movieInterim{overflow-wrap:anywhere}
+#movieLang[hidden]{display:none!important}.movie-lang-picker{min-width:0}.movie-lang-buttons{display:flex;gap:6px;flex-wrap:wrap}.movie-lang-buttons button{flex:1 0 auto;min-width:68px;padding:10px 12px}.movie-lang-buttons button[aria-pressed=true]{background:#224f9d;box-shadow:inset 0 0 0 2px #9de2ff}.movie-lang-buttons button:disabled{cursor:default}.movie-lang-buttons button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.movie-captions{min-height:clamp(175px,35dvh,320px)}.movie-caption-head h3{font-size:clamp(18px,3.7vw,24px)}.movie-ko{font-size:clamp(25px,5.4vw,38px);line-height:1.4}.movie-src{font-size:clamp(15px,2.9vw,20px)}#movieLines{max-height:65dvh}
 
-.day.hasbalance{box-shadow:inset 0 0 0 1px #7bd7bf}.day.today{outline:2px solid #ffdc79;outline-offset:-2px}.day .balmark{display:block;font-size:9px;color:#9ceac9}.day{cursor:pointer}.day em{display:block}.cal-detail{margin-top:12px}.cal-detail .item{font-size:13px}.dayhead{color:#dceaff;font-weight:700;margin-bottom:8px}.summary-note{font-size:12px;color:#aac9de;margin-top:8px}.backup-actions{display:flex;flex-wrap:wrap;gap:8px}.backup-actions button{flex:1;min-width:135px}#importfile{display:block}#importStatus{overflow-wrap:anywhere}
+.movie-statebar{display:flex;gap:.45rem .6rem;flex-wrap:wrap;margin:.55rem 0 .75rem}
+.movie-statebar span{font-size:.86rem;padding:.33rem .62rem;border:1px solid #ffffff40;border-radius:1rem;background:#131f3d;color:#d9e6ff}
+.movie-statebar span[data-state="ok"]{border-color:#7bdac2;color:#b9f7ed}
+.movie-statebar span[data-state="warn"]{border-color:#e9b678;color:#ffddaf}
+.movie-jump{display:block;margin:.55rem 0 0 auto;min-height:36px}
 
-/* iPhone Safari / 홈 화면 앱: 하단 메뉴 상시 표시 */
-html{height:100%;overflow-x:hidden}body{min-height:100%;overflow-x:hidden;padding-bottom:calc(92px + env(safe-area-inset-bottom, 0px))}main{padding-bottom:28px}nav{position:fixed!important;left:0;right:0;bottom:0!important;width:100%;z-index:9999;display:flex!important;align-items:center;justify-content:space-around;min-height:66px;padding:8px 4px calc(10px + env(safe-area-inset-bottom, 0px));background:#0a1c30;box-shadow:0 -5px 18px #0005;transform:translateZ(0);-webkit-transform:translateZ(0)}nav button{flex:1;min-width:0;white-space:nowrap;touch-action:manipulation}section{scroll-margin-bottom:100px}input,select,textarea{font-size:16px}
-/* 4.1.19: pastel theme, fixed iPhone viewport */
-html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y}body{background:linear-gradient(160deg,#fff3fa,#f7ecff 58%,#fdf6fb)!important;color:#493650!important}header{background:#fbe5f3ed!important;border-bottom:1px solid #e8c9e4!important}header small,small,.muted{color:#826b87!important}header h1{color:#6f447c!important}.panel{background:#fffafd!important;border:1px solid #e7d4e9!important;box-shadow:0 5px 17px #9b70a21c!important}.metric{background:#f8eaf7!important}.metric strong{color:#674777}.blue{color:#7d66b6!important}.pink{color:#d35c8c!important}.green{color:#378f80!important}button{background:#b477b9!important;color:#fff!important}button.alt{background:#8d79af!important}button.danger{background:#cb6f88!important}input,select,textarea{background:#fff!important;color:#44354b!important;border:1px solid #d5bcd9!important}label{color:#6c5573!important}nav{background:#fff2fa!important;border-top:1px solid #e6cce4!important;box-shadow:0 -5px 18px #9b70a21c!important}nav button{background:transparent!important;color:#76577d!important}nav button.active{color:#c052a1!important;font-weight:800}.item{border-color:#ead9eb!important}.day{background:#f4e6f5!important}.day.sun{color:#d45d7d!important}.day.sat{color:#668bc9!important}.day .balmark{color:#3b8d78!important}.notice{background:#f5e7f6!important;color:#71537a!important}.dayhead{color:#65486f!important}.summary-note{color:#806d86!important}.bar{background:#eedbef!important}.bar span{background:#ba8bc8!important}input,select,textarea{font-size:16px!important}
+.movie-probe{border-top:1px solid #ffffff35;margin-top:.7rem;padding-top:.65rem}
+.movie-probe h3{font-size:1rem;margin:.1rem 0 .4rem}
+.movie-probe p{margin:.4rem 0;overflow-wrap:anywhere}
+.movie-probe [data-state="ok"]{color:#b9f7ed}
+.movie-probe [data-state="warn"]{color:#ffddaf}
+#movieProbeStart{min-height:42px}
+.logo{position:relative;flex:none;overflow:hidden}.logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
 
+#movieLines li .movie-ko{font-size:clamp(13px,2.5vw,18px);color:#fff;font-weight:500;overflow-wrap:anywhere;word-break:keep-all}
+#movieLines li:first-child .movie-ko{font-size:clamp(19.5px,3.75vw,27px);color:#ff626d;font-weight:800;line-height:1.35}
+#movieLines li .movie-src{font-size:clamp(13px,2.5vw,18px)}
+#movieInterim{color:#ff9ca4;font-size:clamp(18px,3.5vw,26px)}
 
-/* 4.2.5 original layout refinement; data logic and storage key unchanged */
-header{padding:17px 18px 12px!important}header h1{font-size:20px}main{max-width:760px}.hero{background:linear-gradient(135deg,#f7d9ed,#e9e0ff)!important;border:1px solid #e6c8e9!important}.hero-total{font-size:clamp(27px,7vw,39px);font-weight:850;color:#6c4383;letter-spacing:-1px;margin:10px 0 18px;overflow-wrap:anywhere}.hero-actions{display:flex;gap:9px}.hero-actions button{flex:1}.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.quick-grid button{background:#fffafd!important;color:#75577f!important;border:1px solid #e7d4e9;border-radius:16px;min-height:73px;padding:10px 2px;font-size:22px;box-shadow:0 3px 12px #9b70a214}.quick-grid span{display:block;font-size:12px;font-weight:700;margin-top:4px}.metric{border:1px solid #ecd8ef}.panel h3{color:#684a77;font-size:16px}.item{min-width:0}.item>div{min-width:0;overflow-wrap:anywhere}nav button{font-size:12px!important}#entry>.panel:first-of-type:not(.hidden){display:none!important}
-
-/* 4.2.5 compact landscape dashboard */
-#somiPlay{display:none} 
-@media (orientation:landscape) and (min-width:580px){
-body{padding-bottom:0!important}header{padding:7px 100px 7px 15px!important}header h1{font-size:17px;margin:2px 0}header small{font-size:10px}main{max-width:none;margin:0 146px 0 0;padding:5px 10px 10px!important} .panel{padding:9px;margin:5px 0;border-radius:12px}.panel h3{margin:3px 0 6px;font-size:13px}.hero-total{font-size:24px;margin:3px 0 6px}.hero-actions button{padding:5px;font-size:12px}.quick-grid{gap:5px;margin:5px 0}.quick-grid button{min-height:35px;padding:3px;font-size:15px;border-radius:9px}.quick-grid span{display:inline;font-size:11px;margin-left:4px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.metric{padding:5px;border-radius:8px}.metric small{font-size:10px}.metric strong{font-size:14px;margin-top:2px}.item{padding:5px 0;font-size:12px}#home>.panel:nth-child(4),#home>.panel:nth-child(5){font-size:12px}#home>.panel:nth-child(5)>.panel{margin-top:5px!important}#home button{font-size:12px}nav{left:auto!important;right:7px!important;bottom:7px!important;width:132px!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(2,1fr);gap:3px;padding:5px!important;border:1px solid #e6cce4;border-radius:13px}nav button{padding:4px!important;font-size:10px!important;line-height:1.15;border-radius:8px}nav button.active{background:#f0d9f3!important}#somiPlay{display:block;position:fixed;right:7px;top:76px;bottom:104px;width:132px;overflow:auto;background:#fffafd;border:1px solid #e7d4e9;border-radius:13px;padding:6px;z-index:7;text-align:center}#somiPlay button{display:block;width:100%;padding:5px 2px;margin:4px 0;font-size:11px}#somiPlay .somi-face{font-size:29px;background:linear-gradient(135deg,#e6dfff,#f8dceb);border-radius:50%;width:44px;height:44px;margin:auto;display:grid;place-items:center}#somiPlay strong{font-size:12px}#somiPlay small{font-size:10px}#entry .panel,#accounts .panel,#settings .panel{padding:10px} }
-
-/* System-side rail: preserve status overlay, reclaim surrounding space. */
-@media (orientation:landscape) and (min-width:580px){
-:root{--rail-w:clamp(104px,17vw,132px);--rail-right:max(5px,env(safe-area-inset-right,0px));--rail-top:max(62px,calc(env(safe-area-inset-top,0px) + 52px));--rail-bottom:max(5px,env(safe-area-inset-bottom,0px));--rail-nav-h:76px}
-header{padding-right:calc(var(--rail-w) + var(--rail-right) + 8px)!important;min-height:0!important}
-main{margin-right:calc(var(--rail-w) + var(--rail-right) + 5px)!important;padding-left:max(5px,env(safe-area-inset-left,0px))!important;padding-right:4px!important}
-#somiPlay{right:var(--rail-right);width:var(--rail-w);top:var(--rail-top);bottom:calc(var(--rail-bottom) + var(--rail-nav-h) + 4px);padding:3px;z-index:8}
-#somiPlay .somi-face{width:30px;height:30px;font-size:21px}#somiPlay button{margin:2px 0;padding:4px 2px}#somiToggle{display:flex!important;align-items:center;justify-content:center;gap:3px}#somiToggle .somi-face{margin:0;flex-shrink:0}#somiPlay strong{font-size:10px}
-nav{right:var(--rail-right)!important;bottom:var(--rail-bottom)!important;width:var(--rail-w)!important;height:var(--rail-nav-h)!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:repeat(2,minmax(0,1fr));gap:2px!important;padding:3px!important}nav button{padding:2px!important;font-size:10px!important;white-space:normal!important;min-height:0!important}
-}
-
-@media (orientation:landscape) and (min-width:580px){
-:root{--rail-w:clamp(120px,19vw,160px);--rail-right:5px;--rail-top: max(78px,calc(env(safe-area-inset-top,0px) + 64px));--rail-nav-h:62px}
-header{padding-left:max(24px,env(safe-area-inset-left,0px))!important;padding-right:100px!important}
-main{padding-left:max(24px,env(safe-area-inset-left,0px))!important;margin-right:calc(var(--rail-w) + 10px)!important}
-#somiPlay{top:var(--rail-top);right:5px;width:var(--rail-w);bottom:calc(var(--rail-bottom) + var(--rail-nav-h) + 5px)}
-nav{right:5px!important;width:var(--rail-w)!important;bottom:var(--rail-bottom)!important}
-#somiActions:not([hidden]){display:grid;gap:3px}#somiActions button{min-height:27px;background:#f2e5f7!important;color:#684a77!important;border:1px solid #e5d0eb}
-#somiActions[hidden]{display:none!important}
-#somiToggle{min-height:30px}#somiPlay .somi-face{width:27px;height:27px}
-}
-
-@media (orientation:landscape) and (min-width:580px){
-:root{--rail-w:clamp(76px,12vw,108px);--rail-top:max(88px,calc(env(safe-area-inset-top,0px) + 76px));--rail-nav-h:168px}
-body{background:linear-gradient(115deg,#fff2f8,#eef5ff)!important}
-main{margin-right:calc(var(--rail-w) + 12px)!important}
-#somiPlay{bottom:auto;max-height:calc(100dvh - var(--rail-top) - var(--rail-nav-h) - 16px);width:var(--rail-w);background:transparent;border:0;box-shadow:none;padding:0;overflow:auto}
-#somiToggle{flex-direction:column;gap:2px;min-height:42px}#somiPlay .somi-face{width:30px;height:30px;font-size:23px}
-#somiActions:not([hidden]){background:#fffafd;padding:3px;border-radius:10px;border:1px solid #ead9ee}
-nav{height:var(--rail-nav-h)!important;grid-template-columns:1fr!important;grid-template-rows:repeat(6,minmax(0,1fr))!important;background:#f8e8f6!important;border:0!important;box-shadow:none!important;gap:2px!important}
-nav button br{display:none}nav button{font-size:11px!important;min-height:24px!important}
-.metric:nth-child(even){background:#e8f3fc!important}.metric:nth-child(odd){background:#f1e8fa!important}
-@media(max-height:350px){:root{--rail-top:65px;--rail-nav-h:138px}nav button{min-height:18px!important}#somiToggle{min-height:30px}}
-}
-</style></head><body><header><small>MY SMART MONEY MANAGER</small><h1>💙 상근이의 스마트 가계부</h1><small>내 아이폰에 저장하는 개인 가계부 · URL 실행판 4.2.5</small></header><main>
-<section id="home" class="active"><div class="panel hero"><small>나의 자산 현황</small><div class="hero-total" id="heroAssets">0원</div><div class="hero-actions"><button onclick="tab('entry')">＋ 거래 입력</button><button onclick="tab('accounts')">은행별 잔액</button></div></div><div class="quick-grid"><button onclick="tab('entry')">✍️<span>수기 입력</span></button><button onclick="tab('calendar')">📅<span>달력</span></button><button onclick="tab('accounts')">🏦<span>자산</span></button><button onclick="tab('stats')">📊<span>통계</span></button></div><div class="panel"><small>이번 달 수입·지출</small><div class="metrics"><div class="metric"><small>수입</small><strong class="green" id="income">0원</strong></div><div class="metric"><small>지출</small><strong class="pink" id="expense">0원</strong></div><div class="metric"><small>월간 수지</small><strong id="net">0원</strong></div><div class="metric"><small>전체 자산 총액</small><strong class="blue" id="assetsTotal">0원</strong></div><div class="metric"><small>현금 수입 누계</small><strong class="green" id="cashIncome">0원</strong></div><div class="metric"><small>현금 지출 누계</small><strong class="pink" id="cashExpense">0원</strong></div></div></div><div class="panel"><h3>현금·은행·상품권 잔액</h3><div id="assetBreakdown"></div></div><div class="panel"><h3>최근 거래</h3><div id="recent"></div><div class="panel" style="margin-top:14px"><h3>금융잔액 현황</h3><div id="balanceSummary"></div><button class="alt" onclick="tab('accounts')">은행별 잔액 보기</button></div><button onclick="tab('entry')">＋ 거래 기록</button></div></section>
-<section id="entry"><div class="panel hidden" id="smsPanel"><h3>📩 카드·은행 문자 / 쇼핑 주문서 인식</h3><p class="muted">문자 내용을 복사해 붙여넣으면 거래 입력칸에 미리 채워 줘. 저장은 직접 확인 후 진행해.</p><textarea id="smsText" rows="6" placeholder="예: [Web발신] KB국민체크(2036) 11/14 14:40 51,990원 이마트 서산점 사용"></textarea><button type="button" onclick="parseSmsToForm()">문자 분석 · 거래 입력</button> <button type="button" class="alt" onclick="prepareSmsEntry()">새 문자 입력 준비</button> <button type="button" class="alt" onclick="document.getElementById('smsText').value=''">내용 지우기</button><button type="button" onclick="pasteSmsCapture()">📋 캡처 이미지 붙여넣기</button> <label>📷 메시지 캡처 이미지 선택<input id="smsImage" type="file" accept="image/*" onchange="handleSmsImage(this.files?.[0])"></label><button type="button" onclick="recognizeSmsImage()">캡처·주문서 인식 · 거래 입력</button><p class="muted">캡처 붙여넣기 버튼을 누르거나 사진 앱에서 이미지를 선택해 줘. iOS에서 클립보드 이미지 접근이 제한되면 이미지 선택을 이용해 줘. 인식 엔진은 처음 실행할 때 인터넷으로 불러오며, 이미지는 기기에서 분석해. 인식이 어려우면 iPhone 사진 앱의 라이브 텍스트로 글자를 복사해 붙여넣어 줘.</p><p id="smsStatus" class="notice" role="status">문자에 포함된 개인정보는 분석을 위해 외부 서버로 보내지 않아.</p></div><div class="panel"><h3>✍️ 수기 거래 입력 · 수정</h3><p class="muted">기존 거래를 수정할 때 이미 수동으로 잔액을 조정했다면 이중 차감되지 않도록 확인해 줘.</p><form id="txform"><input type="hidden" id="txid"><label>날짜<input type="date" id="date" required></label><label>구분<select id="type"><option>지출</option><option>수입</option><option>이체</option></select></label><label>분류<select id="category"></select></label><div class="row" style="margin:-4px 0 12px"><button type="button" class="alt" onclick="editSelectedCategory()">✎ 선택 항목 수정</button><button type="button" class="danger" onclick="deleteSelectedCategory()">선택 항목 삭제</button></div><div class="row" style="align-items:end"><label style="flex:2">목록에 없는 새 항목<input id="quickCategoryName" placeholder="예: 환급금, 특별수당"></label><button type="button" style="flex:1;margin-bottom:12px" onclick="quickAddCategory()">＋ 항목 추가</button></div><label>내용<input id="description" required placeholder="예: 편의점"></label><label>금액 (원)<input id="amount" type="text" inputmode="numeric" pattern="[0-9,]*" required></label><label>결제수단<select id="payment"><option value="현금">현금</option><option value="계좌입출금">계좌입출금</option><option value="체크카드">체크카드</option><option value="애플페이">애플페이</option><option value="상품권">상품권</option></select></label><label>자산 종류<select id="walletType" onchange="walletTypeChanged()"><option value="">은행</option><option value="cash">현금</option><option value="gift">상품권</option></select></label><label>은행 선택<select id="bankFilter" onchange="refreshAccountChoices(true)"><option value="">전체 은행</option></select></label><label>연결 계좌 / 현금 / 상품권<select id="account"><option value="">계좌 선택 안 함</option></select></label><label class="notice"><input type="checkbox" id="alreadyReflected" style="width:auto;margin-right:8px">이 거래 금액이 현재 계좌 잔액에 이미 반영되어 있음 (추가 차감 안 함)</label><div id="transferFields" class="hidden"><p class="notice">상품권 거스름돈은 이체로 기록하세요. 수입·지출에는 합산하지 않습니다.</p><div class="row" style="flex-wrap:wrap"><button type="button" class="alt" onclick="chooseTransferPair('gift','cash')">상품권 → 현금</button><button type="button" class="alt" onclick="chooseTransferPair('gift','bank')">상품권 → 은행</button><button type="button" class="alt" onclick="chooseTransferPair('cash','bank')">현금 → 은행</button><button type="button" class="alt" onclick="chooseTransferPair('cash','gift')">현금 → 상품권</button></div><label>이체 출금 자산 종류<select id="transferFromKind" onchange="refreshTransferOptions();updateTransferDescription()"><option value="">전체 자산</option><option value="gift">상품권</option><option value="cash">현금</option><option value="bank">은행 계좌</option></select></label><label>이체 출금 자산<select id="transferFrom"></select></label><label>이체 입금 자산 종류<select id="transferToKind" onchange="refreshTransferOptions();updateTransferDescription()"><option value="">전체 자산</option><option value="cash">현금</option><option value="bank">은행 계좌</option><option value="gift">상품권</option></select></label><label>이체 입금 자산<select id="transferTo"></select></label><p class="notice" id="transferPreview" aria-live="polite">출금 및 입금 자산을 선택하세요.</p></div><label>메모<textarea id="memo" rows="2"></textarea></label><p class="notice">현금 거래는 현금 자산을 먼저 등록하고 선택해 줘. 은행 입출금·애플페이 등 계좌 거래는 연결 계좌를 선택해 줘. 과거 거래가 이미 은행 잔액에 반영되어 있다면 중복 차감 방지 옵션을 체크해 줘.</p><p id="transferSaveStatus" class="notice hidden" role="status"></p><button type="submit">기록 저장</button> <button type="button" class="alt" onclick="resetForm()">새 기록</button></form></div><div class="panel"><h3>전체 거래내역</h3><div id="txlist"></div></div></section>
-<section id="calendar"><div class="panel"><div class="row"><button class="alt" onclick="moveMonth(-1)">‹ 이전</button><strong id="monthLabel"></strong><button class="alt" onclick="moveMonth(1)">다음 ›</button></div><div class="calendar" id="calgrid"></div><p class="muted">초록 표시: 해당 날짜의 금융잔액 기록 · 날짜를 누르면 상세 내역을 확인할 수 있어.</p><div class="panel cal-detail" id="calDetail"><p class="muted">날짜를 선택해 줘.</p></div></div></section>
-<section id="accounts"><div class="panel"><h3>은행별 금융잔액</h3><p class="muted">등록된 계좌와 연결된 거래는 자동 반영돼. 기존 거래는 자동 소급 차감하지 않아.</p><div id="accountList"></div><button class="alt" onclick="recordSnapshot()">오늘 잔액 전체 기록</button><p class="muted">잔액을 수정해 저장하면 그날의 금융잔액 기록이 자동으로 남아.</p></div><div class="panel"><h3>🔎 통장별 잔액 대조</h3><p class="muted">실제 통장 잔액을 입력하면 차이를 확인해. 대조만으로 계좌 잔액이나 거래내역은 변경되지 않아.</p><label>대조할 통장<select id="reconcileAccount" onchange="showReconcile()"></select></label><label>실제 통장 잔액 (원)<input id="reconcileActual" type="text" inputmode="numeric" placeholder="실제 잔액 입력" oninput="showReconcile()"></label><div id="reconcileResult" class="notice">통장을 선택하고 실제 잔액을 입력해 줘.</div><button type="button" class="alt" onclick="clearReconcile()">대조 입력 초기화</button></div><div class="panel"><h3>현금 · 상품권 잔액 관리</h3><p class="muted">현금과 상품권은 별도 자산으로 관리해. 기존 거래는 자동 소급 반영하지 않아.</p><div id="walletSummary"></div><label>종류<select id="walletKind"><option value="cash">현금</option><option value="gift">상품권</option></select></label><label>상품권 이름 (현금은 비워도 돼)<input id="walletName" placeholder="예: 롯데, 신세계, 현대오일뱅크, SK"></label><label>현재 잔액 (원)<input id="walletBalance" type="number" min="0" value="0"></label><button type="button" onclick="saveWallet()">현금·상품권 등록 / 잔액 설정</button><p class="muted">기존 항목의 이름 변경·삭제는 아래 목록에서 가능해. 연결 거래가 있는 항목은 삭제할 수 없어.</p></div><div class="panel"><h3>잔액 변동 기록</h3><div id="balanceHistory" class="history-table"></div></div><div class="panel"><h3>계좌 추가 · 수정</h3><form id="accountForm"><input type="hidden" id="aid"><label>은행<input id="bank" required></label><label>상품·계좌명<input id="aname" required></label><label>분류<select id="acat"><option>저축</option><option>적금</option><option>투자</option><option>연금</option><option>보험</option><option>기타</option></select></label><label>현재 잔액<input type="number" id="balance" required></label><button>계좌 저장</button> <button type="button" class="alt" onclick="clearAccount()">새 계좌</button></form></div><div class="panel"><h3>기타 자산·부채</h3><div id="assetList"></div><button onclick="addAsset()">＋ 자산·부채 추가</button></div><div class="panel hidden" id="assetEditor"><h3 id="assetEditorTitle">자산·부채 수정</h3><form id="assetForm"><input type="hidden" id="sid"><label>이름<input id="sname" required></label><label>구분<select id="stype"><option>자산</option><option>부채</option></select></label><label>금액 (원)<input type="number" id="svalue" min="0" step="1" required></label><button type="submit">변경 저장</button> <button type="button" class="alt" onclick="closeAssetEditor()">취소</button> <button type="button" class="danger hidden" id="deleteAssetBtn" onclick="deleteAsset()">삭제</button></form></div></section>
-<section id="stats"><div class="panel"><h3>월별 수입·지출 통계</h3><label>조회 연도<input id="statYear" type="number" min="2000" max="2100"></label><div id="statsList"></div></div><div class="panel"><h3>이번 달 지출 분류</h3><div id="catStats"></div></div></section>
-<section id="settings"><div class="panel"><h3>수입·지출 분류 관리</h3><label>관리할 구분<select id="categoryManageType" onchange="renderCategoryManager()"><option>수입</option><option>지출</option></select></label><div id="categoryManageList"></div><label>새 분류 이름<input id="newCategoryName" placeholder="추가할 분류"></label><button type="button" onclick="addCategory()">＋ 분류 추가</button><p class="muted">기존 거래의 분류 이름은 변경하거나 삭제하지 않아.</p></div><div class="panel"><h3>데이터 관리 · 4.2.5</h3><p>금융자료는 이 기기의 브라우저 저장공간에 저장돼. 「백업 다운로드」로 JSON 파일을 아이폰 파일 앱에 별도 보관해 줘. Safari 데이터 삭제나 앱 제거 시 웹앱 기록이 사라질 수 있어. GitHub 저장소에는 금융자료나 백업 JSON을 올리지 마.</p><p class="notice">과거 정산은 기존 Scriptable 앱에서 마무리하고 백업 파일로 복원해 줘.</p><div class="backup-actions"><button type="button" onclick="backup()">백업 다운로드</button><button type="button" class="alt" onclick="exportBackup()">백업 파일 내보내기</button><button type="button" class="alt" onclick="checkAppStatus()">앱 상태 진단</button></div><p class="muted">앱을 삭제하거나 Safari 웹사이트 데이터를 지우기 전에 반드시 백업 파일을 별도로 보관해 줘.</p><label for="importfile">백업 JSON 파일 선택</label><input type="file" id="importfile" accept=".json,application/json,text/plain"><button type="button" onclick="importSelectedBackup()">선택한 백업 불러오기</button><p id="importStatus" class="muted" role="status">백업 파일을 선택해 줘.</p><details><summary>파일 선택이 안 될 때: JSON 붙여넣기 복원</summary><textarea id="backupPaste" rows="5" placeholder="백업 JSON 내용을 여기에 붙여넣기"></textarea><button type="button" class="alt" onclick="importPastedBackup()">붙여넣은 백업 복원</button></details><p class="muted">복원하면 현재 자료가 교체돼. 먼저 백업해 줘.</p><button type="button" class="danger" onclick="wipe()">전체 데이터 초기화</button></div><div class="panel"><h3>설치 안내</h3><p>Safari에서 GitHub Pages 주소를 연 다음 공유 → 홈 화면에 추가해 줘. 기존 Scriptable 앱과 아이콘은 유지해 줘.</p></div></section>
-</main><aside id="somiPlay" aria-label="소미 놀이터"><button type="button" id="somiToggle" aria-expanded="false" style="background:transparent!important;color:#79538b!important"><span class="somi-face">🧚🏻‍♀️</span><strong>소미 놀이터</strong></button><div id="somiActions" hidden></div></aside><nav><button onclick="tab('home')">⌂<br>홈</button><button onclick="tab('entry')">＋<br>거래</button><button onclick="tab('calendar')">▦<br>달력</button><button onclick="tab('accounts')">▣<br>자산</button><button onclick="tab('stats')">▥<br>통계</button><button onclick="tab('settings')">⚙<br>설정</button></nav>
-<script>
-
-window.__initialNativeData=null;
-const KEY='sanggeun-budget-web-4.1.20';let db;try{db=JSON.parse(window.__initialNativeData||localStorage.getItem(KEY))}catch(e){}if(!db||!Array.isArray(db.transactions))db={version:1,transactions:[],accounts:[],assets:[],budgets:{}};if(!Array.isArray(db.accounts))db.accounts=[];if(!Array.isArray(db.assets))db.assets=[];if(!Array.isArray(db.balanceHistory))db.balanceHistory=[];if(!Array.isArray(db.wallets))db.wallets=[];for(const [kind,name] of [['cash','현금'],['gift','롯데'],['gift','신세계'],['gift','현대오일뱅크'],['gift','SK']]){if(!db.wallets.some(w=>w.kind===kind&&w.name===name))db.wallets.push({id:uidPlaceholder(kind,name),kind,name,balance:0})}function uidPlaceholder(k,n){return 'wallet_'+k+'_'+encodeURIComponent(n)}
-const $=id=>document.getElementById(id),won=n=>Math.round(Number(n)||0).toLocaleString('ko-KR')+'원',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let month=new Date();month.setDate(1);const today=()=>{let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const uid=p=>p+Date.now()+'_'+Math.random().toString(36).slice(2,8);
-function save(){try{const raw=JSON.stringify(db);localStorage.setItem(KEY,raw);if(localStorage.getItem(KEY)!==raw)throw Error('저장 검증 실패');render();return true}catch(e){alert('저장 실패: '+e.message);return false}}
-function tab(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',['home','entry','calendar','accounts','stats','settings'][i]===id));render();if(id==='settings')renderCategoryManager();window.scrollTo(0,0)}function monthTx(){let d=new Date(),ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');return db.transactions.filter(t=>t.date?.startsWith(ym))}
-function render(){refreshAccountChoices();renderWallets();refreshTransferOptions();let t=monthTx(),inc=t.filter(x=>x.type==='수입').reduce((s,x)=>s+Number(x.amount||0),0),exp=t.filter(x=>x.type==='지출').reduce((s,x)=>s+Number(x.amount||0),0),assetSum=db.accounts.reduce((s,a)=>s+Number(a.balance||0),0)+db.wallets.reduce((s,a)=>s+Number(a.balance||0),0)+db.assets.reduce((s,a)=>s+(a.type==='부채'?-1:1)*Number(a.value||0),0);$('income').textContent=won(inc);$('expense').textContent=won(exp);$('net').textContent=won(inc-exp);$('assetsTotal').textContent=won(assetSum);if($('heroAssets'))$('heroAssets').textContent=won(assetSum);$('cashIncome').textContent=won(db.transactions.filter(x=>x.payment==='현금'&&x.type==='수입').reduce((s,x)=>s+Number(x.amount||0),0));$('cashExpense').textContent=won(db.transactions.filter(x=>x.payment==='현금'&&x.type==='지출').reduce((s,x)=>s+Number(x.amount||0),0));let sorted=[...db.transactions].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));$('recent').innerHTML=sorted.slice(0,5).map(t=>`<div class="item"><div>${esc(t.date)} · ${esc(t.description)}<br><small>${esc(t.category)}</small></div><b>${t.type==='지출'?'-':''}${won(t.amount)}</b></div>`).join('')||'<p class="muted">기록이 없어. 거래를 추가해 줘.</p>';$('txlist').innerHTML=sorted.map(t=>`<div class="item"><div>${esc(t.date)} · ${esc(t.description)}<br><small>${esc(t.type)} · ${esc(t.category)} · ${won(t.amount)}${t.appliedAccountId?' · 계좌 반영':''}</small></div><div><button onclick="editTx('${t.id}')">수정</button> <button class="danger" onclick="delTx('${t.id}')">삭제</button></div></div>`).join('')||'<p class="muted">거래 없음</p>';renderCal();renderAccounts();renderStats();renderBalanceSummary()}
-const defaultCategories={수입:['월급','부수입','용돈','상여','금융소득','기타','출장경비','년차수당','중고차 매매','자동차세환급','휴가비'],지출:['식비','카페','교통','주거','통신','쇼핑','의료','보험','여가','교육','도서','급여','저축','기타'],이체:['이체']};
-if(!db.categories||typeof db.categories!=='object')db.categories={};
-for(const kind of Object.keys(defaultCategories)){if(!Array.isArray(db.categories[kind]))db.categories[kind]=[...defaultCategories[kind]];}if(!db.categories['지출'].includes('도서'))db.categories['지출'].push('도서');
-function refreshCategories(preserve=true){const el=$('category');if(!el)return;const old=preserve?el.value:'';const kind=$('type').value;const names=db.categories[kind]||defaultCategories[kind]||[];el.innerHTML=names.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(old&&names.includes(old))el.value=old;}
-$('type').addEventListener('change',()=>{refreshCategories(false);syncTransferUI()});
-function quickAddCategory(){const kind=$('type').value;const input=$('quickCategoryName');const name=input.value.trim();if(!name)return alert('추가할 항목 이름을 입력해 줘.');if(!db.categories[kind])db.categories[kind]=[];if(!db.categories[kind].includes(name)){db.categories[kind].push(name);save();}refreshCategories(false);$('category').value=name;input.value='';renderCategoryManager();alert(kind+' 항목에 '+name+' 추가 완료');}
-function renderCategoryManager(){const kind=$('categoryManageType')?.value;if(!kind)return;$('categoryManageList').innerHTML=(db.categories[kind]||[]).map((name,i)=>`<div class="item"><span>${esc(name)}</span><div><button type="button" class="alt" onclick="renameCategory(${i})">수정</button> <button type="button" class="danger" onclick="removeCategory(${i})">삭제</button></div></div>`).join('');}
-function addCategory(){const kind=$('categoryManageType').value,name=$('newCategoryName').value.trim();if(!name)return alert('분류 이름을 입력해 줘.');if(db.categories[kind].includes(name))return alert('이미 있는 분류야.');db.categories[kind].push(name);$('newCategoryName').value='';save();refreshCategories();renderCategoryManager();}
-async function renameCategory(i){const kind=$('categoryManageType').value,names=db.categories[kind]||[],old=names[i];if(!old)return;const name=await categoryDialog('기존 항목 수정',old,false);if(!name||name===old)return;if(names.includes(name))return alert('이미 있는 분류야.');names[i]=name;save();refreshCategories(false);renderCategoryManager();alert('항목 이름 수정 완료. 기존 거래내역은 그대로 유지돼.');}
-async function removeCategory(i){const kind=$('categoryManageType').value,names=db.categories[kind]||[],name=names[i];if(!name)return;if(names.length<=1)return alert('분류는 최소 1개가 필요해.');if(!await categoryDialog('⚠ 기존 항목 삭제: '+name,'',true))return;names.splice(i,1);save();refreshCategories(false);renderCategoryManager();alert('항목 목록에서 삭제했어. 기존 거래내역은 유지돼.');}
-function transferAssetLabel(id){const a=[...db.accounts,...db.wallets].find(x=>x.id===id);return a?(a.kind?walletName(a):(a.bank+' · '+a.name)):'';}
-function updateTransferDescription(){
- if($('type').value!=='이체')return;
- const from=transferAssetLabel($('transferFrom').value),to=transferAssetLabel($('transferTo').value);
- const next=from&&to?from+' → '+to:'';
- const field=$('description');
- if(!field.dataset.manualTransfer||!field.value.trim()||field.value===field.dataset.autoTransfer){field.value=next;field.dataset.manualTransfer='';}
- field.dataset.autoTransfer=next; const preview=$('transferPreview');if(preview)preview.textContent=from&&to?from+' → '+to+' (자산 이동, 수입·지출 제외)':'출금 및 입금 자산을 선택하세요.';
-}
-$('description').addEventListener('input',()=>{if($('type').value==='이체')$('description').dataset.manualTransfer='yes'});
-for(const id of ['transferFrom','transferTo'])$(id).addEventListener('change',updateTransferDescription);
-function syncTransferUI(){
- const isTransfer=$('type').value==='이체';
- $('transferFields').classList.toggle('hidden',!isTransfer);
- for(const id of ['payment','walletType','bankFilter','account','alreadyReflected']){
-   const node=$(id);const wrapper=node?.closest('label');if(wrapper)wrapper.classList.toggle('hidden',isTransfer);
- }
- $('description').required=!isTransfer;if(isTransfer){refreshTransferOptions();updateTransferDescription();}else{$('description').required=true;$('description').dataset.manualTransfer='';$('description').dataset.autoTransfer='';}
-}
-function chooseTransferPair(fromKind,toKind){
- $('transferFromKind').value=fromKind;$('transferToKind').value=toKind;
- $('transferFrom').value='';$('transferTo').value='';refreshTransferOptions();
- for(const [id,kind] of [['transferFrom',fromKind],['transferTo',toKind]]){if(kind==='cash'){const cash=db.wallets.find(w=>w.kind==='cash');if(cash)$(id).value=cash.id;}}
- updateTransferDescription();
-}
-function resetForm(){refreshAccountChoices();$('transferFields').classList.add('hidden');$('txform').reset();$('quickCategoryName').value='';$('txid').value='';$('date').value=today();$('alreadyReflected').checked=false;$('walletType').value='';$('bankFilter').value='';refreshAccountChoices();refreshCategories(false);$('description').dataset.manualTransfer='';$('description').dataset.autoTransfer='';syncTransferUI()}resetForm();
-function normalize(s){return String(s||'').toLowerCase().replace(/[\s\-_.]/g,'')}
-function findAccount(t){let q=String(t.account||'').trim();if(q){let selected=[...db.accounts,...db.wallets].find(a=>String(a.id)===q);if(selected)return selected;let exact=db.accounts.filter(a=>normalize(a.bank+' '+a.name)===normalize(q)||normalize(a.name)===normalize(q));if(exact.length===1)return exact[0];let bank=db.accounts.filter(a=>normalize(a.bank)===normalize(q));if(bank.length===1)return bank[0];return null}return null}
-function refreshAccountChoices(bankChanged=false){
- const el=$('account'),filter=$('bankFilter');if(!el||!filter)return;
- const previous=bankChanged?'':el.value;
- const selectedBank=filter.value;const walletKind=$('walletType')?.value||'';
- const banks=[...new Set(db.accounts.map(a=>String(a.bank||'기타').trim()))].sort((a,b)=>a.localeCompare(b,'ko'));
- filter.innerHTML='<option value="">전체 은행</option>'+banks.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
- filter.value=banks.includes(selectedBank)?selectedBank:'';
- const visible=walletKind?[]:db.accounts.filter(a=>!filter.value||String(a.bank||'기타').trim()===filter.value);
- el.innerHTML='<option value="">계좌를 선택해 줘</option>'+visible.map(a=>`<option value="${esc(a.id)}">${esc(a.bank)} · ${esc(a.name)}</option>`).join('')+db.wallets.filter(w=>!walletKind||w.kind===walletKind).map(w=>`<option value="${esc(w.id)}">${esc(w.kind==='cash'?'현금': '상품권')} · ${esc(w.name)}</option>`).join('');
- if(Array.from(el.options).some(o=>o.value===previous))el.value=previous;
-}
-function walletTypeChanged(){refreshAccountChoices(true)}
-function selectLinkedAccount(account){
- const filter=$('bankFilter');$('walletType').value=account?.kind||'';refreshAccountChoices();filter.value=account?.bank||'';
- refreshAccountChoices();$('account').value=account?.id||'';
-}
-async function reconcileGyeongnam(){
- const acct=db.accounts.find(a=>a.id==='a14'&&a.bank==='경남은행');
- const tx=db.transactions.find(t=>t.date==='2026-11-30'&&t.type==='지출'&&Number(t.amount)===163900&&t.account==='a14');
- if(!acct||!tx){alert('경남은행 계좌 또는 11/30 관리비 거래를 찾지 못했어. 변경하지 않았어.');return;}
- const interest=db.transactions.find(t=>t.date==='2026-11-23'&&t.type==='수입'&&Number(t.amount)===91&&t.account==='a14');
- if(tx.appliedAccountId||interest){alert('이미 반영된 거래가 있어 자동 정산을 중단했어. 잔액과 거래를 확인해 줘.');return;}
- if(Number(acct.balance)!==1416979){alert('현재 경남은행 잔액이 백업 당시 1,416,979원과 달라서 자동 정산을 중단했어.');return;}
- if(!tx.balanceAlreadyReflected){alert('기존 거래의 반영 상태가 달라져 자동 정산을 중단했어.');return;}
- const msg='경남은행 현재 1,416,979원\n11/23 이자 +91원\n11/30 관리비 -163,900원\n정산 후 1,253,170원\n\n기존 관리비 거래는 유지하고 계좌 반영 표시를 수정하며 이자 거래 1건을 추가해. 먼저 별도 백업을 저장했는지 확인해 줘.';
- if(!confirm(msg))return;
- const before=JSON.stringify(db);
- try{
-  acct.balance=1253170;
-  tx.payment='계좌입출금';tx.appliedAccountId='a14';delete tx.balanceAlreadyReflected;
-  db.transactions.push({id:uid('interest_'),date:'2026-11-23',type:'수입',category:'금융소득',description:'경남은행 결산이자',amount:91,payment:'계좌입출금',account:'a14',memo:'11/23 실제 거래 확인',appliedAccountId:'a14'});
-  captureSnapshot();if(!save())throw Error('저장 요청 실패');
-  alert('정산 저장을 요청했어. 경남은행 잔액 1,253,170원 확인 후 앱을 종료하고 다시 실행해 줘.');
- }catch(e){db=JSON.parse(before);render();alert('정산 취소: '+e.message)}
-}
-function effect(t){if(!t||!t.appliedAccountId)return 0;return t.type==='지출'?-Number(t.amount||0):t.type==='수입'?Number(t.amount||0):0}
-function changeAccount(id,delta){let a=[...db.accounts,...db.wallets].find(x=>x.id===id);if(!a)return false;a.balance=Number(a.balance||0)+delta;return true}
-function persistTx(t,old){
- let oldId=old?.appliedAccountId,oldDelta=effect(old),target=findAccount(t),delta=t.type==='지출'?-t.amount:t.type==='수입'?t.amount:0;
- const already=$('alreadyReflected').checked;
- 
- if(t.type==='이체'){return persistTransfer(t,old)}
- if(target&&t.payment==='현금'&&target.kind!=='cash')return alert('현금 거래는 현금 자산을 선택해 줘.');
- if(target&&t.payment==='상품권'&&target.kind!=='gift')return alert('상품권 거래는 상품권 자산을 선택해 줘.');
- if(!target&&(t.payment==='현금'||t.payment==='상품권')){alert('자산 탭에서 현금 또는 상품권을 먼저 등록하고 연결 자산을 선택해 줘.');return}
- if(!target&&t.account){alert('연결 계좌를 찾지 못했어. 목록에서 다시 선택해 줘.');return}
- if(!target&&['계좌입출금','체크카드','애플페이'].includes(t.payment)){alert('은행 거래는 연결 계좌를 반드시 선택해 줘.');return}
- if(!target&&t.type==='지출'&&normalize(t.payment).includes('애플페이')){alert('애플페이 결제 계좌를 목록에서 직접 선택해 줘.');return}
- if(oldId&&![...db.accounts,...db.wallets].some(a=>a.id===oldId)){alert('기존 거래의 연결 계좌를 찾지 못했어.');return}
- if(oldId&&already){alert('이미 계좌에 자동 반영된 거래야. 중복 반영 방지 체크를 해제해 줘.');return}
- if(old?.transferApplied){alert('기존 이체 거래를 수입·지출로 직접 변경할 수 없어. 이체 거래를 삭제한 뒤 새 거래로 등록해 줘.');return}
- if(target&&!already){let next=Number(target.balance||0)+delta-(oldId===target.id?oldDelta:0);if(next<0&&t.type==='지출'&&!confirm('계좌 잔액이 음수가 돼. 그래도 저장할까?'))return}
- let before=JSON.stringify(db);
- if(oldId)changeAccount(oldId,-oldDelta);
- if(target&&!already){changeAccount(target.id,delta);t.appliedAccountId=target.id}
- else {delete t.appliedAccountId;if(target&&already)t.balanceAlreadyReflected=true}
- db.transactions=db.transactions.filter(x=>x.id!==t.id);db.transactions.push(t);
- if(oldId||(target&&!already))captureSnapshot();
- if(save()){resetForm();alert('거래 저장 완료'+(target?(already?' · 기존 잔액 유지':' · '+target.bank+' '+target.name+' 잔액 반영'):''))}else{db=JSON.parse(before);render()}
-}
-$('payment').addEventListener('change',()=>{if($('payment').value==='현금'){$('walletType').value='cash';refreshAccountChoices(true)}else if($('payment').value==='상품권'){$('walletType').value='gift';refreshAccountChoices(true)}else{$('walletType').value='';refreshAccountChoices(true)}if(['계좌입출금','체크카드','애플페이'].includes($('payment').value)){$('walletType').value='';refreshAccountChoices(true);$('bankFilter').closest('label').classList.remove('hidden');$('account').closest('label').classList.remove('hidden');}});
-$('txform').onsubmit=e=>{e.preventDefault();let id=$('txid').value||uid('t'),old=db.transactions.find(x=>x.id===id),amount=Number($('amount').value.replace(/,/g,''));if(!Number.isFinite(amount)||amount<=0)return alert('금액은 0원보다 커야 해.');let t={id,date:$('date').value,type:$('type').value,category:$('category').value,description:$('description').value,amount,payment:$('payment').value,account:$('account').value,memo:$('memo').value};if(t.type==='이체'){t.fromId=$('transferFrom').value;t.toId=$('transferTo').value;if(!t.description.trim())t.description=transferAssetLabel(t.fromId)+' → '+transferAssetLabel(t.toId)}persistTx(t,old)};
-function editTx(id){let t=db.transactions.find(x=>x.id===id);if(!t)return;tab('entry');$('type').value=t.type;$('transferFromKind').value='';$('transferToKind').value='';syncTransferUI();refreshCategories(false);if(t.category&&!Array.from($('category').options).some(o=>o.value===t.category))$('category').add(new Option(t.category,t.category));for(let k of ['date','type','category','description','amount','payment','memo'])$(k).value=k==='amount'?Number(t[k]||0).toLocaleString('ko-KR'):(t[k]??'');$('txid').value=id;let matched=t.appliedAccountId?[...db.accounts,...db.wallets].find(a=>a.id===t.appliedAccountId):findAccount(t);selectLinkedAccount(matched);$('alreadyReflected').checked=!!t.balanceAlreadyReflected||(!t.appliedAccountId&&!t.transferApplied);if(t.type==='이체'){refreshTransferOptions();$('transferFrom').value=t.fromId||'';$('transferTo').value=t.toId||'';$('description').dataset.manualTransfer=t.description?'yes':'';$('description').dataset.autoTransfer='';}window.scrollTo(0,0)}
-async function delTx(id){
- let t=db.transactions.find(x=>x.id===id);if(!t)return;
- const linked=[...db.accounts,...db.wallets].find(a=>a.id===t.appliedAccountId);
- if(t.appliedAccountId&&!linked){alert('연결 자산을 찾을 수 없어. 삭제를 중단했어.');return;}
- if(linked&&((t.payment==='현금'&&linked.kind!=='cash')||(t.payment==='상품권'&&linked.kind!=='gift'))){
-  alert('⚠ 연결 자산 불일치: '+t.payment+' 거래가 '+transferAssetLabel(linked.id)+'에 연결되어 있어. 안전을 위해 삭제를 중단했어.');return;
- }
- if(!(await confirmDeleteTx()))return;
- let before=JSON.stringify(db);
- if(t.type==='이체'&&t.transferApplied){
-  if(![t.fromId,t.toId].every(id=>[...db.accounts,...db.wallets].some(a=>a.id===id))){alert('이체 자산이 없어 삭제를 중단했어.');return;}
-  changeAccount(t.fromId,Number(t.amount));changeAccount(t.toId,-Number(t.amount));
- }else if(t.appliedAccountId)changeAccount(t.appliedAccountId,-effect(t));
- db.transactions=db.transactions.filter(x=>x.id!==id);
- if(t.appliedAccountId||t.transferApplied)captureSnapshot();
- if(!save()){db=JSON.parse(before);render()}
-}
-function moveMonth(n){month.setMonth(month.getMonth()+n);render()}function renderCal(){let y=month.getFullYear(),m=month.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('monthLabel').textContent=`${y}년 ${m+1}월`;let h=['월','화','수','목','금','토','일'].map((x,i)=>`<div class="day ${i===6?'sun':i===5?'sat':''}"><b>${x}</b></div>`).join('');for(let i=0;i<first;i++)h+='<div></div>';for(let d=1;d<=days;d++){let dt=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,sum=db.transactions.filter(t=>t.date===dt&&t.type==='지출').reduce((s,t)=>s+Number(t.amount||0),0),hasBalance=db.balanceHistory.some(x=>x.date===dt),dow=(first+d-1)%7;h+=`<div class="day ${dow===6?'sun':dow===5?'sat':''} ${hasBalance?'hasbalance':''} ${dt===today()?'today':''}" onclick="showDay('${dt}')"><b>${d}</b>${sum?`<em>-${Math.round(sum).toLocaleString()}</em>`:''}${hasBalance?'<span class="balmark">● 잔액</span>':''}</div>`}$('calgrid').innerHTML=h;let selected=$('calDetail').dataset.date;if(selected&&selected.startsWith(`${y}-${String(m+1).padStart(2,'0')}`))showDay(selected);else{$('calDetail').dataset.date='';$('calDetail').innerHTML='<p class="muted">날짜를 선택하면 거래 및 해당 날짜의 저장된 금융잔액을 볼 수 있어.</p>'}}
-function showDay(dt){let arr=db.transactions.filter(t=>t.date===dt),snap=db.balanceHistory.find(s=>s.date===dt),inc=arr.filter(t=>t.type==='수입').reduce((v,t)=>v+Number(t.amount||0),0),exp=arr.filter(t=>t.type==='지출').reduce((v,t)=>v+Number(t.amount||0),0);$('calDetail').dataset.date=dt;let html=`<div class="dayhead">${esc(dt)} · 수입 ${won(inc)} / 지출 ${won(exp)}</div>`;html+=arr.map(t=>`<div class="item"><div>${esc(t.type)} · ${esc(t.description)}<br><small>${esc(t.category)} · ${esc(t.payment||'')}</small></div><b>${won(t.amount)}</b></div>`).join('')||'<p class="muted">거래 기록 없음</p>';if(snap){html+=`<h4>저장된 금융잔액 · ${won(snap.total)}</h4>`+(snap.accounts||[]).map(a=>`<div class="item"><span>${esc(a.bank)} · ${esc(a.name)}</span><b>${won(a.balance)}</b></div>`).join('')}else html+='<p class="summary-note">이 날짜에 저장된 금융잔액 기록은 없어. 현재 잔액을 과거 잔액으로 표시하지 않아.</p>';$('calDetail').innerHTML=html}
-function refreshReconcileAccounts(){
- const el=$('reconcileAccount');if(!el)return;
- const previous=el.value;
- el.innerHTML='<option value="">통장 선택</option>'+db.accounts.map(a=>`<option value="${esc(a.id)}">${esc(a.bank)} · ${esc(a.name)}</option>`).join('');
- if(db.accounts.some(a=>a.id===previous))el.value=previous;
-}
-function showReconcile(){
- const el=$('reconcileResult');if(!el)return;
- const a=db.accounts.find(x=>x.id===$('reconcileAccount').value);
- const raw=$('reconcileActual').value.replace(/[,\s]/g,'');
- if(!a||!raw){el.textContent='통장을 선택하고 실제 잔액을 입력해 줘.';return;}
- if(!/^-?\d+$/.test(raw)){el.textContent='실제 잔액은 숫자로 입력해 줘.';return;}
- const actual=Number(raw),app=Number(a.balance||0),difference=actual-app;
- if(!Number.isSafeInteger(actual)){el.textContent='금액이 너무 커. 다시 입력해 줘.';return;}
- el.innerHTML=`<b>${esc(a.bank)} · ${esc(a.name)}</b><div>앱 잔액: ${won(app)}</div><div>실제 잔액: ${won(actual)}</div><div><b>${difference===0?'✅ 잔액 일치':('⚠ 차이: '+(difference>0?'+':'')+won(difference))}</b></div><small>${difference===0?'현재 두 잔액이 일치해.':'누락·중복 거래 또는 잔액 기준일을 확인해 줘. 실제 잔액을 입력해도 앱 잔액은 바뀌지 않아.'}</small>`;
-}
-function clearReconcile(){if($('reconcileAccount'))$('reconcileAccount').value='';if($('reconcileActual'))$('reconcileActual').value='';showReconcile()}
-function renderAccounts(){
- refreshReconcileAccounts();showReconcile();
- const grouped={};db.accounts.forEach(a=>{const bank=String(a.bank||'기타').trim();(grouped[bank]??=[]).push(a)});
- const banks=Object.keys(grouped).sort((a,b)=>a.localeCompare(b,'ko'));
- $('accountList').innerHTML=banks.map(bank=>{const accounts=grouped[bank],sum=accounts.reduce((v,a)=>v+Number(a.balance||0),0);
- return `<div class='panel' style='margin:10px 0;padding:12px'><div style='display:flex;justify-content:space-between;gap:8px;align-items:center'><b>🏦 ${esc(bank)} · ${accounts.length}개 계좌</b><strong class='blue'>${won(sum)}</strong></div>${accounts.map(a=>{const tx=db.transactions.filter(t=>t.account===a.id||t.appliedAccountId===a.id||t.fromId===a.id||t.toId===a.id).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));return `<div class='item'><div style='flex:1;min-width:0'><b>${esc(a.name)}</b><br><small>${esc(a.category||'기타')}</small><br><strong>${won(a.balance)}</strong><details style='margin-top:8px'><summary style='cursor:pointer;color:#9ed5ff'>거래내역 보기 (${tx.length}건)</summary>${tx.length?tx.map(t=>`<div style='padding:7px 0;border-bottom:1px solid #365473;font-size:12px'>${esc(t.date)} · ${esc(t.description)}<br>${esc(t.type)} · ${won(t.amount)}${t.balanceAlreadyReflected?' · 잔액 기반영':''}</div>`).join(''):'<p class=muted>연결된 거래가 없어.</p>'}</details></div><div><button onclick='editAccount(${JSON.stringify(a.id)})'>수정</button> <button class='danger' onclick='delAccount(${JSON.stringify(a.id)})'>삭제</button></div></div>`}).join('')}</div>`}).join('')||'<p class=muted>계좌 없음</p>';
- $('balanceHistory').innerHTML=db.balanceHistory.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30).map(s=>`<div class='item'><div><b>${esc(s.date)}</b><br><small>${(s.accounts||[]).length}개 계좌 · ${won(s.total)}</small></div><button class='alt' onclick='showSnapshot(${JSON.stringify(s.date)})'>보기</button></div>`).join('')||'<p class=muted>아직 기록이 없어.</p>';
- $('assetList').innerHTML=db.assets.map(a=>`<div class='item'><div>${esc(a.name)} · ${esc(a.type)}<br><b>${won(a.value)}</b></div><button onclick='editAsset(${JSON.stringify(a.id)})'>수정</button></div>`).join('')||'<p class=muted>추가 자산·부채 없음</p>';
-}
-function clearAccount(){$('accountForm').reset();$('aid').value=''}$('accountForm').onsubmit=e=>{e.preventDefault();let id=$('aid').value||uid('a'),a={id,bank:$('bank').value.trim(),name:$('aname').value.trim(),category:$('acat').value,balance:Number($('balance').value.replace(/,/g,''))};db.accounts=db.accounts.filter(x=>x.id!==id);db.accounts.push(a);clearAccount();captureSnapshot();save()};function editAccount(id){let a=db.accounts.find(x=>x.id===id);if(!a)return;$('aid').value=id;$('bank').value=a.bank;$('aname').value=a.name;$('acat').value=a.category;$('balance').value=String(Number(a.balance||0));$('accountForm').scrollIntoView({behavior:'smooth',block:'center'})}function delAccount(id){if(db.transactions.some(t=>t.appliedAccountId===id||t.fromId===id||t.toId===id))return alert('거래 또는 이체가 연결된 계좌야. 거래를 먼저 수정하거나 삭제해 줘.');if(confirm('계좌를 삭제할까?')){db.accounts=db.accounts.filter(a=>a.id!==id);captureSnapshot();save()}}
-function openAssetEditor(a){$('assetEditor').classList.remove('hidden');$('sid').value=a?.id||'';$('sname').value=a?.name||'';$('stype').value=a?.type||'자산';$('svalue').value=a?.value==null?'':String(Number(a.value));$('assetEditorTitle').textContent=a?'자산·부채 수정':'자산·부채 추가';$('deleteAssetBtn').classList.toggle('hidden',!a);$('assetEditor').scrollIntoView({behavior:'smooth',block:'center'})}function closeAssetEditor(){$('assetEditor').classList.add('hidden');$('assetForm').reset()}function addAsset(){openAssetEditor(null)}function editAsset(id){let a=db.assets.find(x=>x.id===id);if(a)openAssetEditor(a)}$('assetForm').onsubmit=e=>{e.preventDefault();let id=$('sid').value||uid('s'),name=$('sname').value.trim(),value=Number($('svalue').value.replace(/,/g,''));if(!name||!Number.isFinite(value)||value<0)return alert('이름과 금액을 확인해 줘');db.assets=db.assets.filter(x=>x.id!==id);db.assets.push({id,name,type:$('stype').value,value});if(save())closeAssetEditor()};function deleteAsset(){let id=$('sid').value;if(id&&confirm('이 자산·부채를 삭제할까?')){db.assets=db.assets.filter(x=>x.id!==id);if(save())closeAssetEditor()}}
-function captureSnapshot(){let dt=today(),accounts=[...db.accounts,...db.wallets].map(a=>({id:a.id,bank:a.kind?(a.kind==='cash'?'현금':'상품권'):a.bank,name:a.name,category:a.category||a.kind,balance:Number(a.balance)||0})),total=accounts.reduce((s,a)=>s+a.balance,0);db.balanceHistory=db.balanceHistory.filter(s=>s.date!==dt);db.balanceHistory.push({date:dt,total,accounts})}function recordSnapshot(){captureSnapshot();save();alert('오늘 금융잔액을 기록했어. 자산 탭의 잔액 변동 기록에서 확인해 줘.')}function showSnapshot(dt){let s=db.balanceHistory.find(x=>x.date===dt);if(s)alert(dt+'\n금융잔액 기록: '+won(s.total)+'\n'+(s.accounts||[]).map(a=>a.bank+' '+a.name+': '+won(a.balance)).join('\n'))}
-function renderBalanceSummary(){let by={};[...db.accounts,...db.wallets].forEach(a=>{let k=a.kind?walletName(a):(a.bank||'기타');by[k]=(by[k]||0)+(Number(a.balance)||0)});$('balanceSummary').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([bank,amount])=>`<div class="item"><span>${esc(bank)}</span><b>${won(amount)}</b></div>`).join('')||'<p class="muted">등록된 계좌가 없어.</p>'}
-function renderStats(){let y=Number($('statYear').value)||month.getFullYear(),html='';for(let m=1;m<=12;m++){let ts=db.transactions.filter(t=>t.date?.startsWith(y+'-'+String(m).padStart(2,'0'))),inc=ts.filter(t=>t.type==='수입').reduce((s,t)=>s+Number(t.amount||0),0),exp=ts.filter(t=>t.type==='지출').reduce((s,t)=>s+Number(t.amount||0),0);html+=`<div class="item"><b>${m}월</b><div style="text-align:right">수입 ${won(inc)}<br>지출 ${won(exp)}<br><small>수지 ${won(inc-exp)}</small></div></div>`}$('statsList').innerHTML=html;let cats={};monthTx().filter(t=>t.type==='지출').forEach(t=>cats[t.category]=(cats[t.category]||0)+Number(t.amount||0));let max=Math.max(1,...Object.values(cats));$('catStats').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div>${esc(c)} · ${won(v)}<div class="bar"><span style="width:${v/max*100}%"></span></div></div>`).join('')||'<p class="muted">지출 기록 없음</p>'}$('statYear').value=2026;$('statYear').onchange=renderStats;
-function download(obj,name){let blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function backup(){try{download(db,'스마트가계부_4.2.5_백업_'+today()+'.json');showImportStatus('백업 파일을 다운로드했어. 파일 앱에 보관해 줘.')}catch(e){showImportStatus('백업 실패: '+e.message);alert('백업 실패: '+e.message)}}
-function exportBackup(){backup()}
-let selectedBackupFile=null;
-$('importfile').addEventListener('change',e=>{selectedBackupFile=e.target.files?.[0]||null;$('importStatus').textContent=selectedBackupFile?'선택됨: '+selectedBackupFile.name+' ('+selectedBackupFile.size+'바이트). 이제 선택한 백업 불러오기를 눌러 줘.':'선택한 파일이 없어.'});
-function readBackupText(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||''));reader.onerror=()=>reject(new Error('파일을 읽지 못했어. 파일 앱에서 다시 선택해 줘.'));reader.readAsText(file,'UTF-8')})}
-function showImportStatus(message){const el=$('importStatus');if(el)el.textContent=message;}
-async function restoreParsedBackup(d){
- if(!d||typeof d!=='object'||Array.isArray(d))throw Error('백업 JSON의 최상위 구조가 올바르지 않아.');
- // 이전 버전 백업은 선택 항목이 누락되거나 null일 수 있어.
- for(const k of ['transactions','accounts','assets','balanceHistory']){
-   if(d[k]!=null&&!Array.isArray(d[k]))throw Error(k+' 항목이 목록 형식이 아니야.');
- }
- const restored={...d,version:d.version||1,
-   transactions:d.transactions||[],accounts:d.accounts||[],assets:d.assets||[],
-   balanceHistory:d.balanceHistory||[],wallets:d.wallets||[],budgets:d.budgets&&typeof d.budgets==='object'?d.budgets:{}};
- if(!('transactions' in d)&&!('accounts' in d)&&!('assets' in d))throw Error('거래·계좌·자산 자료를 찾을 수 없어. 다른 JSON 파일인지 확인해 줘.');
- const n=restored.accounts.length,t=restored.transactions.length;
- showImportStatus('검사 완료: 계좌 '+n+'개 / 거래 '+t+'건 / 기타 자산 '+restored.assets.length+'개');
- if(!(await appConfirm('백업 데이터 복원','계좌 '+n+'개 / 거래 '+t+'건 / 기타 자산 '+restored.assets.length+'개를 복원할까? 현재 자료를 교체해.')))return;
- const previous=db;let previousRaw=null;try{previousRaw=localStorage.getItem(KEY)}catch(e){}
- try{
-   // 기존 자료가 있으면 복원 직전 백업 파일을 먼저 만들어 줘.
-   // 기존 Scriptable 데이터는 네이티브 저장 처리에서 별도 안전 사본을 생성해.
-   try{localStorage.setItem(KEY,JSON.stringify(restored))}catch(e){}
-   const check=restored;
-   if(!check||!Array.isArray(check.accounts)||check.accounts.length!==n||check.transactions.length!==t)throw Error('저장 후 검증에 실패했어.');
-   db=restored;try{render()}catch(renderError){throw Error("복원 후 화면 갱신 오류: "+renderError.message)}
-   if(localStorage.getItem(KEY)!==JSON.stringify(restored))throw Error('복원 후 저장 검증 실패');
-   showImportStatus('복원 완료: 계좌 '+n+'개 / 거래 '+t+'건. 홈과 자산 탭을 확인해 줘.');
-   alert('복원 완료! 계좌 '+n+'개 / 거래 '+t+'건');
- }catch(e){db=previous;try{if(previousRaw===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,previousRaw)}catch(rollbackError){}try{render()}catch(renderError){}throw e;}
-}
-async function importSelectedBackup(){
- showImportStatus('불러오기 버튼이 실행됐어. 파일을 확인하는 중...');
- try{
-   const file=$('importfile')?.files?.[0]||selectedBackupFile;
-   if(!file)throw Error('JSON 파일을 먼저 선택해 줘.');
-   showImportStatus('파일 읽는 중: '+file.name);
-   const raw=await readBackupText(file);
-   await restoreParsedBackup(JSON.parse(raw.replace(/^\uFEFF/,'')));
- }catch(e){showImportStatus('복원 오류: '+e.message);alert('복원 오류: '+e.message);}
-}
-async function importPastedBackup(){
- showImportStatus('붙여넣기 복원을 실행했어.');
- try{const raw=$('backupPaste').value.trim();if(!raw)throw Error('JSON 내용을 붙여넣어 줘.');await restoreParsedBackup(JSON.parse(raw.replace(/^\uFEFF/,'')));$('backupPaste').value='';}
- catch(e){showImportStatus('복원 오류: '+e.message);alert('복원 오류: '+e.message);}
-}
-function checkAppStatus(){
- try{const d=db;
- const msg='앱 4.2.5 작동 중 | 현재 저장된 계좌 '+(d?.accounts?.length||0)+'개 / 거래 '+(d?.transactions?.length||0)+'건 | 선택 파일: '+($('importfile')?.files?.[0]?.name||'없음');
- showImportStatus(msg);alert(msg);
- }catch(e){showImportStatus('진단 오류: '+e.message);alert('진단 오류: '+e.message);}
-};function wipe(){if(confirm('모든 기록을 삭제할까? 반드시 JSON 백업을 먼저 저장해 줘.')&&confirm('정말 전체 데이터를 삭제할까? 이 작업은 되돌릴 수 없어.')){db={version:1,transactions:[],accounts:[],assets:[],budgets:{},balanceHistory:[],wallets:[]};save()}}
-function walletName(w){return w.kind==='cash'?'현금':('상품권 · '+w.name)}
-function renderWallets(){
- const bank=db.accounts.reduce((s,a)=>s+Number(a.balance||0),0),cash=db.wallets.filter(w=>w.kind==='cash').reduce((s,w)=>s+Number(w.balance||0),0),gift=db.wallets.filter(w=>w.kind==='gift').reduce((s,w)=>s+Number(w.balance||0),0);
- $('assetBreakdown').innerHTML=`<div class="item"><span>현금</span><b>${won(cash)}</b></div><div class="item"><span>은행</span><b>${won(bank)}</b></div><div class="item"><span>상품권</span><b>${won(gift)}</b></div>`;
- $('walletSummary').innerHTML=db.wallets.map(w=>`<div class="item"><div>${esc(walletName(w))}<br><b>${won(w.balance)}</b></div><div><button type="button" onclick="editWallet('${w.id}')">수정</button> <button type="button" class="danger" onclick="deleteWallet('${w.id}')">삭제</button></div></div>`).join('')||'<p class="muted">등록된 현금·상품권이 없어.</p>';
-}
-function walletNotice(message){let el=document.getElementById('walletActionStatus');if(!el){el=document.createElement('p');el.id='walletActionStatus';el.className='notice';const btn=document.querySelector('button[onclick="saveWallet()"]');if(btn)btn.insertAdjacentElement('afterend',el)}if(el)el.textContent=message;}
-function walletDialog(title,description,fields,confirmText='저장',danger=false){return new Promise(resolve=>{const overlay=document.createElement('div');overlay.style.cssText='position:fixed;inset:0;z-index:100010;background:#000c;display:flex;align-items:center;justify-content:center;padding:18px';const panel=document.createElement('div');panel.style.cssText='width:100%;max-width:400px;max-height:85vh;overflow:auto;background:#183454;border:1px solid #6686a5;border-radius:16px;padding:20px;color:#fff';const heading=document.createElement('h3');heading.textContent=title;panel.appendChild(heading);const msg=document.createElement('p');msg.textContent=description;panel.appendChild(msg);const controls=[];fields.forEach(f=>{const lab=document.createElement('label');lab.textContent=f.label;const inp=document.createElement('input');inp.value=f.value??'';inp.type=f.type||'text';if(inp.type==='number'){inp.min='0';inp.step='1'}lab.appendChild(inp);panel.appendChild(lab);controls.push(inp)});const error=document.createElement('p');error.style.color='#ffb6bf';panel.appendChild(error);const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px';const cancel=document.createElement('button');cancel.className='alt';cancel.textContent='취소';const ok=document.createElement('button');ok.textContent=confirmText;if(danger)ok.className='danger';cancel.style.flex=ok.style.flex='1';actions.append(cancel,ok);panel.appendChild(actions);overlay.appendChild(panel);document.body.appendChild(overlay);const finish=v=>{overlay.remove();resolve(v)};cancel.onclick=()=>finish(null);ok.onclick=()=>{const values=controls.map(x=>x.value.trim());if(fields.some((f,i)=>f.required&&!values[i])){error.textContent='필수 입력값을 확인해 줘.';return}finish(values)};});}
-async function saveWallet(){const kind=$('walletKind').value,name=kind==='cash'?'현금':$('walletName').value.trim(),balance=Number($('walletBalance').value);if(!name||!Number.isFinite(balance)||balance<0){walletNotice('이름과 잔액을 확인해 줘.');return}let w=db.wallets.find(x=>x.kind===kind&&x.name===name);if(w){const ok=await walletDialog('잔액 변경 확인',name+'의 잔액을 '+won(w.balance)+'에서 '+won(balance)+'으로 변경할까?',[],'변경');if(!ok)return;w.balance=balance}else db.wallets.push({id:uid('w'),kind,name,balance});$('walletName').value='';$('walletBalance').value='0';captureSnapshot();if(save())walletNotice(name+' 잔액 '+won(balance)+' 저장 완료 · 앱 재실행 후 유지되는지 확인해 줘.');}
-async function editWallet(id){const w=db.wallets.find(x=>x.id===id);if(!w)return;const result=await walletDialog('자산 수정',walletName(w)+'의 이름과 잔액을 수정해 줘.',[{label:'자산 이름',value:w.name,required:true},{label:'현재 잔액 (원)',value:String(w.balance),type:'number',required:true}]);if(!result)return;const [rawName,rawBalance]=result;const name=w.kind==='cash'?'현금':rawName;const amount=Number(rawBalance);if(!Number.isFinite(amount)||amount<0){walletNotice('잔액은 0원 이상이어야 해.');return}if(db.wallets.some(x=>x.id!==id&&x.kind===w.kind&&x.name===name)){walletNotice('같은 이름의 자산이 이미 있어.');return}w.name=name;w.balance=amount;captureSnapshot();if(save())walletNotice(walletName(w)+' 수정 저장 완료');}
-async function deleteWallet(id){const w=db.wallets.find(x=>x.id===id);if(!w)return;if(db.transactions.some(t=>t.appliedAccountId===id||t.fromId===id||t.toId===id)){walletNotice('연결된 거래가 있어 삭제할 수 없어.');return}const ok=await walletDialog('자산 삭제 경고',walletName(w)+'을 삭제할까? 잔액 '+won(w.balance)+'도 자산 합계에서 제외돼. 이 작업은 되돌릴 수 없어.',[],'삭제',true);if(!ok)return;db.wallets=db.wallets.filter(x=>x.id!==id);captureSnapshot();if(save())walletNotice('자산 삭제 저장 완료');}
-function refreshTransferOptions(){
- const groups=[['현금',db.wallets.filter(w=>w.kind==='cash'),'cash'],['상품권',db.wallets.filter(w=>w.kind==='gift'),'gift'],['은행 계좌',db.accounts,'bank']];
- for(const [id,kindId] of [['transferFrom','transferFromKind'],['transferTo','transferToKind']]){
-  const el=$(id);if(!el)continue;const old=el.value,kind=$(kindId)?.value||'';
-  el.innerHTML='<option value="">'+(id==='transferFrom'?'출금 자산 선택':'입금 자산 선택')+'</option>'+groups.filter(g=>!kind||g[2]===kind).map(([label,items])=>items.length?`<optgroup label="${label}">${items.map(a=>`<option value="${esc(a.id)}">${esc(a.kind?walletName(a):a.name)} · ${won(a.balance)}</option>`).join('')}</optgroup>`:'').join('');
-  if(Array.from(el.options).some(o=>o.value===old))el.value=old;
- }
-}
-async function persistTransfer(t,old){
- const status=$('transferSaveStatus');
- const say=m=>{if(status){status.textContent=m;status.classList.remove('hidden')}else alert(m)};
- const all=()=>[...db.accounts,...db.wallets];
- const from=all().find(a=>a.id===t.fromId),to=all().find(a=>a.id===t.toId);
- if(!from||!to||from.id===to.id)return say('서로 다른 출금·입금 자산을 선택해 줘.');
- if(old&&!old.transferApplied)return say('기존 수입·지출 거래는 이체로 변경할 수 없어. 새 거래로 입력해 줘.');
- if(old?.transferApplied&&(!all().some(a=>a.id===old.fromId)||!all().some(a=>a.id===old.toId)))return say('기존 이체 자산을 찾을 수 없어.');
- const oldRefund=old?.transferApplied&&old.fromId===from.id?Number(old.amount):0;
- const available=Number(from.balance||0)+oldRefund;
- if(available<Number(t.amount)){
-   say('출금 잔액 부족: '+won(available)+' / 이체 '+won(t.amount));
-   return;
- }
- const before=JSON.stringify(db);
- try{
-  if(old?.transferApplied){changeAccount(old.fromId,Number(old.amount));changeAccount(old.toId,-Number(old.amount))}
-  changeAccount(from.id,-Number(t.amount));changeAccount(to.id,Number(t.amount));
-  t.transferApplied=true;t.account='';t.payment='이체';
-  db.transactions=db.transactions.filter(x=>x.id!==t.id);db.transactions.push(t);
-  captureSnapshot();
-  if(!save())throw Error('저장 요청 실패');
-  resetForm();
-  say('이체 저장 완료 · '+transferAssetLabel(t.fromId)+' → '+transferAssetLabel(t.toId)+' · '+won(t.amount)+' (재실행 후 저장 확인 권장)');
- }catch(e){db=JSON.parse(before);render();say('이체 오류: '+e.message)}
-}
-
-document.getElementById('loadDiagnostic').textContent='스마트 가계부 4.2.5 · HTML 로딩 완료';try{render()}catch(startError){const box=document.createElement('div');box.style.cssText='position:relative;z-index:10000;margin:12px;padding:14px;border:2px solid #b44;background:#fff5f7;color:#622;border-radius:12px;white-space:pre-wrap';box.textContent='가계부 화면 초기화 오류: '+startError.message+'\n기존 저장 자료는 삭제하지 않았어.';document.body.prepend(box);console.error(startError)}if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>Promise.all(rs.map(r=>r.unregister()))).catch(()=>{});if('caches' in window)caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});}
-
-// 금액 입력: 숫자만 허용, 천 단위 쉼표 표시
-for(const id of ['amount']){
- const field=document.getElementById(id);
- if(field)field.addEventListener('input',()=>{
-  const before=field.value;const digits=before.replace(/[^0-9]/g,'');
-  const cursor=field.selectionStart||0;const count=before.slice(0,cursor).replace(/[^0-9]/g,'').length;
-  field.value=digits?Number(digits).toLocaleString('ko-KR'):'';
-  let p=0,n=0;while(p<field.value.length&&n<count){if(/[0-9]/.test(field.value[p]))n++;p++}
-  try{field.setSelectionRange(p,p)}catch(e){}
- });
-}
-
-function appConfirm(title,message){
- return new Promise(resolve=>{
-  const layer=document.createElement('div');
-  layer.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:100001;display:flex;align-items:center;justify-content:center;padding:20px';
-  const panel=document.createElement('div');panel.style.cssText='background:#183454;border:1px solid #6585a4;border-radius:18px;padding:22px;color:white;width:100%;max-width:390px';
-  const heading=document.createElement('h3');heading.textContent=title;
-  const desc=document.createElement('p');desc.textContent=message;desc.style.whiteSpace='pre-wrap';
-  const actions=document.createElement('div');actions.style.cssText='display:flex;gap:12px;margin-top:22px';
-  const cancel=document.createElement('button');cancel.textContent='취소';cancel.className='alt';cancel.style.flex='1';
-  const ok=document.createElement('button');ok.textContent='복원';ok.style.flex='1';
-  const finish=v=>{layer.remove();resolve(v)};cancel.onclick=()=>finish(false);ok.onclick=()=>finish(true);
-  actions.append(cancel,ok);panel.append(heading,desc,actions);layer.appendChild(panel);document.body.appendChild(layer);
- });
-}
-// Scriptable WebView에서는 기본 confirm 창이 나타나지 않을 수 있어 앱 내부 확인창 사용
-function confirmDeleteTx(){
- return new Promise(resolve=>{
-  const overlay=document.createElement('div');
-  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:100000;display:flex;align-items:center;justify-content:center;padding:22px';
-  overlay.innerHTML='<div style="width:100%;max-width:370px;background:#183454;border:1px solid #587899;border-radius:18px;padding:22px;color:white;box-shadow:0 12px 40px #0008"><h3 style="margin-top:0">거래 삭제 확인</h3><p>이 거래를 삭제할까?<br>계좌에 반영된 금액은 되돌려져.</p><div style="display:flex;gap:12px;margin-top:22px"><button type="button" class="alt" id="cancelDeleteTx" style="flex:1">취소</button><button type="button" class="danger" id="okDeleteTx" style="flex:1">삭제</button></div></div>';
-  document.body.appendChild(overlay);
-  const done=value=>{overlay.remove();resolve(value)};
-  overlay.querySelector('#cancelDeleteTx').onclick=()=>done(false);
-  overlay.querySelector('#okDeleteTx').onclick=()=>done(true);
- });
-}
-function categoryDialog(title,initial,deleteMode){return new Promise(resolve=>{const layer=document.createElement('div');layer.style.cssText='position:fixed;inset:0;background:#000b;z-index:100005;display:flex;align-items:center;justify-content:center;padding:20px';const panel=document.createElement('div');panel.style.cssText='width:100%;max-width:390px;background:#183454;border:1px solid #6383a4;border-radius:16px;padding:20px;color:white';const heading=document.createElement('h3');heading.textContent=title;panel.appendChild(heading);let field=null;if(!deleteMode){field=document.createElement('input');field.value=initial;field.placeholder='분류 이름';panel.appendChild(field)}else{const msg=document.createElement('p');msg.textContent='⚠ 정말 이 항목을 삭제할까? 삭제하면 분류 선택 목록에서 사라져. 기존 거래내역과 금액은 삭제되지 않아.';panel.appendChild(msg)}const actions=document.createElement('div');actions.style.cssText='display:flex;gap:10px';const cancel=document.createElement('button');cancel.textContent='취소';cancel.className='alt';const ok=document.createElement('button');ok.textContent=deleteMode?'삭제':'저장';if(deleteMode)ok.className='danger';cancel.style.flex=ok.style.flex='1';actions.append(cancel,ok);panel.appendChild(actions);layer.appendChild(panel);document.body.appendChild(layer);const finish=v=>{layer.remove();resolve(v)};cancel.onclick=()=>finish(null);ok.onclick=()=>finish(deleteMode?true:field.value.trim());if(field)setTimeout(()=>field.focus(),30)})}
-async function editSelectedCategory(){const kind=$('type').value,name=$('category').value;const names=db.categories[kind]||[];const i=names.indexOf(name);if(i<0)return alert('수정할 항목을 선택해 줘.');const next=await categoryDialog('분류 이름 수정',name,false);if(!next||next===name)return;if(names.includes(next))return alert('이미 있는 분류 이름이야.');names[i]=next;save();refreshCategories(false);$('category').value=next;renderCategoryManager();alert('분류 수정 완료. 기존 거래내역의 분류는 그대로 유지돼.')}
-async function deleteSelectedCategory(){const kind=$('type').value,name=$('category').value;const names=db.categories[kind]||[];const i=names.indexOf(name);if(i<0)return alert('삭제할 항목을 선택해 줘.');if(names.length<=1)return alert('분류는 최소 1개가 필요해.');if(!await categoryDialog('분류 삭제: '+name,'',true))return;names.splice(i,1);save();refreshCategories(false);renderCategoryManager();alert('분류 목록에서 삭제 완료. 기존 거래내역은 유지돼.')}
-/* Return to Home when the iPhone app is reopened. Never mutate stored financial data. */
-(function(){let hiddenAt=0,lastReturn=0;function goHome(){const now=Date.now();if(now-lastReturn<600)return;lastReturn=now;try{tab('home');window.scrollTo({top:0,left:0,behavior:'instant'});document.documentElement.scrollTop=0;document.body.scrollTop=0;}catch(e){}}document.addEventListener('visibilitychange',function(){if(document.hidden)hiddenAt=Date.now();else if(hiddenAt){hiddenAt=0;goHome();}});window.addEventListener('pageshow',function(e){if(e.persisted)goHome()});window.addEventListener('focus',function(){if(hiddenAt){hiddenAt=0;goHome()}});document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});document.addEventListener('gesturechange',function(e){e.preventDefault()},{passive:false});})();
-
-
-// 4.1.26: Shopping receipt OCR. Never save without manual confirmation.
-function parseShoppingOrder(raw){
- const status=$('smsStatus');
- const text=String(raw||'').replace(/\r/g,'').replace(/[₩￦]/g,'원 ').replace(/\s+/g,' ').trim();
- const isOrder=/(주문\s*완료|주문이\s*완료|총\s*결제\s*금액|총\s*결제금액|총\s*상품가격|배송비)/.test(text);
- if(!isOrder)return false;
- const normalizeAmount=v=>Number(String(v).replace(/[,\.\s]/g,''));
- const amounts=[...text.matchAll(/(?:총\s*결제\s*금액|최종\s*결제\s*금액|실\s*결제\s*금액|결제\s*금액|총\s*결제액)\s*[:：]?\s*([\d,\.\s]{2,15})\s*원/g)]
-   .map(m=>normalizeAmount(m[1])).filter(n=>Number.isSafeInteger(n)&&n>0);
- const itemPrice=text.match(/(?:총\s*상품\s*가격|상품\s*금액|상품\s*가격)\s*[:：]?\s*([\d,\.\s]{2,15})\s*원/);
- const shipping=text.match(/배송비\s*[:：+]?\s*\+?\s*([\d,\.\s]{1,15})\s*원/);
- const itemAmount=itemPrice?normalizeAmount(itemPrice[1]):0,shippingAmount=shipping?normalizeAmount(shipping[1]):0;
- const total=amounts[amounts.length-1]||(itemAmount>0?itemAmount+shippingAmount:0);
- if(!total){status.textContent='쇼핑 주문서로 인식했지만 총 결제금액을 확인하지 못했어. 주문서에서 금액 부분을 잘라 다시 인식하거나 직접 입력해 줘.';return true;}
- let product='쇼핑몰 주문';
- const productLine=String(raw).split(/\n/).map(x=>x.trim()).filter(Boolean).find(x=>/(로지텍|마우스|키보드|이어폰|모니터|노트북|블루투스)/i.test(x)&&!/(총\s*결제|배송비|판매자)/.test(x));
- if(productLine)product=productLine.replace(/(?:국내\s*당일발송|출고\s*예정|레드색상|수량\s*[:：]?\s*\d+개).*$/,'').trim().slice(0,100);
- else {const m=text.match(/(로지텍.{0,75}?(?:마우스|키보드)|.{0,50}?(?:무선\s*마우스|블루투스\s*마우스))/i);if(m)product=m[1].trim().slice(0,100);}
- resetForm();$('type').value='지출';refreshCategories(false);
- if(db.categories['지출']?.includes('쇼핑'))$('category').value='쇼핑';
- $('description').value=product;$('amount').value=total.toLocaleString('ko-KR');
- $('payment').value=/애플\s*페이|APPLE\s*PAY/i.test(text)?'애플페이':/체크카드/.test(text)?'체크카드':/카드|일시불/.test(text)?'체크카드':'계좌입출금';
- $('walletType').value='';refreshAccountChoices(true);
- const bank=/국민\s*카드|KB\s*국민/.test(text)?'국민':/경남/.test(text)?'경남':null;
- const matching=bank?db.accounts.filter(a=>String(a.bank).includes(bank)):[];
- if(matching.length){$('bankFilter').value=matching[0].bank;refreshAccountChoices();if(matching.length===1)$('account').value=matching[0].id;}
- $('alreadyReflected').checked=false;
- $('memo').value='쇼핑 주문서 인식 (저장 전 실제 결제·중복 거래 확인)'+(itemAmount?' / 상품 '+itemAmount.toLocaleString('ko-KR')+'원':'')+(shippingAmount?' / 배송비 '+shippingAmount.toLocaleString('ko-KR')+'원':'');
- const duplicates=db.transactions.filter(t=>t.date===$('date').value&&Number(t.amount)===total&&t.type==='지출');
- status.textContent='주문서 분석 완료: '+total.toLocaleString('ko-KR')+'원 (배송비 포함). '+(duplicates.length?'⚠ 같은 날짜·금액 거래 '+duplicates.length+'건 있음. ':'')+'결제 계좌와 실제 출금 여부를 확인하고 저장해 줘. 주문서 인식만으로 잔액은 변경되지 않아.';
- $('txform').scrollIntoView({behavior:'smooth',block:'start'});
- return true;
-}
-function parseSmsToForm(){
- const raw=$('smsText').value.trim(),status=$('smsStatus');
- if(!raw){status.textContent='문자 내용을 먼저 붙여넣어 줘.';return;}
- const txt=raw.replace(/\r/g,'').replace(/\s+/g,' ').replace(/(\d)[.,](?=\d{3}(?:\D|$))/g,'$1,').replace(/(\d)\s*원/g,'$1원').trim();
- if(parseShoppingOrder(raw))return;
- const money=[...txt.matchAll(/(?:출금|입금|승인|취소|사용|결제)?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*원/g)]
-  .map(m=>({amount:Number(m[1].replace(/,/g,'')),index:m.index,whole:m[0]})).filter(m=>m.amount>0);
- if(!money.length){status.textContent='금액을 찾지 못했어. 원 단위 금액이 있는 문자인지 확인해 줘.';return;}
- const prioritized=txt.match(/(?:출금|입금|승인|결제|사용)\s*[:：]?\s*([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*원/);
- const amount=prioritized?Number(prioritized[1].replace(/,/g,'')):money.find(m=>!/(?:잔액|잔고)/.test(txt.slice(Math.max(0,m.index-8),m.index)))?.amount||money[0].amount;
- const md=txt.match(/(?:20\d{2}[.\-/])?(\d{1,2})[.\-/](\d{1,2})\s+(\d{1,2}):(\d{2})/);
- let date=today();
- if(md){const now=new Date(),year=(txt.slice(md.index,md.index+4).match(/^20\d{2}/)||[])[0]||String(now.getFullYear());const mm=Number(md[1]),dd=Number(md[2]);if(mm>=1&&mm<=12&&dd>=1&&dd<=31){date=year+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');if(!/^20\d{2}/.test(txt.slice(md.index,md.index+4))&&new Date(date)>new Date(Date.now()+86400000))date=(Number(year)-1)+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');}}
- // Repair a common OCR error: '12/02 21:59' becomes '12702 21:59'.
- if(!md){const noisy=txt.match(/(?:^|\D)(1[0-2])[7/](0?[1-9]|[12]\d|3[01])\s+([01]?\d|2[0-3]):[0-5]\d/);if(noisy){const now=new Date();date=now.getFullYear()+'-'+noisy[1]+'-'+String(Number(noisy[2])).padStart(2,'0');}}
- const income=/(?:입금|급여입금|환급)/.test(txt)&&!/(?:출금|승인|사용|결제)/.test(txt);
- const cancelled=/(?:승인취소|결제취소|취소금액)/.test(txt);
- let merchant='';
- const use=txt.match(/(?:원\s+)(.+?)(?:\s+사용|\s+승인|\s+잔액|$)/);
- if(use)merchant=use[1].trim();
- if(!merchant){const m=txt.match(/(?:APPLE|애플페이|체크카드|카드출금)\s*([0-9,]+원)?\s*(.*?)(?:\s+잔액|$)/i);if(m)merchant=(m[2]||'').trim();}
- merchant=merchant.replace(/^(?:사용|승인|출금|입금)\s*/,'').replace(/\s+(?:사용|승인)$/,'').trim();
- if(!merchant||/^(?:김.근님|\d|잔액)/.test(merchant))merchant=income?'은행 입금':(/출금/.test(txt)?'은행 출금':'카드 사용');
- const matches=db.transactions.filter(t=>t.date===date&&Number(t.amount)===amount&&t.type===(income?'수입':'지출'));
- resetForm();$('date').value=date;$('type').value=income?'수입':'지출';refreshCategories(false);
- $('description').value=merchant.slice(0,100);$('amount').value=amount.toLocaleString('ko-KR');
- const apple=/APPLE|애플페이/i.test(txt),card=/체크|카드/i.test(txt);
- $('payment').value=apple?'애플페이':card?'체크카드':'계좌입출금';$('walletType').value='';refreshAccountChoices(true);
- const bankName=/KB국민|국민은행|KB국민은행/.test(txt)?'국민':/경남은행/.test(txt)?'경남':null;
- const accts=bankName?db.accounts.filter(a=>String(a.bank).includes(bankName)):[];
- // OCR may omit the bank logo/name. Always expose all saved banks for manual choice.
- $('walletType').value='';refreshAccountChoices(true);
- $('bankFilter').closest('label').classList.remove('hidden');
- $('account').closest('label').classList.remove('hidden');
- if(accts.length){$('bankFilter').value=accts[0].bank;refreshAccountChoices();if(accts.length===1)$('account').value=accts[0].id;}
- else if(db.accounts.length===0){status.textContent='등록된 은행 계좌가 없어. 자산 탭에서 계좌를 등록해 줘.';}
- $('alreadyReflected').checked=false;
- if(/교보문고|서점|영풍문고|알라딘|YES24|예스24|도서/i.test(merchant)){$('category').value='도서';}
- $('memo').value='문자 붙여넣기 입력 (원문은 저장하지 않음)';
- status.textContent=(db.accounts.length===0?'⚠ 등록된 은행 계좌가 없어 자산 탭에서 확인해 줘. ':'')+(cancelled?'⚠ 취소 문자일 수 있어. 지출로 저장하지 말고 반드시 확인! ':'')+(matches.length?'⚠ 같은 날짜·금액·구분의 기존 거래 '+matches.length+'건 발견. 중복 등록 주의! ':'')+'분석 완료: '+date+' / '+amount.toLocaleString('ko-KR')+'원 / '+merchant+' · 분류·연결 계좌·잔액 반영 여부 확인 후 기록 저장을 눌러 줘.';
- $('txform').scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-// 4.1.21: Prepare a genuinely blank form before importing another message.
-function prepareSmsEntry(){resetForm();pendingSmsImage=null;$('smsText').value='';$('smsImage').value='';$('smsStatus').textContent='새 문자 입력 준비 완료. 이전 거래 입력값을 초기화했어. 기존 저장 거래는 그대로야.';document.getElementById('smsPanel').scrollIntoView({behavior:'smooth',block:'start'});}
-let pendingSmsImage=null;
-function handleSmsImage(file){
- if(!file)return;
- if(!file.type.startsWith('image/')){$('smsStatus').textContent='이미지 파일을 선택해 줘.';return;}
- resetForm();$('smsText').value='';pendingSmsImage=file;
- $('smsStatus').textContent='새 캡처 선택 완료. 이전 미저장 입력을 초기화했어. 글자 인식 버튼을 눌러 줘.';
-}
-async function pasteSmsCapture(){
- const status=$('smsStatus');
- try{
-  if(!navigator.clipboard?.read)throw Error('이 iPhone 브라우저에서는 이미지 클립보드 읽기가 지원되지 않아. 아래 이미지 선택으로 캡처를 골라 줘.');
-  const items=await navigator.clipboard.read();
-  for(const item of items){const type=item.types.find(t=>t.startsWith('image/'));if(type){const blob=await item.getType(type);handleSmsImage(new File([blob],'붙여넣은_캡처.png',{type}));return;}}
-  status.textContent='클립보드에 이미지가 없어. 사진 앱에서 캡처를 복사하거나 이미지 선택을 이용해 줘.';
- }catch(e){status.textContent='캡처 붙여넣기 실패: '+e.message+' 사진 앱에서 이미지 선택을 이용해 줘.';}
-}
-document.getElementById('smsText').addEventListener('paste',e=>{
- const f=[...(e.clipboardData?.files||[])].find(x=>x.type.startsWith('image/'));
- if(f){e.preventDefault();handleSmsImage(f);}
-});
-let ocrLoader=null;
-function loadOcr(){if(window.Tesseract)return Promise.resolve();if(ocrLoader)return ocrLoader;ocrLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';script.onload=resolve;script.onerror=()=>reject(Error('문자 인식 엔진을 불러오지 못했어. 인터넷 연결을 확인하거나 사진 앱의 라이브 텍스트를 이용해 줘.'));document.head.appendChild(script);}).catch(e=>{ocrLoader=null;throw e});return ocrLoader;}
-async function cropNotification(file){
- const bitmap=await createImageBitmap(file);const w=bitmap.width,h=bitmap.height;
- // iPhone 잠금 화면: 하단 알림 센터 영역을 우선 인식해 시계·배경 오인식을 줄여.
- const top=Math.floor(h*0.68),height=Math.floor(h*0.20);
- const canvas=document.createElement('canvas');canvas.width=w*2;canvas.height=height*2;
- const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.filter='grayscale(1) contrast(1.55)';ctx.drawImage(bitmap,0,top,w,height,0,0,canvas.width,canvas.height);
- if(bitmap.close)bitmap.close();return canvas;
-}
-function extractTransactionAmount(text){
- const t=String(text||'').replace(/\s+/g,' ').replace(/(\d)[.,](?=\d{3}(?:\D|$))/g,'$1,');
- const m=t.match(/(?:출금|입금|승인|결제|사용)\s*[:：]?\s*([\d,]{2,})\s*원/);
- return m?Number(m[1].replace(/,/g,'')):0;
-}
-async function recognizeSmsImage(){
- const status=$('smsStatus'),file=pendingSmsImage||$('smsImage').files?.[0];
- if(!file){status.textContent='먼저 메시지 캡처 이미지를 선택하거나 붙여넣어 줘.';return;}
- try{
-  status.textContent='글자 인식 엔진 준비 중…';await loadOcr();
-  status.textContent='캡처 전체 글자를 인식하는 중…';
-  let text='';
-  // Shopping receipts are full-page screenshots; do not crop them as lock-screen notifications.
-  const full=await Tesseract.recognize(file,'kor+eng');text=full?.data?.text?.trim()||'';
-  if(!extractTransactionAmount(text)&&!/(총\s*결제|주문\s*완료|배송비)/.test(text)){
-   status.textContent='알림 영역을 추가 확인하는 중…';
-   try{const crop=await cropNotification(file);const partial=await Tesseract.recognize(crop,'kor+eng');if(extractTransactionAmount(partial?.data?.text))text=partial.data.text;}catch(e){}
+/* Pastel theme */
+body{color:#352a49;background:linear-gradient(150deg,#fce4ed,#f5e9f8 52%,#e5e5fa)}
+.card{background:#ffffff80;border-color:#d8bfdc}small,.hint,.muted,label{color:#655573}
+select,textarea{color:#352a49;background:#fff8fc;border-color:#c9b0d3}button{color:#49365f;background:#e4d3ef}button.primary,.mode-tabs button[aria-pressed="true"]{color:#49365f;background:linear-gradient(100deg,#f4bcd6,#d7c5f5)}
+.tag{background:#f2d9e8;color:#654363}.status{color:#514b79}.history,#movieLines li,.movie-probe{border-color:#d8bfdc}
+.movie-lang-buttons button[aria-pressed=true]{background:#d6d4fa;box-shadow:inset 0 0 0 2px #8275bd}.movie-lang-buttons button:focus-visible{outline-color:#675398}
+.movie-statebar span{background:#f8eef9;color:#514368;border-color:#d3bddc}.movie-statebar span[data-state="ok"]{color:#216b57;border-color:#83b9a9}.movie-statebar span[data-state="warn"]{color:#8b4b26;border-color:#d4a17b}.movie-probe [data-state="ok"]{color:#216b57}.movie-probe [data-state="warn"]{color:#8b4b26}
+#movieLines li .movie-ko{color:#352a49}#movieLines li .movie-src{color:#655573}
+#movieLines li:first-child .movie-ko{color:#ff626d}#movieLines li:first-child .movie-ko[data-complete="true"]{color:#164bc5}
+#movieLines li .movie-ko[data-complete="false"]{color:#ff626d}
+#movie .movie-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:6px}#movie .movie-toolbar button{min-height:40px;padding:8px 12px}#guardHint,#movieStatus{font-size:13px;margin:5px 0}#movie .movie-caption-head{flex-wrap:wrap}#movie details{font-size:14px}</style></head><body><main class="wrap"><header><div class="logo" aria-hidden="true">🎙️<img src="25_SOMI_Translator_Icon.png" alt="" onerror="this.hidden=true"></div><div><h1>25. 소미의 실시간 통역</h1><small>v1.3.23 · 상근이 × 소미 💜</small></div></header><nav class="mode-tabs" aria-label="통역 모드"><button id="normalMode" aria-pressed="true">대화 번역</button><button id="movieMode" aria-pressed="false">🎬 영화 자막</button></nav><div id="talk"><img class="topimage" src="25_SOMI_Concept.png" alt="소미의 실시간 통역 앱 콘셉트 이미지" onerror="this.style.display='none'"><section class="card"><span class="tag">🌍 양방향 음성·텍스트 번역</span><div class="grid"><div><label for="from">말하는 언어</label><select id="from"></select></div><div><label for="to">번역할 언어</label><select id="to"></select></div></div><div class="buttons"><button id="swap">⇄ 언어 바꾸기</button><button id="listen" class="primary">🎤 음성 듣기 시작</button><button id="stop">■ 듣기 중지</button></div><p class="status" id="status" aria-live="polite">준비 완료 · 마이크 권한을 허용해 주세요.</p><label for="source">인식된 말 / 직접 입력</label><textarea id="source" placeholder="말하거나 번역할 문장을 입력하세요."></textarea><div class="buttons"><button id="translate" class="primary">🌐 번역하기</button><button id="clear">지우기</button></div></section><section class="card"><label>번역 결과</label><div class="result" id="result" aria-live="polite">번역 결과가 여기에 표시됩니다.</div><div class="buttons"><button id="speak">🔊 번역 읽어주기</button><button id="copy">📋 복사</button><button id="save">💾 대화 저장</button></div></section><section class="card"><div class="buttons"><strong>📚 기기에 저장한 대화</strong><button id="deleteHistory">기록 삭제</button></div><div id="history" class="muted">저장된 대화가 없습니다.</div></section><p class="muted">※ 실험용 v1.3.23: 브라우저 음성 인식 지원 여부에 따라 마이크 기능이 작동하지 않을 수 있습니다. 번역은 인터넷 연결과 공개 번역 서비스의 가용성에 의존하며 사용량 제한·오역이 있을 수 있습니다. 민감한 회사 정보나 개인정보는 입력하지 마세요. 대화 기록은 이 기기의 브라우저에만 저장됩니다.</p></div><section id="movie" hidden aria-labelledby="movieTitle"><div class="card movie-captions"><div class="movie-caption-head"><h3>실시간 한국어 자막</h3><button type="button" id="movieClear">자막 지우기</button><button type="button" id="movieRefresh">인식 새로고침</button></div><details><summary>인식 엔진 진단</summary><pre id="engineLog" style="white-space:pre-wrap;font-size:12px"></pre></details><div class="movie-statebar" aria-label="실시간 자막 상태"><span id="movieMicSignal">마이크 · 대기</span><span id="movieTranslateSignal">번역 · 대기</span></div><label style="display:flex;gap:8px;align-items:center;font-weight:700"><input style="width:auto" type="checkbox" id="guard">듀오 · 영화 재생 우선</label>
+<p id="guardHint" class="muted"></p>
+<div id="duoBox" hidden style="margin:6px 0"><button type="button" id="duoListen" class="primary">🎤 듀오 듣기</button>
+<button type="button" id="duoReconnect">마이크 다시 연결</button>
+<button type="button" id="duoReload">통역 화면 재시작</button>
+<button type="button" id="armDuo">재생 중 진단 준비</button>
+<p class="muted">듀오 듣기는 음량 진단을 끄고 시작합니다. 영상 재생 중 시작해도 됩니다. 영어와 일본어 모두 연속 인식을 시도하며 문장마다 연결을 끊지 않습니다. 엔진 종료 또는 입력 정지 감지 시 다시 연결합니다. 인식이 반복적으로 멈추면 기존 자막을 유지하고 음성 엔진을 다시 연결합니다. 마이크가 끊기거나 멈춘 채로 보이면 ‘마이크 다시 연결’을 누르세요. 전체 화면에 돌아와도 인식이 안 되면 ‘통역 화면 재시작’을 누르세요. 화면이 다시 열리면 ‘듀오 듣기’를 한 번 눌러 주세요.</p>
+<div id="duoInfo" role="status" style="font-size:14px;margin:5px 0;overflow-wrap:anywhere"></div>
+<meter id="duoBar" hidden min="0" max="100" value="0" style="width:100%;height:16px" aria-label="진단용 마이크 입력"></meter>
+<div id="duoLog" style="font-size:12px;white-space:pre-line;color:#544066"></div></div>
+<details><summary style="cursor:pointer;padding:8px 0">마이크 음량 진단</summary><div style="margin:8px 0"><button type="button" id="levelToggle">마이크 음량 진단 켜기</button> <span id="levelText" class="muted">진단 꺼짐</span><meter id="levelMeter" min="0" max="100" value="0" style="width:100%;height:18px" aria-label="마이크 상대 입력 음량"></meter><p class="muted">일반 진단은 듣기 시작 시 종료됩니다. 듀오에서 동시 측정하려면 위의 재생 중 진단 준비를 먼저 누르세요.</p></div></details><p id="movieInterim" class="muted" hidden></p><p id="movieEmpty" class="hint">인식된 대사와 한국어 번역이 여기에 쌓입니다.</p><ol id="movieLines" aria-label="영화 자막 · 최신순"></ol><button type="button" class="movie-jump" id="movieJump" hidden>최신 자막 보기 ↑</button></div><div class="card movie-controls">
+<h2 id="movieTitle">🎬 영화 자막</h2><div class="movie-toolbar"><div class="movie-lang-picker"><div id="movieLangLabel">영화 원어 → 한국어</div><div class="movie-lang-buttons" role="group" aria-labelledby="movieLangLabel"><button type="button" id="movieEnglish" aria-pressed="true">영어</button><button type="button" id="movieJapanese" aria-pressed="false">일본어</button></div><select id="movieLang" hidden><option value="en">영어 → 한국어</option><option value="ja">일본어 → 한국어</option></select></div><button type="button" id="movieStart" class="primary">🎤 듣기 시작</button><button type="button" id="movieStop" disabled>■ 중지</button></div>
+<p id="multiState" class="muted" aria-live="polite">화면 상태 확인 중</p><p class="muted">스피커 출력만 마이크로 인식하며 내부 음성은 직접 수신할 수 없습니다.</p><p id="movieStatus" class="status" role="status">준비 · 원어를 고르고 듣기를 시작하세요.</p>
+<section class="movie-probe" id="movieProbe" aria-labelledby="movieProbeTitle">
+<h3 id="movieProbeTitle">영어 마이크 확인</h3>
+<button type="button" id="movieProbeStart">🎤 영어 마이크 테스트</button>
+<p id="movieProbeHint" class="muted"></p>
+<p id="movieProbeStatus" role="status">테스트 준비</p>
+<div id="movieProbeOutput"></div>
+</section><p class="muted movie-note">기기 마이크로 들리는 소리를 사용합니다. 다른 기기 스피커의 소리를 가까이에서 테스트하세요. 이어폰 소리는 인식하기 어렵습니다. 넷플릭스 등 다른 앱의 내부 음성을 직접 가져오지 않습니다. 자막만 표시하며 번역 음성은 재생하지 않습니다.</p>
+</div>
+<p class="muted">인식된 문장은 기존 MyMemory 번역 서비스로 전송됩니다. 영화 자막은 대화 기록에 저장하지 않습니다. 인터넷 및 브라우저 마이크 권한이 필요하며 서비스 사용량 제한이 있습니다.</p></section>
+</main><script>
+const languages=[['ko','한국어','ko-KR'],['en','영어','en-US'],['ja','일본어','ja-JP'],['zh-CN','중국어(간체)','zh-CN'],['vi','베트남어','vi-VN'],['th','태국어','th-TH'],['fr','프랑스어','fr-FR'],['de','독일어','de-DE'],['es','스페인어','es-ES']];const $=id=>document.getElementById(id),from=$('from'),to=$('to');for(const [code,name] of languages){for(const s of [from,to]){const o=document.createElement('option');o.value=code;o.textContent=name;s.appendChild(o)}}from.value='en';to.value='ko';let recognition=null,listening=false,lastResult='';const status=t=>$('status').textContent=t;const speechCode=c=>(languages.find(x=>x[0]===c)||[])[2]||c;const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;function stop(){listening=false;if(recognition){try{recognition.stop()}catch(e){}}$('listen').textContent='🎤 음성 듣기 시작'}$('listen').onclick=()=>{if(!SpeechRecognition){status('이 브라우저는 음성 인식을 지원하지 않습니다. 텍스트 입력을 사용하세요.');return}if(listening){stop();return}recognition=new SpeechRecognition();recognition.lang=speechCode(from.value);recognition.continuous=true;recognition.interimResults=true;let committed=$('source').value.trim();recognition.onresult=e=>{let finalText='',interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t+' ';else interim+=t}if(finalText){committed=(committed+' '+finalText).trim();$('source').value=committed;translate()}else $('source').value=(committed+' '+interim).trim()};recognition.onerror=e=>{status('음성 인식 오류: '+e.error);if(e.error==='not-allowed'||e.error==='service-not-allowed')stop()};recognition.onend=()=>{listening=false;$('listen').textContent='🎤 음성 듣기 시작';status('음성 듣기 종료 · 다시 시작할 수 있습니다.')};try{recognition.start();listening=true;$('listen').textContent='🎤 듣는 중…';status('듣는 중 · 말이 끝나면 번역합니다.')}catch(e){status('마이크 시작 실패: '+e.message)}};$('stop').onclick=stop;$('swap').onclick=()=>{const v=from.value;from.value=to.value;to.value=v;stop();status('언어 방향을 변경했습니다.')};let requestSeq=0;async function translate(){const source=$('source').value.trim();if(!source){status('번역할 문장을 입력하세요.');return}if(from.value===to.value){lastResult=source;$('result').textContent=source;status('같은 언어이므로 원문을 표시합니다.');return}const seq=++requestSeq;status('번역 중…');try{const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(source.slice(0,450))+'&langpair='+encodeURIComponent(from.value+'|'+to.value);const response=await fetch(url);if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(seq!==requestSeq)return;if(Number(data.responseStatus)!==200||!data.responseData?.translatedText)throw Error(data.responseDetails||'번역 결과 없음');lastResult=data.responseData.translatedText;const el=document.createElement('textarea');el.innerHTML=lastResult;lastResult=el.value;$('result').textContent=lastResult;status('번역 완료 · 번역 결과를 확인해 주세요.')}catch(e){if(seq!==requestSeq)return;status('번역 실패: 네트워크 또는 번역 서비스 상태를 확인해 주세요.');$('result').textContent='번역하지 못했습니다.'}}$('translate').onclick=translate;$('clear').onclick=()=>{requestSeq++;$('source').value='';$('result').textContent='번역 결과가 여기에 표시됩니다.';lastResult='';status('입력 내용을 지웠습니다.')};$('speak').onclick=()=>{if(!lastResult)return status('먼저 번역해 주세요.');if(!('speechSynthesis'in window))return status('음성 출력이 지원되지 않습니다.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastResult);u.lang=speechCode(to.value);u.rate=.9;speechSynthesis.speak(u)};$('copy').onclick=async()=>{if(!lastResult)return;try{await navigator.clipboard.writeText(lastResult);status('번역문을 복사했습니다.')}catch(e){status('복사할 수 없습니다. 브라우저 권한을 확인해 주세요.')}};const KEY='somi_live_translator_25_history_v1';function history(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}function render(){const h=history(),el=$('history');el.replaceChildren();if(!h.length){el.textContent='저장된 대화가 없습니다.';return}for(const item of h){const d=document.createElement('div');d.className='history';d.textContent=item.date+' · '+item.from+' → '+item.to+'\n'+item.source+'\n↳ '+item.result;el.appendChild(d)}}$('save').onclick=()=>{if(!lastResult)return status('먼저 번역해 주세요.');try{const h=history();h.unshift({date:new Date().toLocaleString('ko-KR'),from:from.value,to:to.value,source:$('source').value,result:lastResult});localStorage.setItem(KEY,JSON.stringify(h.slice(0,100)));render();status('대화 기록을 이 기기에 저장했습니다.')}catch(e){status('기록을 저장할 수 없습니다.')}};$('deleteHistory').onclick=()=>{if(confirm('저장한 대화 기록을 모두 삭제할까요?')){localStorage.removeItem(KEY);render();status('대화 기록을 삭제했습니다.')}};render();
+</script><script>
+(() => {
+  const E = id => document.getElementById(id);
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const controls={mode:E('movieMode'), normal:E('normalMode'), panel:E('movie'), talk:E('talk'), lang:E('movieLang'), start:E('movieStart'), stop:E('movieStop'), status:E('movieStatus'), interim:E('movieInterim'), empty:E('movieEmpty'), lines:E('movieLines'), clear:E('movieClear'), mic:E('movieMicSignal'), translate:E('movieTranslateSignal'), jump:E('movieJump'), probeTitle:E('movieProbeTitle'), probeHint:E('movieProbeHint'), probeStart:E('movieProbeStart'), probeStatus:E('movieProbeStatus'), probeOutput:E('movieProbeOutput')};
+  let lastSpeech=0,lastSound=0,watchdog=null,active=false,rec=null,restart=null,boot=null,retry=0,epoch=0,queue=[],jobs=new Set(),serial=0,usageBlocked=false;
+  let pending=null, settle=null, translateIssue='', probeActive=false, probeTimeout=null;
+  let faults=0, lastFinal=null, onRestartSerial=0;
+  let releaseAt=0;
+  let provisional=null, speechSince=0, receivedAt=0, stalledAt=0, reconnectCount=0, audioOpen=false, soundOpen=false, soundSince=0;
+  let sessionStart=0,resumeOnVisible=false, idleRecoveries=0;
+  const verifiedShort=new Map([['fake','가짜'],['see you later','나중에 봐요.'],['looking at her','그녀를 바라보며'],["i'm so sorry",'정말 미안합니다.'],['hello','안녕하세요.'],['thank you','감사합니다.'],['yes','네.'],['no','아니요.'],['こんにちは','안녕하세요.'],['ありがとう','고마워요.'],['はい','네.'],['いいえ','아니요.']]);
+  for(const [a,b] of [['どうぞよろしくお願いします','잘 부탁드립니다.'],['おはようございます','좋은 아침입니다.'],['おはよう','좋은 아침.'],['こんにちは','안녕하세요.'],['こんばんは','안녕하세요. (저녁 인사)'],['ありがとうございます','감사합니다.']])verifiedShort.set(a,b);
+  const atTop=()=>controls.lines.scrollTop<24;
+  function follow(wasAtTop){
+    if(wasAtTop)controls.lines.scrollTop=0;
+    controls.jump.hidden=atTop();
   }
-  if(!text)throw Error('글자를 인식하지 못했어.');
-  resetForm();$('smsText').value=text;
-  if(!extractTransactionAmount(text)&&!/(총\s*결제|주문\s*완료|배송비)/.test(text)){
-   status.textContent='금액 자동 인식이 어려워. 인식된 글자 중 출금액을 확인하고 직접 수정하거나 사진 앱의 라이브 텍스트로 알림 문구만 복사해서 붙여넣어 줘. 저장된 거래는 변경되지 않았어.';
-   return;
+  controls.lines.addEventListener('scroll',()=>{controls.jump.hidden=atTop();},{passive:true});
+  controls.jump.onclick=()=>follow(true);
+  function sampleMic(label,state=''){
+    controls.mic.textContent='마이크 · '+label;
+    controls.mic.dataset.state=state;
   }
-  parseSmsToForm();
- }catch(e){status.textContent='캡처 분석 실패: '+e.message+' 사진 앱에서 알림 부분만 잘라 다시 선택해 줘.';}
-}
-
-</script><script>(function(){
- const menu={home:[['빠른 거래','entry','txform'],['은행별 잔액','accounts','accountList'],['이번 달 통계','stats','statsList']],entry:[['수기 입력','entry','txform'],['전체 거래','entry','txlist']],calendar:[['이전 달',null,null,-1],['다음 달',null,null,1],['날짜 상세','calendar','calDetail']],accounts:[['은행 잔액','accounts','accountList'],['통장 대조','accounts','reconcileAccount'],['현금·상품권','accounts','walletSummary'],['계좌 추가','accounts','accountForm'],['기타 자산','accounts','assetList']],stats:[['월별 통계','stats','statsList'],['조회 연도','stats','statYear']],settings:[['분류 관리','settings','categoryManageType'],['백업·복원','settings','importfile']]};
- const box=document.getElementById('somiActions'),toggle=document.getElementById('somiToggle');
- function refresh(){const id=document.querySelector('main section.active')?.id||'home';box.textContent='';for(const [label,page,target,delta] of menu[id]||menu.home){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(delta){moveMonth(delta);return;}if(page!==id)tab(page);requestAnimationFrame(()=>document.getElementById(target)?.scrollIntoView({block:'start',behavior:'smooth'}));};box.appendChild(b);}}
- toggle.onclick=()=>{box.hidden=!box.hidden;toggle.setAttribute('aria-expanded',String(!box.hidden));};
- const oldTab=window.tab;if(typeof oldTab==='function'){window.tab=function(id){oldTab(id);refresh();};} document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTimeout(refresh,0))); refresh();
+  function translationStatus(){
+    let label='대기',state='';
+    if(usageBlocked){label='사용량 한도 · 원문만';state='warn';}
+    else if(jobs.size||queue.length){label='번역 중'+(queue.length?' · 대기 '+queue.length+'건':'');state='ok';}
+    else if(pending){label='다음 대사 확인 중';}
+    else if(translateIssue){label=translateIssue;state='warn';}
+    controls.translate.textContent='번역 · '+label;controls.translate.dataset.state=state;
+  }
+  const codes={en:'en-US',ja:'ja-JP'}, encoder=new TextEncoder(), cache=new Map();
+  const status=message=>{controls.status.textContent=message;};
+  const langButtons={en:E('movieEnglish'),ja:E('movieJapanese')};
+  const langName=()=>controls.lang.value==='ja'?'일본어':'영어';
+  const probeExamples={en:'Hello',ja:'こんにちは'};
+  function updateProbeLanguage(){
+    const lang=controls.lang.value, label=langName();
+    controls.probeTitle.textContent=label+' 마이크 확인';
+    controls.probeStart.textContent='🎤 '+label+' 마이크 테스트';
+    controls.probeHint.textContent='영상 소리를 잠깐 멈추고, 마이크 선택 화면이 나오면 테스트할 마이크를 고르세요. 버튼을 누른 뒤 '+probeExamples[lang]+(lang==='ja'?'(곤니치와)':'(헬로)')+'를 한 번 말해 보세요.';
+    controls.probeOutput.replaceChildren();probeStatus('테스트 준비');
+  }
+  const card=E('movieTitle').parentElement;
+  E('guardHint').after(card.querySelector('.movie-toolbar'),controls.status);
+  E('movieTitle').textContent='입력 상태 및 테스트';
+  const guard=E('guard'), refresh=E('movieRefresh');
+  guard.checked=/iPhone|iPod|iPad|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
+  try{const pref=localStorage.getItem('somi.movie.guard');if(pref!==null)guard.checked=pref==='1';}catch{}
+  const arm=E('armDuo'),info=E('duoInfo'),bar=E('duoBar'),log=E('duoLog');
+  const duoListen=E('duoListen'),duoReconnect=E('duoReconnect'),duoReload=E('duoReload');
+  const recoveryKey='somi.movie.user-reload.v1';
+  let hardRecoveries=0; let resumeDuo=false,duoRequested=false,duoActive=false,duoAttempted=false,duoContinuationTimes=[];
+  let joint=false, ready=false, messages=[], lastSignal='',resultTime=0;
+  function note(message){
+    messages.unshift(new Date().toTimeString().slice(0,8)+' · '+message);
+    E("engineLog").textContent=messages.slice(0,4).join("\n");
+    log.textContent=messages.slice(0,4).join('\n');messages.length=Math.min(4,messages.length);
+  }
+  function updateJoint(){
+    E('duoBox').hidden=!guard.checked;
+    duoListen.disabled=active;duoReconnect.disabled=probeActive||joint;duoReload.disabled=probeActive||joint;arm.disabled=active;arm.textContent=joint?'진단 취소':'재생 중 진단 준비';
+    bar.hidden=!joint;
+    if(!joint)info.textContent=active?'진단하려면 먼저 중지를 누르세요.':'선택 기능 · 영화 재생 전 준비하세요. 동시 측정이 재생에 영향을 줄 수 있어요.';
+  }
+  function renderGuard(){
+    updateJoint();
+    refresh.textContent=guard.checked?'인식 상태 확인':'인식 새로고침';
+    E('guardHint').textContent=guard.checked?'듣기를 먼저 시작하고 영화를 재생하세요. 일반 듣기는 자동 재연결하지 않아요. 듀오 듣기는 대사 인식 후 연결이 닫히면 다음 대사를 이어 듣습니다. 마이크 오류와 인식 정지는 자동 복구합니다.':'중단 시 자동으로 다시 연결합니다. 영화가 멈추면 재생 우선을 켜세요.';
+  }
+  guard.onchange=()=>{ if(joint)stopMeter();
+    resumeOnVisible=false;
+    try{localStorage.setItem('somi.movie.guard',guard.checked?'1':'0');}catch{}
+    if(guard.checked&&active&&!rec)stopMic('자동 연결 취소 · 듣기 시작을 누르세요.');
+    renderGuard();
+  };
+  renderGuard();
+  const micControls=()=>{
+    refresh.disabled=probeActive;
+    guard.disabled=probeActive||joint;updateJoint();
+    controls.start.disabled=active;E('levelToggle').disabled=active;controls.stop.disabled=!active;controls.lang.disabled=active;
+    controls.probeStart.disabled=active;
+    for(const [code,button] of Object.entries(langButtons)){button.disabled=probeActive;button.setAttribute('aria-pressed',String(controls.lang.value===code));}
+  };
+  for(const [code,button] of Object.entries(langButtons))button.onclick=()=>{
+    if(probeActive||controls.lang.value===code)return;
+    const wasActive=active;stopMic();lastFinal=null;resultTime=0;hardRecoveries=0;controls.lang.value=code;updateProbeLanguage();micControls();note('언어 전환 · '+code);status(langName()+' → 한국어 · 새 엔진 준비');if(wasActive)controls.start.click();
+  };
+  updateProbeLanguage();micControls();
+  let meterStream=null,meterContext=null,meterTimer=null,meterGeneration=0,meterHot=0,meterLast=0,meterHits=[];
+  const sensitivity=document.createElement('label');sensitivity.textContent='음량 진단 감도 (음성 인식 엔진과 별개)';
+  const sensitivitySelect=document.createElement('select');sensitivitySelect.id='movieSensitivity';
+  for(const [v,t] of [[-42,'보통'],[-50,'높음 · 영화 대사'],[-58,'매우 높음']]){const o=document.createElement('option');o.value=v;o.textContent=t;sensitivitySelect.append(o);}sensitivitySelect.value='-50';sensitivity.append(sensitivitySelect);E('levelToggle').after(sensitivity);
+  const levelToggle=E('levelToggle'),levelText=E('levelText'),levelMeter=E('levelMeter');
+  arm.onclick=()=>{
+    if(active)return;
+    if(joint){stopMeter();return;}
+    stopMeter();joint=true;guard.disabled=true;updateJoint();
+    messages=[];log.textContent='';lastSignal='';resultTime=0;
+    info.textContent='마이크 권한 확인 중…';levelToggle.click();
+  };
+  function stopMeter(){
+    if(joint){joint=false;ready=false;bar.value=0;guard.disabled=probeActive;updateJoint();}
+    meterGeneration++;levelToggle.dataset.pending="0";clearInterval(meterTimer);meterTimer=null;
+    if(meterStream)meterStream.getTracks().forEach(t=>t.stop());meterStream=null;
+    if(meterContext){meterContext.close().catch(()=>{});meterContext=null;}
+    meterHot=0;meterLast=0;meterHits=[];levelMeter.value=0;levelText.textContent='진단 꺼짐';levelToggle.textContent='마이크 음량 진단 켜기';
+  }
+  levelToggle.onclick=async()=>{
+    if(active){status("먼저 듣기를 중지한 뒤 음량 진단을 켜세요.");return;}
+    if(meterStream||levelToggle.dataset.pending==='1'){stopMeter();levelToggle.dataset.pending='0';return;}
+    const generation=++meterGeneration;levelToggle.dataset.pending='1';levelText.textContent='마이크 권한 확인 중';levelToggle.textContent='진단 취소';
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+      if(generation!==meterGeneration||active){stream.getTracks().forEach(t=>t.stop());return;}
+      meterStream=stream;const AC=window.AudioContext||window.webkitAudioContext;meterContext=new AC();await meterContext.resume();
+      if(generation!==meterGeneration)return;
+      const track=stream.getAudioTracks()[0];
+      if(joint){
+        for(const [key,label] of [['mute','입력 일시 중단'],['unmute','입력 복귀'],['ended','입력 트랙 종료']]){
+          track.addEventListener(key,()=>{if(generation===meterGeneration)note(label)});
+        }
+        meterContext.onstatechange=()=>{if(generation===meterGeneration)note('음량 측정 '+meterContext.state)};
+      }
+      const analyser=meterContext.createAnalyser();analyser.fftSize=1024;meterContext.createMediaStreamSource(stream).connect(analyser);
+      const samples=new Float32Array(analyser.fftSize);levelToggle.textContent='마이크 음량 진단 끄기';
+      if(joint){ready=true;note('준비 완료 · 듣기 시작 후 영화 재생');info.textContent='준비 완료 · 듣기 시작을 누르세요.'}
+      meterTimer=setInterval(()=>{
+        analyser.getFloatTimeDomainData(samples);let sum=0;for(const x of samples)sum+=x*x;
+        const db=20*Math.log10(Math.max(0.000001,Math.sqrt(sum/samples.length)));const now=Date.now();
+        levelMeter.value=Math.max(0,Math.min(100,(db+100)*100/100));
+        const threshold=Number(E('movieSensitivity').value);
+        if(db>threshold){meterHits.push(now);meterLast=now;}
+        meterHits=meterHits.filter(t=>now-t<12000);
+        meterHot=meterHits.length>=12?meterHits[0]:0;
+        if(joint){
+          const blocked=track.readyState==='ended'?'트랙 종료':track.muted?'입력 일시 중단':meterContext.state!=='running'?'측정 중단':null;
+          const signal=blocked||(meterLast&&now-meterLast<1300?'소리 감지':'낮은 입력');
+          bar.value=blocked?0:levelMeter.value;
+          if(signal!==lastSignal){lastSignal=signal;note(signal);}
+          const heard=resultTime?'최근 인식 '+Math.floor((now-resultTime)/1000)+'초 전':'인식 결과 없음';
+          info.textContent=signal+(blocked?'':' '+Math.round(db)+' dBFS')+' · '+(active?heard:'듣기 시작 → 영화 재생');
+        }
+        levelText.textContent=Math.round(db)+' dBFS · '+(db>threshold?'입력 감지':'낮은 입력');
+      },150);
+    }catch(e){if(generation===meterGeneration){note('측정 불가 · '+e.name);stopMeter();levelText.textContent='음량 진단 불가: '+(e.name||'오류');}}
+    finally{if(generation===meterGeneration)levelToggle.dataset.pending='0';}
+  };
+  function stopMic(message,ui='중지') {
+    duoActive=false;duoRequested=false;
+    if(probeActive){probeActive=false;probeStatus('테스트 중지');}
+    clearTimeout(probeTimeout);probeTimeout=null;
+    stopMeter();levelToggle.dataset.pending='0';active=false;clearInterval(watchdog);watchdog=null;clearTimeout(restart);restart=null;clearTimeout(boot);boot=null;
+    if(pending){if(document.hidden&&!guard.checked)dropPending();else flushPending();}
+    saveProvisional(guard.checked||!document.hidden);speechSince=0;
+    const current=rec;rec=null;
+    if(current){releaseAt=Date.now()+1200;try{current.abort();}catch{}}
+    controls.interim.hidden=true;micControls();sampleMic(ui,ui==='중지'?'':'warn');
+    if(message)status(message);
+  }
+  function cancelRows(){provisional=null;lastFinal=null;epoch++;queue=[];dropPending();for(const j of jobs)j.abort();jobs.clear();translateIssue='';translationStatus();}
+  controls.mode.onclick=()=>{
+    stop(); if('speechSynthesis' in window)window.speechSynthesis.cancel();
+    controls.talk.hidden=true;controls.panel.hidden=false;controls.normal.setAttribute('aria-pressed','false');controls.mode.setAttribute('aria-pressed','true');
+  };
+  controls.normal.onclick=()=>{resumeDuo=false;
+    resumeOnVisible=false;
+    stopMic('중지 · 대화 번역으로 돌아갔습니다.');
+    controls.panel.hidden=true;controls.talk.hidden=false;controls.mode.setAttribute('aria-pressed','false');controls.normal.setAttribute('aria-pressed','true');
+  };
+  E('movieRefresh').onclick=()=>{
+    if(guard.checked){
+      multiState();translationStatus();
+      if(active&&rec){resumeMovie(rec,'manual');return;}
+      if(!active)duoListen.click();
+      return;
+    }
+    if(active&&!probeActive&&rec){idleRecoveries=0;retry=0;faults=0;resumeMovie(rec,'idle');}else if(!active){controls.start.click();}};
+  controls.stop.onclick=()=>{resumeDuo=false;resumeOnVisible=false;stopMic('중지 · 이미 받은 대사의 번역은 마무리합니다.');};
+  controls.clear.onclick=()=>{cancelRows();controls.lines.replaceChildren();controls.lines.scrollTop=0;controls.empty.hidden=false;controls.interim.hidden=true;controls.jump.hidden=true;};
+  function row(text,lang,label='번역 중…'){
+    const pinned=atTop();
+    const li=document.createElement('li'), translated=document.createElement('div'), original=document.createElement('div');
+    translated.className='movie-ko';translated.dataset.complete='false';translated.lang='ko';translated.textContent=label;
+    original.className='movie-src';original.lang=lang;original.textContent=text;
+    li.append(translated,original);
+    const previousTop=controls.lines.scrollTop;
+    controls.lines.prepend(li);controls.empty.hidden=true;
+    while(controls.lines.children.length>80)controls.lines.lastElementChild.remove();
+    if(!pinned)controls.lines.scrollTop=previousTop+li.offsetHeight;
+    follow(true);return translated;
+  }
+  function parts(text){
+    let out=[],buf='',bytes=0;
+    for(const c of text){const n=encoder.encode(c).length;if(bytes+n>480){out.push(buf);buf='';bytes=0;}buf+=c;bytes+=n;}
+    if(buf)out.push(buf);return out;
+  }
+  function dropPending(){
+    clearTimeout(settle);settle=null;pending=null;
+  }
+  function flushPending(){
+    const p=pending;dropPending();
+    if(!p){translationStatus();return;}
+    if(p.weak){
+      add(p.text,p.lang);
+      translationStatus();
+    }else add(p.text,p.lang);
+  }
+  const clean=t=>t.normalize('NFC').replace(/\s+/g,' ').trim();
+  // Prefer a supplied greeting alternative only when the primary has the ambiguous homophone.
+  function chooseResult(result,lang){
+    const primary=result[0]?.transcript?.trim()||'';
+    if(lang==='ja'&&/^(東條|東条|道場|同情)\s*よろしくお願いします[。！!]?$/u.test(primary)){
+      for(let i=1;i<result.length;i++){
+        const candidate=result[i]?.transcript?.trim()||'';
+        if(/^どうぞ\s*よろしくお願いします[。！!]?$/u.test(candidate))return candidate;
+      }
+    }
+    return primary;
+  }
+  const dedupKey=t=>clean(t).toLowerCase().replace(/[\s,.!?。、！？…]/gu,'');
+  const endOfSentence=t=>/[.!?。！？…][”’」』"']*$/u.test(t);
+  const wordOnly=t=>t.replace(/[\s,.!?。、！？…;:]+/gu,'');
+  const knownShort=(t,lang)=>lang==='ja'
+    ? /^(はい|うん|ええ|いいえ|いや|そう|どうも|えっ|あっ|え|あ|おっ|よし)$/u.test(wordOnly(t))
+    : /^(yes|yeah|no|okay|ok|hi|hello|hey|thanks|oh|wow|go|stop)[.!?]*$/i.test(t);
+  function weakFragment(t,lang){
+    if(knownShort(t,lang))return false;
+    const token=wordOnly(t);
+    if(!token)return true;
+    return lang==='ja'?/^[りのがをにはへでとてしもやなねよさんすまっー]$/u.test(token)
+      : /^(the|a|an|to|of|and|or|but|your|my|our|their)$/i.test(token);
+  }
+  function combine(l,r,lang){
+    return lang==='ja'&&!(/[A-Za-z0-9]$/.test(l)&&/^[A-Za-z0-9]/.test(r))?l+r:l+' '+r;
+  }
+  function retain(text,lang,weak,since=Date.now()){
+    clearTimeout(settle);pending={text,lang,weak,since};
+    const delay=Math.max(0,Math.min(weak?1500:850,3400-(Date.now()-since)));
+    settle=setTimeout(flushPending,delay);translationStatus();
+  }
+  function acceptFinal(raw,lang){
+    const text=clean(raw);if(!text)return;
+    const short=knownShort(text,lang),weak=weakFragment(text,lang);
+    if(pending&&pending.lang!==lang)flushPending();
+    if(short){
+      flushPending();add(text,lang);return;
+    }
+    if(pending){
+      const p=pending;
+      if(p.text.length+text.length<=260&&Date.now()-p.since<3300){
+        const merged=dedupKey(text).startsWith(dedupKey(p.text))?text:dedupKey(p.text).endsWith(dedupKey(text))?p.text:combine(p.text,text,lang);dropPending();
+        if(endOfSentence(text)&&!weak){add(merged,lang);return;}
+        retain(merged,lang,p.weak&&weak,p.since);return;
+      }
+      flushPending();
+    }
+    if(endOfSentence(text)&&!weak)add(text,lang);else retain(text,lang,weak);
+  }
+  function add(text,lang,target=null){
+    const translated=target||row(text,lang);
+    const verified=verifiedShort.get(text.toLowerCase().replace(/[.!?。！？]+$/u,'').trim());
+    if(verified){translated.textContent=verified;translated.dataset.complete='true';translationStatus();return;}
+    if(target)target.textContent='한국어 번역 중…';
+    if(usageBlocked){translated.textContent='번역 서비스 사용량 한도 · 원문만 표시';translationStatus();return;}
+    
+    queue.push({text,translated,lang,epoch});translationStatus();void drain();
+  }
+  async function fetchRetry(url,signal){
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        const r=await fetch(url,{signal,referrerPolicy:'no-referrer',cache:'no-store'});
+        if(r.status>=500&&attempt===0)throw Error('temporary');
+        return r;
+      }catch(e){if(signal.aborted||attempt===1)throw e;await new Promise(r=>setTimeout(r,450));}
+    }
+  }
+  async function drain(){
+    while(queue.length&&jobs.size<3){
+      const task=queue.shift(), token=task.epoch;
+      if(token!==epoch)continue;
+      if(usageBlocked){task.translated.textContent='번역 서비스 사용량 한도 · 원문만 표시';continue;}
+      const abort=new AbortController(), id=++serial;jobs.add(abort);translationStatus();
+      void (async()=>{
+      const cutoff=setTimeout(()=>abort.abort(),14000);
+      const key=task.lang+'\n'+task.text;
+      try{
+        let value=cache.get(key);
+        if(!value){
+          const fragments=[];
+          for(const p of parts(task.text)){
+            const u=new URL('https://api.mymemory.translated.net/get');u.searchParams.set('q',p);u.searchParams.set('langpair',task.lang+'|ko');
+            const response=await fetchRetry(u,abort.signal);
+            /* old options removed */ // referrerPolicy:'no-referrer',cache:'no-store'});
+            if(response.status===429)throw Error('quota');
+            if(!response.ok)throw Error('network');
+            const data=await response.json();
+            if(Number(data.responseStatus)===429||/quota|limit exceeded|available free translations/i.test(String(data.responseDetails||'')))throw Error('quota');
+            if(Number(data.responseStatus)!==200||typeof data.responseData?.translatedText!=='string'||!data.responseData.translatedText.trim())throw Error('network');
+            const t=document.createElement('textarea');t.innerHTML=data.responseData.translatedText.replace(/</g,'&lt;');fragments.push(t.value.replace(/<\/?(?:g|x|ph|bx|ex|mrk|it|bpt|ept)(?:\s[^<>]*?)?\s*\/?>/gi,''));
+          }
+          value=fragments.join(' ').normalize('NFC').trim();
+          if(/(?:[가-힣]\s*Comment\b|\bComment\s*[가-힣]|MYMEMORY WARNING)/i.test(value))throw Error('invalid-korean');
+          if(!/[가-힣]/.test(value)&&/[\p{L}]/u.test(value)&&value.toLowerCase()!==task.text.toLowerCase())throw Error('invalid-korean');
+          if(token===epoch){cache.set(key,value);if(cache.size>80)cache.delete(cache.keys().next().value);}
+        }
+        if(token===epoch){const pinned=atTop();task.translated.textContent=value;task.translated.dataset.complete='true';translateIssue='';follow(pinned);}
+      }catch(e){
+        if(token===epoch){
+          const pinned=atTop();if(e.message==='quota')usageBlocked=true;
+          translateIssue=e.message==='quota'?'사용량 한도':abort.signal.aborted?'응답 시간 초과':e.message==='invalid-korean'?'한국어 응답 오류':'서버 또는 연결 오류';
+          task.translated.textContent=usageBlocked?'번역 서비스 사용량 한도 · 원문만 표시':e.message==='invalid-korean'?'번역 품질 확인 필요 · 원문 유지':'번역 실패 ('+translateIssue+') · 원문 유지';
+          follow(pinned);
+        }
+      }finally{clearTimeout(cutoff);jobs.delete(abort);translationStatus();void drain();}
+      })();
+    }
+  }
+  function saveProvisional(show){
+    const part=provisional;provisional=null;
+    if(show&&part&&part.text.length>=1&&!(lastFinal&&lastFinal.lang===part.lang&&lastFinal.key===dedupKey(part.text)&&Date.now()-lastFinal.stamp<5000)){const target=row(part.text,part.lang);target.parentElement.lastElementChild.textContent=part.text+' · 미확정';add(part.text,part.lang,target);}
+  }
+  function resumeMovie(current,reason='idle'){
+    if(!active||probeActive||rec!==current)return;
+    if(guard.checked&&duoActive&&!document.hidden&&!controls.panel.hidden){
+      rec=null;audioOpen=false;clearTimeout(boot);boot=null;clearTimeout(restart);
+      if(reason!=='ended'&&reason!=='phrase-ended'){releaseAt=Date.now()+1200;try{current.abort();}catch{}}
+      if(pending)flushPending();saveProvisional(true);controls.interim.hidden=true;
+      const now=Date.now();duoContinuationTimes=duoContinuationTimes.filter(t=>now-t<60000);
+      if(reason==='stalled'||reason==='timeout'||reason==='audio-capture'||reason==='start'||reason==='network'){hardRecoveries++;}else if(reason==='phrase-ended'&&hardRecoveries>=0){hardRecoveries=0;}
+      if(hardRecoveries>=3){note("반복 연결 실패 · 엔진 재연결 유지");hardRecoveries=0;}
+      const delay=(reason==='phrase-ended'||reason==='ended')?350:duoContinuationTimes.length>=30?3000:Math.min(900*Math.pow(2,Math.min(retry++,3)),6000);
+      reconnectCount++;sampleMic('듀오 자동 복구 · '+reconnectCount+'회','warn');
+      status('기존 자막 유지 · '+Math.ceil(delay/1000)+'초 후 자동 재연결');
+      restart=setTimeout(()=>{restart=null;duoContinuationTimes.push(Date.now());listen(true);},delay);
+      return;
+    }
+    if(guard.checked){
+      resumeOnVisible=false;
+      note('인식 종료 · '+reason);if(reason==='ended'||reason==='phrase-ended')rec=null;
+      stopMic(duoActive?'인식이 멈췄어요. 기존 자막은 남겨둡니다. ‘마이크 다시 연결’을 눌러 보세요.':'인식 종료 · 재생 보호를 위해 자동 재연결을 멈췄어요. 듣기 시작 후 영화를 재생하세요.','종료 · 듣기 시작 필요');
+      return;
+    }
+    rec=null;clearTimeout(boot);boot=null;controls.interim.hidden=true;
+    if(reason!=='ended'){releaseAt=Date.now()+1200;try{current.abort();}catch{}}
+    if(document.hidden||controls.panel.hidden){stopMic('화면을 벗어나 듣기를 중지했어요. 돌아오면 다시 시작하세요.');return;}
+    if(pending)flushPending();
+    saveProvisional(true);speechSince=0;
+    if(reason!=='idle'&&reason!=='ended'&&reason!=='stalled'&&++faults>4){
+      stopMic('마이크 연결을 되살리지 못했어요. 기존 자막은 남겨뒀으니 연결을 확인하고 듣기 시작을 눌러 주세요.','연결 확인');return;
+    }
+    retry++;reconnectCount++;
+    const delay=(reason==='ended')?Math.min(180+Math.max(0,retry-1)*180,1800):(reason==='idle'||reason==='ended')?[350,700,1200,2200,4000,8000][Math.min(retry-1,5)]:
+      [700,1200,2000,3000][Math.min(faults-1,3)];
+    sampleMic('재연결 대기 · '+reconnectCount+'회','warn');
+    status(reason==='ended'&&controls.lang.value==='ja'?'일본어 인식 · 다음 대사 연결 중':reason==='idle'?'장시간 대기 · 음성 인식 자동 새로고침 중':'마이크가 끊기거나 인식이 멈춰 다시 연결하고 있어요. 기존 자막은 그대로예요.');
+    clearTimeout(restart);
+    restart=setTimeout(()=>{restart=null;listen(true);},delay);
+  }
+  function langAlternatives(lang){return lang==='ja'?3:1;}
+  function listen(isRestart=false){
+    if(!active||controls.panel.hidden||document.hidden||(isRestart&&guard.checked&&!duoActive))return;
+    if(Date.now()<releaseAt){clearTimeout(restart);restart=setTimeout(()=>{restart=null;listen(isRestart);},Math.max(50,releaseAt-Date.now()));return;}
+    let current;
+    try{current=new SR();}catch{stopMic('이 환경에서 음성 인식을 시작할 수 없습니다. 기존 HTTPS 주소를 브라우저에서 열어보세요.');return;}
+    rec=current;provisional=null;speechSince=0;audioOpen=false;soundOpen=false;soundSince=0;receivedAt=Date.now();current.lang=codes[controls.lang.value];current.continuous=true;current.interimResults=true;current.maxAlternatives=langAlternatives(controls.lang.value);
+    const lang=controls.lang.value,seen=new Set(),session=++onRestartSerial;
+    current.onaudiostart=()=>{if(rec===current){audioOpen=true;if(duoActive){clearTimeout(boot);boot=null;}note('인식 엔진 입력 시작');multiState();sampleMic(lang==='ja'?'일본어 마이크 연결 · 대기':'입력 연결 · 대기');}};
+    current.onaudioend=()=>{if(rec===current){audioOpen=false;note('인식 엔진 입력 종료');multiState();soundOpen=false;soundSince=0;sampleMic('입력 종료 · 복구 확인','warn');clearTimeout(boot);boot=setTimeout(()=>{if(rec===current&&!audioOpen)resumeMovie(current,duoActive&&noSpeechSeen?'idle':'audio-ended');},2500);}};
+    current.onsoundstart=()=>{if(rec===current){lastSound=Date.now();soundOpen=true;soundSince=lastSound;sampleMic('소리 감지','ok');}};
+    current.onspeechstart=()=>{if(rec===current){lastSound=Date.now();speechSince=speechSince||lastSound;sampleMic('말소리 감지','ok');}};
+    current.onspeechend=()=>{if(rec===current){speechSince=0;lastSound=Date.now();}};
+    current.onsoundend=()=>{if(rec===current){soundOpen=false;soundSince=0;sampleMic('입력 연결 · 대기');}};
+    current.onstart=()=>{if(rec!==current)return;if(!duoActive||audioOpen){clearTimeout(boot);boot=null;}sampleMic('듣는 중 · 재연결 '+reconnectCount+'회');status(guard.checked?'듣는 중 · 이제 영화를 재생하세요.':lang==='ja'?'일본어 연속 인식 · 자동 이어 듣기 (ja-JP)':'듣는 중 · 소리가 잡히면 원문과 한국어 자막을 표시합니다.');};
+    current.onresult=event=>{
+      if(!active||rec!==current)return;clearTimeout(boot);boot=null;receivedAt=lastSound=Date.now();if(!resultTime)note("첫 인식 결과");resultTime=receivedAt;sampleMic('대사 인식 중','ok');status('대사 인식 중 · 영어 또는 일본어 대사를 한국어로 표시합니다.');const interim=[];
+      for(let i=event.resultIndex??0;i<event.results.length;i++){
+        const result=event.results[i],text=chooseResult(result,lang);if(!text)continue;
+        if(result.isFinal){
+          if(seen.has(i))continue;seen.add(i);heardFinal=true;
+          retry=0;faults=0;idleRecoveries=0;provisional=null;speechSince=0;
+          const stamp=lastSpeech=Date.now(), key=dedupKey(text);
+          if(lastFinal&&lastFinal.lang===lang&&lastFinal.key===key&&stamp-lastFinal.stamp<2200&&lastFinal.session!==session&&key.length>=(lang==='ja'?4:8))continue;
+          lastFinal={session,lang,key,stamp};acceptFinal(text,lang);
+        }
+      }
+      for(let i=0;i<event.results.length;i++){const r=event.results[i];if(!r.isFinal&&r[0]?.transcript)interim.push(lang==='ja'?chooseResult(r,lang):r[0].transcript.trim());
+      }
+      const temporary=interim.join(lang==='ja'?'':' ').trim().slice(0,320);
+      if(!temporary&&provisional){/* retain until engine ends or final arrives */}
+      if(temporary&&(!provisional||temporary!==provisional.text))provisional={text:temporary,lang,changedAt:Date.now()};
+      controls.interim.textContent=temporary?'인식 중: '+temporary:'';controls.interim.hidden=!temporary;
+      // Keep the active session alive after final results; restart only on end or detected fault.
+    };
+    current.onerror=event=>{
+      if(rec!==current)return;note('인식 오류 · '+event.error);
+      switch(event.error){
+        case 'no-speech':sampleMic('대사 대기 · 연결 확인');status('대사가 감지되지 않았습니다. 음성 엔진 종료를 기다립니다.');clearTimeout(boot);boot=setTimeout(()=>{if(rec===current)resumeMovie(current,'idle');},3500);break;
+        case 'not-allowed':case 'service-not-allowed':stopMic('마이크 또는 음성 인식 권한을 확인한 뒤 다시 시작하세요.','권한 확인');break;
+        case 'interrupted':resumeMovie(current,event.error);break;
+          stopMic('음성 인식이 중단됐습니다. 오류: '+event.error+' · 연결 상태를 확인한 뒤 듣기를 다시 시작하세요.');break;
+        case 'audio-capture':case 'network':case 'aborted':resumeMovie(current,event.error);break;
+        case 'language-not-supported':stopMic('이 브라우저에서 선택한 원어의 음성 인식을 지원하지 않습니다.');break;
+        default:stopMic('음성 인식이 중단됐습니다. 오류: '+event.error+' · 연결 상태를 확인한 뒤 듣기를 다시 시작하세요.');
+      }
+    };
+    let duoAudioEnded=false,noSpeechSeen=false,heardFinal=false;
+    const oldAudioStart=current.onaudiostart,oldAudioEnd=current.onaudioend,oldError=current.onerror;
+    if(duoActive){
+      current.onaudiostart=event=>{duoAudioEnded=false;noSpeechSeen=false;oldAudioStart(event);};
+      current.onaudioend=event=>{duoAudioEnded=true;oldAudioEnd(event);};
+      current.onerror=event=>{noSpeechSeen=event.error==='no-speech';oldError(event);};
+    }
+    current.onend=()=>resumeMovie(current,duoActive&&heardFinal?'phrase-ended':duoActive&&duoAudioEnded&&!noSpeechSeen?'audio-ended':'ended');
+    try{
+      sampleMic(isRestart?'다시 연결 중':'연결 중');status(isRestart?'마이크 다시 연결 중…':'마이크 연결 중…');
+      boot=setTimeout(()=>{if(rec===current)resumeMovie(current,'timeout');},7000);
+      current.start();
+    }catch{resumeMovie(current,'start');}
+  }
+  function probeStatus(message,state=''){
+    controls.probeStatus.textContent=message;controls.probeStatus.dataset.state=state;
+  }
+  controls.probeStart.onclick=()=>{
+    if(active||controls.panel.hidden||document.hidden)return;
+    if(meterStream||levelToggle.dataset.pending==='1'){status("음량 진단을 먼저 끄세요.");return;}
+    const lang=controls.lang.value, label=langName(), example=probeExamples[lang];
+    controls.probeOutput.replaceChildren();
+    if(!SR){probeStatus('이 브라우저에서는 음성 인식을 시작할 수 없습니다.','warn');return;}
+    let current;
+    try{current=new SR();}catch{probeStatus('음성 인식을 열지 못했습니다.','warn');return;}
+    probeActive=true;active=true;rec=current;
+    current.lang=codes[lang];current.continuous=false;current.interimResults=true;current.maxAlternatives=langAlternatives(lang);
+    micControls();sampleMic('연결 중');probeStatus('마이크를 연결하는 중…');
+    let probeSucceeded=false;
+    const success=label+' 원문 인식 성공 · 테스트는 한 문장만 듣습니다. 영화 자막은 듀오 듣기로 확인하세요.';
+    const finish=(message,state='warn',engineEnded=false)=>{
+      if(rec!==current||!probeActive)return;
+      probeActive=false;
+      if(engineEnded)rec=null;
+      stopMic(label+' 마이크 테스트가 끝났습니다. 영상을 다시 틀고 듣기 시작을 눌러도 됩니다.');
+      probeStatus(message,state);
+    };
+    const listening=()=>{
+      if(rec!==current||probeSucceeded)return;
+      clearTimeout(probeTimeout);
+      probeTimeout=setTimeout(()=>finish('15초 동안 '+label+' 원문을 확정하지 못했습니다. 마이크 이름과 입력 경로를 확인하세요.'),15000);
+      sampleMic('듣는 중');probeStatus('듣고 있어요. '+example+'를 한 번 말해 보세요.');
+    };
+    current.onstart=listening;
+    current.onaudiostart=()=>{if(rec===current)sampleMic('연결됨 · 대기');};
+    current.onsoundstart=()=>{if(rec===current){sampleMic('소리 감지','ok');probeStatus('소리가 감지됐어요. '+label+' 원문을 기다리는 중…');}};
+    current.onspeechstart=()=>{if(rec===current)sampleMic('말소리 감지','ok');};
+    current.onresult=event=>{
+      if(rec!==current||!probeActive||probeSucceeded)return;
+      for(let i=event.resultIndex??0;i<event.results.length;i++){
+        const result=event.results[i], text=clean(result[0]?.transcript||'');
+        if(!text)continue;
+        if(!result.isFinal){probeStatus('인식 중: '+text);continue;}
+        const original=document.createElement('p'),translated=document.createElement('p');
+        original.lang=lang;original.textContent=label+' 원문: '+text;translated.lang='ko';
+        controls.probeOutput.replaceChildren(original,translated);
+        translateIssue='';
+        probeSucceeded=true;
+        probeStatus(label+' 원문 인식 성공 · 마이크 종료를 기다리는 중…','ok');
+        clearTimeout(probeTimeout);
+        probeTimeout=setTimeout(()=>{
+          if(rec!==current)return;
+          probeTimeout=setTimeout(()=>finish(success,'ok'),1250);
+          try{current.stop();}catch{}
+        },2200);
+        add(text,lang,translated);
+        return;
+      }
+    };
+    current.onerror=event=>{
+      if(rec!==current||probeSucceeded)return;
+      const hints={
+        'no-speech':'인식된 말이 없어요. 같은 마이크를 선택한 뒤 한 번 더 말해 보세요.',
+        'not-allowed':'마이크 또는 음성 인식 권한을 허용해 주세요.',
+        'service-not-allowed':'마이크 또는 음성 인식 권한을 허용해 주세요.',
+        'audio-capture':'마이크를 열지 못했어요. 연결 상태를 확인해 주세요.',
+        'language-not-supported':'이 환경에서는 '+label+' 음성 인식을 지원하지 않습니다.',
+        'network':'음성 인식 연결이 끊겼어요. 네트워크 상태를 확인해 주세요.'
+      };
+      finish(hints[event.error]||(label+' 음성 인식을 완료하지 못했어요.'));
+    };
+    current.onend=()=>probeSucceeded?finish(success,'ok',true):finish(label+' 원문이 확정되지 않았어요. 이번 테스트에서는 자동으로 다시 듣지 않습니다.','warn',true);
+    try{
+      probeTimeout=setTimeout(()=>finish('마이크 연결 응답이 없어요. 선택 화면이나 브라우저 권한을 확인해 주세요.'),12000);
+      current.start();
+    }catch{finish('마이크를 시작할 수 없어요. 기존 HTTPS 주소를 브라우저에서 열어 보세요.');}
+  };
+  duoListen.onclick=()=>{
+    if(active||!guard.checked||controls.panel.hidden||document.hidden)return;
+    stopMeter();
+    duoRequested=true;
+    try{controls.start.click();}finally{duoRequested=false;}
+  };
+  duoReconnect.onclick=()=>{
+    if(!guard.checked||probeActive||joint||controls.panel.hidden||document.hidden)return;
+    const previousFinal=lastFinal;
+    resumeOnVisible=false;
+    // Explicit tap: cancel the old recognition and pending timer, then start a fresh
+    // engine synchronously from the same tap. Do not reset caption rows or their queue.
+    stopMic();
+    duoListen.click();
+    if(active&&previousFinal&&previousFinal.lang===controls.lang.value)lastFinal=previousFinal;
+  };
+  function saveRecovery(auto=false){
+    const rows=Array.from(controls.lines.children).slice(0,80).flatMap(li=>{
+      const k=li.firstElementChild,o=li.lastElementChild;
+      if(!k||!o||k===o||!codes[o.lang]||!o.textContent)return [];
+      return [{source:o.textContent.slice(0,1800),ko:k.dataset.complete==='true'?k.textContent.slice(0,2400):'',lang:o.lang}];
+    });
+    sessionStorage.setItem(recoveryKey,JSON.stringify({time:Date.now(),lang:controls.lang.value,rows,auto}));
+  }
+  function restoreRecovery(){
+    let saved;
+    try{
+      const raw=sessionStorage.getItem(recoveryKey);
+      if(!raw)return;
+      sessionStorage.removeItem(recoveryKey);
+      saved=JSON.parse(raw);
+    }catch{return;}
+    if(!saved||!Number.isFinite(saved.time)||Math.abs(Date.now()-saved.time)>120000||
+       !Object.hasOwn(codes,saved.lang)||!Array.isArray(saved.rows))return;
+    controls.mode.click();
+    controls.lang.value=saved.lang;
+    updateProbeLanguage();micControls();
+    for(const item of saved.rows.slice(0,80).reverse()){
+      if(!item||!Object.hasOwn(codes,item.lang)||typeof item.source!=='string'||!item.source)continue;
+      const translated=typeof item.ko==='string'?item.ko.slice(0,2400):'';
+      const cell=row(item.source.slice(0,1800),item.lang,translated||'재시작 전 원문 · 번역 미완료');
+      cell.dataset.complete=translated?'true':'false';
+    }
+    controls.lines.scrollTop=0;controls.jump.hidden=true;
+    status('통역 화면 재시작 완료 · ‘듀오 듣기’를 눌러 마이크를 시작하세요.');
+    if(saved.auto&&guard.checked){setTimeout(()=>{if(!document.hidden&&!active&&!controls.panel.hidden){hardRecoveries=-100;duoListen.click();}},900);}
+  }
+  duoReload.onclick=()=>{
+    if(!guard.checked||probeActive||joint||controls.panel.hidden||document.hidden)return;
+    stopMic();
+    try{saveRecovery();}catch{
+      status('자막을 임시 저장할 수 없어 화면을 새로 열지 않았어요. ‘마이크 다시 연결’을 눌러 주세요.');
+      return;
+    }
+    duoReload.disabled=true;status('자막을 잠시 보관하고 통역 화면을 다시 엽니다.');
+    location.reload();
+  };
+  controls.start.onclick=()=>{
+    if(active)return;
+    if(joint&&!ready){status('진단 준비가 끝나면 듣기 시작을 눌러 주세요.');return;}
+    if(!joint)stopMeter();
+    if(!SR){stopMeter();status('이 브라우저는 음성 인식을 지원하지 않습니다. 음성 인식이 지원되는 브라우저에서 HTTPS 주소를 열어보세요.');return;}
+    duoActive=guard.checked&&!joint;duoAttempted=false;duoContinuationTimes=[];
+    note('인식 시작 요청 · '+controls.lang.value);resultTime=0;hardRecoveries=0;active=true;retry=0;faults=0;idleRecoveries=0;reconnectCount=0;lastFinal=null;provisional=null;speechSince=0;stalledAt=0;translateIssue=usageBlocked?'사용량 한도':'';lastSound=0;lastSpeech=0;sessionStart=Date.now();
+    micControls();translationStatus();listen();
+    if(active)watchdog=setInterval(()=>{
+      if(!active||restart||document.hidden||controls.panel.hidden)return;
+      if(boot&&Date.now()-receivedAt<8000)return;
+       if(guard.checked&&duoActive){
+         if(!rec){listen(true);return;}
+         const elapsed=Date.now()-receivedAt;
+         if((!audioOpen&&elapsed>10000)||(provisional&&Date.now()-provisional.changedAt>20000&&elapsed>20000)||(speechSince&&Date.now()-speechSince>30000&&elapsed>30000)||(soundOpen&&Date.now()-soundSince>45000&&elapsed>45000)){resumeMovie(rec,'stalled');return;}
+         if(elapsed>5000)sampleMic('듀오 대사 대기 · '+Math.floor(elapsed/1000)+'초','warn');
+         return;
+       }
+       if(guard.checked){
+         if(rec&&Date.now()-receivedAt>18000)sampleMic('최근 대사 없음 · '+Math.floor((Date.now()-receivedAt)/1000)+'초','warn');
+         return;
+       }
+       if(!rec){listen(true);return;}
+      const now=Date.now();
+      // Film mode: bounded idle refresh, even when Safari emits no sound events.
+      // Silence alone is not proof of a fault; allow longer intervals after repeated refreshes.
+      const japanese=controls.lang.value==='ja';
+      const idleLimit=[18000,25000,35000,45000][Math.min(idleRecoveries,3)];
+      if(!audioOpen&&now-receivedAt>idleLimit){
+        idleRecoveries++;resumeMovie(rec,'idle');return;
+      }
+      const frozen=provisional&&now-provisional.changedAt>18000&&now-receivedAt>18000;
+      const meterStall=false; // separate diagnostic session only
+      const speechStall=speechSince&&now-speechSince>35000&&now-receivedAt>35000;
+      const soundStall=soundOpen&&soundSince&&now-soundSince>60000&&now-receivedAt>60000;
+      if((frozen||speechStall||soundStall||meterStall)&&(!stalledAt||now-stalledAt>(japanese?12000:22000))){
+        stalledAt=now;resumeMovie(rec,'stalled');return;
+      }
+      if(now-receivedAt<=6000)return;
+      if(soundOpen||speechSince||(meterHot&&now-meterLast<1000)){
+        sampleMic('소리 감지 · 대사 확인 중','warn');
+        status('소리는 감지됐지만 대사로 인식되지 않았습니다. 영화 원어를 확인하세요.');
+      }else{
+        sampleMic(audioOpen?'입력 연결 · 소리 이벤트 대기':'음성 엔진 대기');
+        status((japanese?'일본어(ja-JP) · ':'')+'최근 인식 없음 '+Math.floor((now-receivedAt)/1000)+'초 · 자동 복구 '+reconnectCount+'회 · 대기 새로고침 '+Math.round(idleLimit/1000)+'초');
+      }
+    },1000);
+  };
+  window.addEventListener('pageshow',e=>{if(e.persisted&&!controls.panel.hidden){resumeOnVisible=false;stopMic('복귀 완료 · 듣기 시작을 눌러 주세요.');}});
+  function multiState(){E('multiState').textContent='화면 · '+(document.hidden?'숨김':'표시 중')+' / '+(document.hasFocus()?'통역 창 활성':'다른 창 활성')+' · '+(audioOpen&&active?'인식 엔진 연결':'마이크 입력 미확인');}
+  function recoverVisible(){multiState();if(guard.checked){if(resumeDuo&&!document.hidden&&!controls.panel.hidden&&!active){resumeDuo=false;duoListen.click();}return;}if(document.hidden||controls.panel.hidden)return;if(resumeOnVisible&&!active){resumeOnVisible=false;controls.start.click();}else if(active&&!probeActive&&!rec&&!restart){listen(true);}}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){note('화면 숨김');stopMeter();if(active){resumeDuo=duoActive&&!probeActive;resumeOnVisible=!guard.checked&&!probeActive;stopMic('화면이 숨겨져 일시 중지했습니다.');}}else recoverVisible();multiState();});
+  window.addEventListener('focus',recoverVisible);
+  window.addEventListener('blur',multiState);
+  window.addEventListener('resize',multiState);
+  document.addEventListener('pointerdown',()=>{if(!document.hidden&&active&&!probeActive&&!rec&&!restart)recoverVisible();},{passive:true});
+  setInterval(multiState,1500);multiState();restoreRecovery();
+  window.addEventListener('pagehide',()=>{resumeDuo=false;resumeOnVisible=false;stopMic();cancelRows();});
 })();
+
 </script></body></html>
